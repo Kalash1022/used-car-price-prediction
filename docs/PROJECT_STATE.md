@@ -191,3 +191,9 @@ Không cần mở/chấm lại Test để kiểm tra khôi phục. evaluate-hold
 - Đã tạo lại notebook Team (122 file nhúng) và Visual (88 file Python mở sẵn, 197 ô). Snapshot notebook được đóng trước phần ghi nhận phát hành cuối, không tự cập nhật khi checkpoint thay đổi.
 - Đã kiểm tra từ bản source sạch xuất bằng git checkout-index tại `D:\ML\github-source-check` (không có data hoặc artifact cũ): restore_demo_model khôi phục 4 file, CLI predict trả 377571429 VND/tuổi7. Dùng Python/venv có sẵn; chưa cài lại dependency trong môi trường hoàn toàn mới, chưa chạy Colab thật hoặc unit suite.
 - GitHub API đã đổi tên thành công sang `https://github.com/Kalash1022/used-car-price-prediction`, cùng repository ID 1445252250, nhánh main, giữ private. Bước còn lại tại thời điểm ghi: cập nhật origin và commit/push, đối chiếu remote; không đổi tên thư mục `D:\ML\car-crawler` để giữ workspace IDE hiện tại.
+
+### GitHub đã cập nhật thành công
+
+- Đã commit/push toàn bộ source ML/crawler, notebook và tài liệu: `4bab09dbdd8115f02d450073656d21e1dccaa72a` trên main. git ls-remote xác nhận SHA remote trùng commit cục bộ; GitHub API xác nhận tên mới và repository ID không đổi. origin fetch/push hiện là `https://github.com/Kalash1022/used-car-price-prediction.git`.
+- README và docs/COLAB.md đã lên GitHub, có link Colab và hướng dẫn clone/cài/khôi phục model/chạy; repository vẫn private. Raw/dataset/SQLite/log, toàn bộ experiments và saved_models cục bộ không được commit; notebook nhúng model cùng metadata inference đã được đưa lên.
+- git diff --cached --check sạch trước commit; working tree sạch sau lần push source. Phần ghi nhận kết quả này được lưu bằng commit tài liệu tiếp theo. Không còn thao tác phát triển đang dở; không chạy lại unit suite hoặc Colab thật. Công việc dữ liệu/nhóm nghi trùng/Test tiếp theo vẫn theo mục Việc tiếp theo cụ thể.
