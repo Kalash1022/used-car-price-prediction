@@ -18,6 +18,17 @@ def fixture(filename, url):
 
 
 class ParserTests(unittest.TestCase):
+    def test_bonbanh_nested_pagination_respects_same_host_document_base(self):
+        spider = BonBanhSpider()
+        body = ('<base href="https://bonbanh.com/">'
+                '<div class="car-item"><a href="xe-toyota-vios-2022-100">Car</a></div>'
+                '<a href="oto/page,3">Next</a>')
+        response = Response("https://bonbanh.com/oto/page,2", 200, {}, body.encode())
+        self.assertEqual(spider.parse(response).urls,
+                         ["https://bonbanh.com/xe-toyota-vios-2022-100", "https://bonbanh.com/oto/page,3"])
+        response.body = body.replace("https://bonbanh.com/", "https://outside.example/").encode()
+        self.assertNotIn("https://outside.example/xe-toyota-vios-2022-100", spider.parse(response).urls)
+
     def test_bonbanh_overload_is_a_retryable_notice_not_a_layout_change(self):
         spider = BonBanhSpider()
         response = fixture("bonbanh_overload.html", spider.start_urls[0])
@@ -38,6 +49,7 @@ class ParserTests(unittest.TestCase):
         item = accepted[0][1]
         self.assertEqual((item["brand"], item["model"], item["price"], item["mileage"]), ("Toyota", "Vios", 450000000, 30000))
         self.assertEqual((item["fuel"], item["transmission"], item["origin"]), ("gasoline", "automatic", "domestic"))
+        self.assertEqual((item["condition"], item["seats"], item["engine_capacity_l"]), ("used", 5, 1.5))
         self.assertEqual(item["posted_at"], "2026-10-08")
         self.assertEqual(item["location"], "Hà Nội")
 

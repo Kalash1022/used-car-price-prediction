@@ -1,0 +1,17 @@
+{
+  "condition": "used",
+  "brand": "Toyota",
+  "model": "Vios",
+  "trim": "1.5 G",
+  "year": 2019,
+  "mileage": 60000,
+  "fuel": "gasoline",
+  "transmission": "automatic",
+  "body_type": "sedan",
+  "engine_capacity_l": 1.5,
+  "seats": 5,
+  "origin": "domestic",
+  "location": "Hà Nội",
+  "seller_type": "individual",
+  "valuation_time": "2026-11-12T00:00:00+07:00"
+}

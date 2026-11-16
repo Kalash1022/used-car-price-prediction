@@ -59,6 +59,8 @@ class Engine:
                         raise AccessBlocked(f"HTTP {response.status}; stopped this source")
                     if response.status < 200 or response.status >= 300:
                         raise DownloadError(f"HTTP {response.status}")
+                    if not self.spider.allowed(response.url):
+                        raise DownloadError("Final response URL outside spider scope")
                     content_type = next((v for k, v in response.headers.items() if k.lower() == "content-type"), "").lower()
                     if content_type and not any(t in content_type for t in ("html", "json", "xml")):
                         raise DownloadError(f"Unsupported content type: {content_type}")

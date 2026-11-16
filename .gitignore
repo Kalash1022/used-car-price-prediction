@@ -2,6 +2,8 @@
 __pycache__/
 *.py[cod]
 data/
+experiments/
+saved_models/
 *.log
 .env
 .env.*

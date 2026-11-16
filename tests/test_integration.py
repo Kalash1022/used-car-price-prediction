@@ -13,6 +13,7 @@ from car_crawler.core.engine import Engine
 from car_crawler.core.scheduler import Scheduler
 from car_crawler.pipelines.csv_writer import export_combined
 from car_crawler.spiders.other_site import JsonLdSpider
+from car_crawler.spiders.bonbanh import BonBanhSpider
 from car_crawler.core.downloader import TemporaryUnavailable
 from car_crawler.core.response import Response
 from unittest.mock import MagicMock
@@ -202,3 +203,16 @@ class IntegrationTests(unittest.TestCase):
         summary = self.engine("failed", "/missing").run()
         self.assertEqual(summary["status"], "completed_with_errors")
         self.assertEqual(summary["failed"], 1)
+
+    def test_redirect_to_homepage_outside_bonbanh_scope_is_failed(self):
+        spider = BonBanhSpider()
+        for status, expected in ((200, "completed_with_errors"), (403, "blocked")):
+            with self.subTest(status=status):
+                run_id = f"homepage{status}"
+                self.checkpoint.create_run(run_id, spider.name, self.settings.to_dict(), list(spider.start_urls))
+                downloader = MagicMock()
+                downloader.get.return_value = Response("https://bonbanh.com/", status, {}, b"<html>Homepage</html>")
+                summary = Engine(spider, downloader, self.checkpoint, run_id, self.settings, self.folder).run()
+                self.assertEqual(summary["status"], expected)
+                self.assertEqual(summary["failed"], 1)
+                self.assertEqual(summary["items"], 0)

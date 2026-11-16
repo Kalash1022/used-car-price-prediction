@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "candidates": [
+    {"name": "global_median", "model": "global_median"},
+    {"name": "grouped_median", "model": "grouped_median", "params": {"min_group_size": 20}},
+    {"name": "linear_ridge_0", "model": "linear_regression", "params": {"ridge": 0.0}},
+    {"name": "linear_ridge_0p01", "model": "linear_regression", "params": {"ridge": 0.01}},
+    {"name": "tree_depth_6_leaf_5", "model": "decision_tree", "params": {"max_depth": 6, "min_samples_leaf": 5}},
+    {"name": "tree_depth_8_leaf_2", "model": "decision_tree", "params": {"max_depth": 8, "min_samples_leaf": 2}},
+    {"name": "forest_depth_6_leaf_3", "model": "random_forest", "params": {"max_depth": 6, "min_samples_leaf": 3}},
+    {"name": "forest_depth_10_leaf_2", "model": "random_forest", "params": {"max_depth": 10, "min_samples_leaf": 2}},
+    {"name": "forest_depth_10_leaf_1", "model": "random_forest", "params": {"max_depth": 10, "min_samples_leaf": 1}}
+  ]
+}

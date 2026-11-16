@@ -33,6 +33,7 @@ class ChoTotParser:
             "price": ad.get("price"), "mileage_raw": mileage,
             "fuel": params.get("fuel"), "transmission": params.get("gearbox"),
             "body_type": params.get("cartype"), "origin": params.get("carorigin"),
+            "condition": params.get("condition_ad"),
             "location": params.get("region") or ad.get("region_name"),
             "seller_type": "dealer" if ad.get("company_ad") is True else "individual" if ad.get("company_ad") is False else None,
             "posted_at": ad.get("list_time") or ad.get("date"),

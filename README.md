@@ -1,163 +1,230 @@
-# Car Crawler
+# Used Car Price Prediction
 
-Crawler thu thập dữ liệu xe bằng Python 3.11, tự xây dựng theo thiết kế;
-không dùng Scrapy. Engine, scheduler, downloader, parser và pipeline tách riêng.
-Bản hiện tại chạy đơn luồng, hỗ trợ Bonbanh, Chợ Tốt Xe và spider JSON-LD mẫu.
+Dự án dự đoán **giá rao bán xe đã qua sử dụng, 4–9 chỗ** tại Việt Nam: thu thập dữ liệu → kiểm tra chất lượng → tiền xử lý → huấn luyện → đánh giá → dự đoán.
 
-## Cài đặt và chạy
+**Thuật toán ML cốt lõi tự cài bằng Python và NumPy**, gồm hai baseline trung vị, Linear Regression bằng Batch Gradient Descent, Decision Tree và Random Forest. Không dùng Scikit-learn, TensorFlow, PyTorch, XGBoost, LightGBM hoặc CatBoost để thay thế thuật toán. Matplotlib dùng vẽ biểu đồ; Requests và Beautiful Soup dùng cho crawler.
 
-Yêu cầu Python 3.11 trở lên. Mở PowerShell trong thư mục repository sau khi clone:
+Crawler tự xây dựng, không dùng Scrapy; có spider Bonbanh, Chợ Tốt Xe và JSON-LD mẫu. Tuổi xe được tính theo thời điểm quan sát/định giá, múi giờ UTC+7.
+
+## 1. Chạy trên Google Colab
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kalash1022/used-car-price-prediction/blob/main/notebooks/Car_Crawler_Visual.ipynb)
+
+Notebook chính: [Car_Crawler_Visual.ipynb](notebooks/Car_Crawler_Visual.ipynb). Mã Python được mở thành từng ô để đọc/sửa, chia theo chương: thuật toán, pipeline ML, spider, engine và demo. Model cùng metadata đã được nhúng sẵn.
+
+1. Mở notebook, chọn runtime Python 3/CPU.
+2. Chọn **Runtime → Run all**: cài thư viện, ghi source, dự đoán mẫu, crawl tối đa **25 URL**, delay **2 giây**, rồi tạo báo cáo chất lượng.
+3. Để chỉ dự đoán: chạy phần A, các ô source B–G, rồi ô nhập xe và dự đoán ở H; bỏ qua ô spider.
+4. Để sửa thuật toán: sửa ô source → chạy lại ô đó → chạy ô demo tương ứng. Sửa hàm fit cần huấn luyện lại mới thay đổi model.
+
+Repo hiện riêng tư: thành viên cần quyền truy cập GitHub. Chủ sở hữu cũng có thể tải notebook, mở bằng **Colab → File → Upload notebook**, lưu Drive và Share cho nhóm. Người nhận bản Drive không phải tải source/model riêng. Kết quả trong runtime cần lưu riêng trước khi VM bị xóa.
+
+Notebook có đầy đủ source huấn luyện/đánh giá; các ô demo hiện chạy **predict, crawl và quality**, chưa tự huấn luyện. Không kèm dataset/split/Test lịch sử. Xem [hướng dẫn Colab](docs/COLAB.md).
+
+## 2. Cài đặt trên máy
+
+Yêu cầu **Git và Python 3.11+**; khuyến nghị Python 3.11. Chạy trong terminal tại thư mục dự án. Repo riêng tư cần đăng nhập GitHub với tài khoản được cấp quyền.
+
+### Windows PowerShell
 
 ```powershell
+git clone https://github.com/Kalash1022/used-car-price-prediction.git
+cd used-car-price-prediction
 python -m venv .venv
-& '.\.venv\Scripts\python.exe' -m pip install -r requirements.txt
+& '.\.venv\Scripts\python.exe' -m pip install --upgrade pip
+& '.\.venv\Scripts\python.exe' -m pip install -r requirements-ml.txt
 ```
 
-```powershell
-& '.\.venv\Scripts\python.exe' -m car_crawler crawl --source bonbanh --max-pages 10
-& '.\.venv\Scripts\python.exe' -m car_crawler crawl --source chotot --max-pages 10
-& '.\.venv\Scripts\python.exe' -m car_crawler crawl --source all --max-pages 20 --delay 2
+Không cần activate môi trường; các lệnh bên dưới gọi trực tiếp Python của `.venv`. Nếu chỉ dùng crawler, cài `requirements.txt` thay cho `requirements-ml.txt`.
+
+### Linux / macOS
+
+```bash
+git clone https://github.com/Kalash1022/used-car-price-prediction.git
+cd used-car-price-prediction
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-ml.txt
 ```
 
-`--source all` chạy hai nguồn lần lượt. `--max-pages` giới hạn URL xử lý mỗi
-nguồn trong mỗi lần chạy, gồm URL lỗi/bị robots từ chối; không phải số tin xe.
-Mỗi lệnh mới tạo snapshot riêng có thời gian UTC+7 và hậu tố duy nhất;
-không ghi đè snapshot cũ. `crawl_time` dùng ISO 8601 UTC.
-Spider theo link phân trang và trang chi tiết để lấy thông số; không tải ảnh.
+Với các lệnh PowerShell bên dưới, trên Linux/macOS thay `& '.\.venv\Scripts\python.exe'` bằng `python` sau khi activate.
 
-## Checkpoint và resume
+`requirements-ml.lock.txt` ghi phiên bản của môi trường thực nghiệm; hướng dẫn cài mới dùng các khoảng phiên bản trong `requirements-ml.txt`.
+
+## 3. Dự đoán ngay bằng model mẫu
+
+Thư mục `saved_models/` và `experiments/` không được commit. **Sau khi clone, chạy lệnh khôi phục** để lấy model cùng metadata từ notebook đã có trong repo; không cần tải model riêng hoặc chạy notebook:
 
 ```powershell
+& '.\.venv\Scripts\python.exe' -m scripts.restore_demo_model
+& '.\.venv\Scripts\python.exe' -m car_price_ml predict --run-id refit_20261112T014726_ec981a7e --input examples/predict_car.json
+```
+
+Lệnh khôi phục chỉ đọc dữ liệu nhúng và kiểm tra hash, không thực thi code notebook. Model mẫu là **Decision Tree**, fit trên 436 mẫu development sau khi chọn cấu hình bằng grouped CV.
+
+Sửa [examples/predict_car.json](examples/predict_car.json) để thử xe khác:
+
+```json
+{
+  "condition": "used",
+  "brand": "Toyota",
+  "model": "Vios",
+  "trim": "1.5 G",
+  "year": 2019,
+  "mileage": 60000,
+  "fuel": "gasoline",
+  "transmission": "automatic",
+  "body_type": "sedan",
+  "engine_capacity_l": 1.5,
+  "seats": 5,
+  "origin": "domestic",
+  "location": "Hà Nội",
+  "seller_type": "individual",
+  "valuation_time": "2026-11-12T00:00:00+07:00"
+}
+```
+
+JSON không hỗ trợ chú thích `//` và không có dấu phẩy sau trường cuối. Kilomet tính bằng km; thiếu kilomet dùng `null`, khác với `0`. Xe điện dùng `"fuel": "electric"`, `"engine_capacity_l": null`. Thời điểm định giá có múi giờ; nếu bỏ trường này, dùng thời điểm yêu cầu hiện tại UTC+7.
+
+Với input trên, model mẫu trả khoảng **377.571.429 VND**, tuổi xe **7**, kèm các danh mục chưa gặp khi fit. Đây là **giá rao bán ước tính**, không phải giá giao dịch được xác nhận.
+
+Muốn lưu artifact ở nơi khác:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m scripts.restore_demo_model --output-dir demo_artifacts
+& '.\.venv\Scripts\python.exe' -m car_price_ml predict --output-dir demo_artifacts --run-id refit_20261112T014726_ec981a7e --input examples/predict_car.json
+```
+
+## 4. Thu thập dữ liệu
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m car_crawler crawl --source bonbanh --max-pages 100 --delay 2
 & '.\.venv\Scripts\python.exe' -m car_crawler runs
-& '.\.venv\Scripts\python.exe' -m car_crawler crawl --resume SNAPSHOT_ID --max-pages 100
-& '.\.venv\Scripts\python.exe' -m car_crawler crawl --resume SNAPSHOT_ID --retry-failed --max-pages 10
 ```
 
-Thay `SNAPSHOT_ID` bằng `run_id` được in khi chạy. Ctrl+C lưu trạng thái và
-xuất CSV; khi bị tắt đột ngột, URL đang xử lý được trả lại hàng đợi lúc resume.
-URL failed chỉ được thử lại khi có `--retry-failed`. URL bị robots từ chối
-không được đưa vào hàng đợi lại.
+Mỗi lượt tối đa **100 URL**, delay ít nhất **2 giây**. `--max-pages` là số URL xử lý, gồm cả URL lỗi/bị từ chối; không phải số tin xe thu được. Có thể đổi nguồn thành `chotot`; website có thể từ chối truy cập hoặc thay đổi cấu trúc.
 
-`complete` nghĩa là queue đã hết và không còn URL failed;
-`completed_with_errors` nghĩa là queue đã hết nhưng còn lỗi;
-`paused` nghĩa là đạt giới hạn và còn queue. `unavailable` nghĩa là nguồn
-báo quá tải sau khi hết retry, cần đợi rồi resume với `--retry-failed`.
-`blocked` là dừng do kiểm soát truy cập; `interrupted` là bị dừng giữa chừng.
+Tiếp tục một snapshot đang dở bằng ID lệnh trước đã in:
 
-SQLite lưu URL, trạng thái, dữ liệu và khóa `(snapshot, source, listing_id)`.
-Lưu tin, thêm link và hoàn tất URL diễn ra trong cùng một transaction.
-CSV được xuất định kỳ và khi kết thúc bằng file tạm rồi thay thế nguyên tử.
-Nếu bị tắt giữa lúc xuất, chạy `export` để tái tạo CSV từ SQLite.
-Một thư mục dữ liệu chỉ cho phép một tiến trình ghi; dùng `--data-dir` khác
-cho công việc độc lập.
+```powershell
+& '.\.venv\Scripts\python.exe' -m car_crawler crawl --resume SNAPSHOT_ID --max-pages 100 --delay 2
+```
 
-## Dữ liệu đầu ra
+`Ctrl+C` lưu checkpoint và xuất CSV. Snapshot `paused` còn queue; `complete` đã hết queue; `completed_with_errors` còn URL lỗi. Với `blocked` hoặc `unavailable`, xem log và tình trạng nguồn trước khi tiếp tục. Giữ robots.txt, rate limit, retry và cơ chế dừng khi 401/403, 429 kéo dài hoặc challenge. Không vượt kiểm soát truy cập.
+
+Thêm `--retry-failed` khi chủ động thử lại URL failed. URL bị robots từ chối không tự đưa lại vào queue. Chỉ một tiến trình ghi trên một thư mục dữ liệu; dùng `--data-dir` riêng cho công việc độc lập.
+
+Raw giữ giá trị nguồn, HTML/JSON phản hồi và lý do loại. Processed có schema mở rộng `condition`, `seats`, `engine_capacity_l`, `trim`. Giá dùng VND; kilomet chưa biết để thiếu. Crawler không tải ảnh và không render JavaScript.
+
+## 5. Chuẩn bị dữ liệu, huấn luyện và đánh giá
+
+Sau khi lượt crawl kết thúc:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m car_price_ml prepare-data
+& '.\.venv\Scripts\python.exe' -m car_price_ml quality --dataset-id DATASET_ID
+```
+
+Thay `DATASET_ID` bằng ID `used-cars-v1-...` được in từ `prepare-data`. Chỉ nhận xe cũ 4–9 chỗ; xuất cả các dòng bị loại/lý do, thống kê thiếu, trùng và độ phủ. Dataset có phiên bản, snapshot nguồn và hash để truy vết.
+
+Với **dataset mới của một thực nghiệm độc lập**, chưa có Test lịch sử cần bảo vệ:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m car_price_ml split --dataset-id DATASET_ID
+& '.\.venv\Scripts\python.exe' -m car_price_ml train --dataset-id DATASET_ID
+```
+
+- Chia theo nhóm tin: **70% Train / 15% Validation / 15% Test**, seed **42**. Nhóm không chồng giữa các tập.
+- Median/scaler/one-hot chỉ học từ Train. Baseline nhóm cần tối thiểu 20 mẫu, fallback hãng rồi toàn Train.
+- Huấn luyện hai baseline và ba thuật toán, chọn model bằng MAE trên Validation; không tự chấm Test trong lệnh train.
+- Mặc định cần ít nhất 500 mẫu. Để thử kỹ thuật với dữ liệu nhỏ hơn, thêm `--allow-small-data`; báo cáo ghi rõ giới hạn này.
+
+Nếu workspace đã có lịch sử Test, làm theo [ML_REVIEW.md](docs/ML_REVIEW.md): dựng usage ledger, rà soát nhóm, tạo development không chứa nhóm được bảo vệ và truyền `--usage-id` cho train. Không trộn dữ liệu rồi chia lại để gọi Test cũ là Test mới.
+
+Lệnh train in `RUN_ID`. Đánh giá mặc định trên Validation, dự đoán bằng model vừa huấn luyện:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m car_price_ml evaluate --run-id RUN_ID
+& '.\.venv\Scripts\python.exe' -m car_price_ml predict --run-id RUN_ID --input examples/predict_car.json
+```
+
+Sau khi chốt cấu hình, chủ động chọn `--partition test` cho đánh giá cuối. **MAE** là chỉ số chính, kèm RMSE và R². Model, preprocessing, cấu hình, split và hash được lưu để tải lại.
+
+### Xuất Train / Validation / Test thành CSV
+
+Khi dataset và artifact của run còn trên máy:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m scripts.export_split_csv --split experiments/RUN_ID/splits.json
+```
+
+Xuất `train.csv`, `validation.csv`, `test.csv` và `export_manifest.json` vào `data/splits/<split_id>/`. Giữ đúng danh sách ID đã chia; không chia lại. CSV UTF-8 BOM mở được tiếng Việt trong Excel.
+
+Model refit mẫu chỉ kèm metadata cần cho inference; clone/khôi phục demo **không mang theo dataset 513 mẫu hay các tập CSV lịch sử**. Cần dữ liệu cục bộ tương ứng để tái tạo các thực nghiệm đó.
+
+## 6. Cấu trúc dự án
 
 ```text
-data/
+car_crawler/                 # Engine, scheduler, downloader, spider, parser, pipeline
+car_price_ml/                # Dataset, quality, preprocessing, split/CV, train/evaluate/predict
+  models/                    # Baseline, Linear GD, CART, Random Forest tự cài
+examples/                    # Input dự đoán và cấu hình CV mẫu
+notebooks/                   # Notebook chia sẻ, có source/model nhúng
+scripts/                     # Khôi phục demo, xuất Colab/CSV và báo cáo
+tests/                       # Kiểm thử crawler và ML; fixture tổng hợp
+docs/                        # Hướng dẫn, thực nghiệm và điểm tiếp tục
+data/                        # Sinh khi chạy; không commit
   checkpoints/crawler.sqlite3
-  logs/<source>_<snapshot>.log
-  raw/<source>_<snapshot>.csv
-  raw/responses/<source>/<snapshot>/<url-hash>.html hoặc .json
-  raw/responses/<source>/<snapshot>/<url-hash>.meta.json
-  processed/<source>_<snapshot>.csv
+  raw/                       # CSV nguồn và responses HTML/JSON
+  processed/                 # CSV crawler chuẩn hóa
+  ml/<dataset_id>/            # observations/excluded/quality/manifest/inputs
+  splits/                    # Danh sách ID và các CSV xuất theo split
+  holdouts/                  # Test độc lập đóng băng theo policy
+experiments/<run_id>/        # Config, split, metrics, dự đoán, biểu đồ, hash
+saved_models/<run_id>/       # bundle.json: model và preprocessing
 ```
 
-CSV dùng UTF-8 có BOM để Excel đọc tiếng Việt. Raw giữ các trường gốc,
-`price_raw`, `mileage_raw`, `raw_json` và lý do loại tin. Processed chứa:
-
-```text
-source, listing_id, title, brand, model, year, price, mileage, fuel,
-transmission, body_type, origin, location, seller_type, posted_at,
-url, image, crawl_time
-```
-
-Giá là số nguyên VND; kilomet là số nguyên. Tin thiếu ID/URL/nguồn, giá không
-hợp lệ hoặc năm ngoài khoảng hợp lệ được đưa vào raw với `valid=False`.
-Kilomet chưa có được để trống; kilomet được cung cấp nhưng không parse được
-thì tin bị loại. Trường tùy chọn chưa biết được để trống, không đoán mã của website.
-Thời gian đăng tương đối được giữ trong raw; chỉ ngày/thời gian xác định mới
-được đưa vào `posted_at` chuẩn hóa.
-
-Gộp các snapshot để chuẩn bị dữ liệu ML:
+`.venv/`, raw/dataset, SQLite, log, model và lịch sử thực nghiệm được gitignore. Notebook mang theo một snapshot source/model phục vụ demo; cần export lại khi source/model thay đổi:
 
 ```powershell
-& '.\.venv\Scripts\python.exe' -m car_crawler export
-& '.\.venv\Scripts\python.exe' -m car_crawler export --run-id SNAPSHOT_ID --output data/processed/snapshot.csv
+& '.\.venv\Scripts\python.exe' -m scripts.export_visual_colab --run-id refit_20261112T014726_ec981a7e
 ```
 
-File tổng hợp mặc định là `data/processed/cars_clean.csv`, có thêm `snapshot_id`.
-Các lần quan sát cùng tin ở các snapshot khác nhau được giữ để phân tích lịch sử.
-Khi huấn luyện, cần chia tập theo thời gian/nhóm tin để tránh lặp tin giữa các tập;
-không dùng `price_per_km` làm feature để dự đoán chính `price`.
+## 7. Kết quả và phạm vi hiện tại
 
-## Cấu hình
+- Thực nghiệm ban đầu: **513 mẫu**, Train **359**, Validation **77**, Test **77**.
+- Grouped CV 5 phần trên **436 mẫu development**; model refit là Decision Tree depth 8, leaf tối thiểu 2.
+- Test độc lập mới **100 nhóm tin**: MAE **268,265 triệu VND**, RMSE **455,345 triệu VND**, R² **0,7794**.
+- **Cả Test 77 và Test 100 đều đã được xem.** Phát triển tiếp cần một Test độc lập mới cho kết luận mới.
 
-```powershell
-& '.\.venv\Scripts\python.exe' -m car_crawler crawl --help
-```
+Độ phủ nghiêng Hà Nội/TP.HCM, nhóm xe hiếm còn ít mẫu; có kilomet cần xác minh và hai cặp tin nghi cùng xe chưa được xác nhận. Chia nhóm hiện theo source/listing ID nên chưa bảo đảm phát hiện mọi xe đăng lại dưới ID khác. Chưa có đánh giá theo thời gian dài hoặc API/UI.
 
-Mặc định: delay 1 giây/host, timeout 15 giây, tối đa 3 lần retry sau lần đầu,
-backoff 1 giây cộng jitter, sâu 3 tầng link, tối đa 10.000 URL/snapshot,
-response tối đa 5 MB sau giải nén, xuất CSV mỗi 25 URL.
-`--start-url` có thể lặp cho một nguồn nhưng phải thuộc phạm vi spider.
-`--max-depth` tính cả link phân trang.
+## 8. Tài liệu và kiểm thử
 
-Retry áp dụng cho lỗi kết nối và HTTP 429/500/502/503/504, có xử lý `Retry-After`.
-Bonbanh đôi khi trả trang thông báo máy chủ quá tải với HTTP 200. Adapter
-nhận diện thông báo đó và yêu cầu downloader retry, đợi ít nhất 30 giây hoặc
-thời gian meta refresh lớn hơn. Các lỗi HTTP và lỗi nội dung dùng chung giới hạn
-`--retries`. Nếu vẫn quá tải, crawler lưu response cuối và dừng nguồn để giữ queue.
-Mỗi retry và redirect đều chịu rate limiter. Crawler kiểm tra robots.txt theo
-User-Agent, áp dụng Crawl-delay/Request-rate và dừng nguồn khi nhận 401/403,
-429 kéo dài hoặc trang challenge được nhận diện. robots.txt không tải được
-thì không giả định được phép crawl; 404/410 là ngoại lệ.
-Không giải CAPTCHA, không đăng nhập hoặc vượt kiểm soát truy cập.
-Cần kiểm tra điều khoản nguồn trước khi chạy thu thập lớn.
+| Tài liệu | Nội dung |
+| --- | --- |
+| [ML_DATA](docs/ML_DATA.md) | Schema, lọc và chất lượng dữ liệu |
+| [ML_TRAINING](docs/ML_TRAINING.md) | Thuật toán, tiền xử lý, train/evaluate/predict |
+| [ML_CV](docs/ML_CV.md) | Grouped cross-validation |
+| [ML_REFIT](docs/ML_REFIT.md) | Refit và chính sách Test mới |
+| [ML_REVIEW](docs/ML_REVIEW.md) | Ledger, rà soát tin, bảo vệ Test |
+| [COLAB](docs/COLAB.md) | Notebook và cách chia sẻ |
+| [EXPERIMENT_001](docs/EXPERIMENT_001.md) → [004](docs/EXPERIMENT_004.md) | Các đợt thực nghiệm và giới hạn |
+| [PROJECT_STATE](docs/PROJECT_STATE.md) | Điểm tiếp tục, việc đã làm/kiểm tra/còn mở |
 
-## Kiến trúc và mở rộng
-
-```text
-car_crawler/
-  config/settings.py
-  core/{engine,scheduler,downloader,rate_limiter,retry,response}.py
-  spiders/{base_spider,chotot,bonbanh,other_site}.py
-  parsers/{common,chotot_parser,bonbanh_parser,other_parser}.py
-  pipelines/{pipeline,normalizer,validator,csv_writer}.py
-  storage/{checkpoint,seen,lock}.py
-  utils/{logger,url,text}.py
-  main.py
-```
-
-Thêm parser trả `ParseResult(items, urls)`, lớp kế thừa `BaseSpider`, rồi đăng ký
-trong `spiders.SPIDERS`; không sửa engine. Parser không gửi HTTP/ghi file;
-pipeline không gửi HTTP. Spider mẫu đọc `Car`/`Product` JSON-LD, link có
-`data-listing` và link phân trang:
-
-```powershell
-& '.\.venv\Scripts\python.exe' -m car_crawler crawl --source jsonld --start-url https://your-source.example/cars
-```
-
-Chợ Tốt đọc JSON nhúng `__NEXT_DATA__` và nhãn tham số chi tiết; Bonbanh đọc
-breadcrumb và bảng thông số. Nếu website đổi cấu trúc, trang không nhận diện
-được được ghi failed cùng response thô. Không render JavaScript.
-Fixture kiểm thử là dữ liệu tổng hợp, không chứa liên hệ người bán.
-
-## Kiểm thử
+Chủ động chạy kiểm thử khi cần:
 
 ```powershell
 & '.\.venv\Scripts\python.exe' -m unittest discover -s tests -v
 & '.\.venv\Scripts\python.exe' -m pip check
 ```
 
-Exit code: 0 = thành công (có thể còn queue do đạt giới hạn);
-1 = lỗi cấu hình/I/O; 2 = có URL failed hoặc nguồn bị chặn; 130 = Ctrl+C.
-Concurrency, lịch chạy tự động và huấn luyện ML là các giai đoạn tiếp theo.
-Windows Task Scheduler có thể gọi lệnh crawl để tạo snapshot định kỳ.
+Mốc đã ghi nhận: **107 kiểm thử thành công** trong đợt 004; không đồng nghĩa đã chạy lại suite trong mỗi lần cập nhật tài liệu. Kiểm thử dùng fixture tổng hợp và localhost, không tự crawl web thật.
 
-Có thể thay `-m car_crawler` bằng `main.py` hoặc `spider.py` trong các lệnh trên.
-`requirements.lock.txt` ghi các phiên bản đã được cài và kiểm thử.
+Tra cứu các lệnh:
 
-## Bản lưu mã nguồn
-
-Không kèm môi trường ảo, dữ liệu thu thập, SQLite hoặc log cá nhân. Các fixture trong `tests/fixtures` là dữ liệu tổng hợp. Kiểm tra lại ngày 2026-11-04: 26 kiểm thử offline và localhost thành công; không chạy thu thập web trong lần rà soát này.
+```powershell
+& '.\.venv\Scripts\python.exe' -m car_crawler --help
+& '.\.venv\Scripts\python.exe' -m car_price_ml --help
+```

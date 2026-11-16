@@ -4,12 +4,15 @@ import re
 
 from car_crawler.utils.text import clean_text, fold
 from car_crawler.utils.url import normalize_url
+from car_crawler.pipelines.vehicle import vehicle_fields
 
 
+SCHEMA_VERSION = 2
 SCHEMA = (
     "source", "listing_id", "title", "brand", "model", "year", "price", "mileage",
     "fuel", "transmission", "body_type", "origin", "location", "seller_type",
     "posted_at", "url", "image", "crawl_time",
+    "condition", "seats", "engine_capacity_l", "trim",
 )
 
 BRANDS = {fold(name): name for name in (
@@ -126,4 +129,5 @@ def normalize_item(raw):
     item["url"] = normalize_url(raw.get("url"))
     item["image"] = normalize_url(raw.get("image"), item["url"]) if raw.get("image") else None
     item["crawl_time"] = raw.get("crawl_time") or datetime.now(timezone.utc).isoformat()
+    item.update(vehicle_fields(raw, fuel=item["fuel"]))
     return item

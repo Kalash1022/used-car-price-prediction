@@ -4,8 +4,24 @@ from urllib.parse import urlsplit
 from car_crawler.core.response import ParseResult
 from car_crawler.core.retry import RetryHint
 from car_crawler.parsers.common import ParseError, html, pagination
+from car_crawler.pipelines.vehicle import trim_from_title
 from car_crawler.utils.text import clean_text, fold
 from car_crawler.utils.url import normalize_url
+
+
+def seller_type(soup, base_url):
+    # Salon profiles are also hosted on <salon>.bonbanh.com, as seen in saved HTML.
+    for link in soup.select('.contact-box a[href]'):
+        target = normalize_url(link["href"], base_url)
+        if not target:
+            continue
+        parsed = urlsplit(target)
+        if parsed.hostname in ("bonbanh.com", "www.bonbanh.com"):
+            if re.search(r"(?:^|/)salon(?:[-/]|$)", parsed.path):
+                return "dealer"
+        elif parsed.hostname and parsed.hostname.endswith(".bonbanh.com"):
+            return "dealer"
+    return None
 
 
 class BonBanhParser:
@@ -30,14 +46,20 @@ class BonBanhParser:
         soup = html(response)
         if re.search(r"/xe-[^/]+-\d+/?$", urlsplit(response.url).path):
             return ParseResult(items=[self.detail(soup, response)])
+        base_url = response.url
+        base = soup.select_one("base[href]")
+        if base:
+            candidate = normalize_url(base["href"], response.url)
+            if candidate and urlsplit(candidate).netloc == urlsplit(response.url).netloc:
+                base_url = candidate
         urls = []
         for card in soup.select(".car-item"):
             link = card.select_one("a[href]")
             if link:
-                url = normalize_url(link["href"], response.url)
+                url = normalize_url(link["href"], base_url)
                 if url and scope(url):
                     urls.append(url)
-        urls.extend(pagination(soup, response.url, scope))
+        urls.extend(pagination(soup, base_url, scope))
         if not urls and not any(marker in fold(soup.get_text(" ", strip=True)) for marker in ("khong tim thay", "khong co tin")):
             raise ParseError("Bonbanh listing structure not recognized; inspect saved HTML")
         return ParseResult(urls=list(dict.fromkeys(urls)))
@@ -75,7 +97,10 @@ class BonBanhParser:
             "mileage_raw": fields.get("so km da di"), "fuel": fields.get("dong co"),
             "transmission": fields.get("hop so"), "body_type": fields.get("kieu dang"),
             "origin": fields.get("xuat xu"), "location": location,
-            "seller_type": "dealer" if soup.select_one('.contact-box a[href*="salon"]') else None,
+            "seller_type": seller_type(soup, response.url),
+            "condition": fields.get("tinh trang"), "seats": fields.get("so cho ngoi"),
+            "engine_capacity_l": fields.get("dong co"),
+            "trim": trim_from_title(title if separator else heading_text, crumbs.get("3"), crumbs.get("4"), fields.get("nam san xuat")),
             "posted_at": posted.group(1) if posted else None, "url": response.url,
             "image": image.get("content") if image else None, "crawl_time": response.fetched_at,
             "attributes_raw": fields,

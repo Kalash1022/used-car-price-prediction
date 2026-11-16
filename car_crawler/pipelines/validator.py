@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from car_crawler.utils.url import normalize_url
 
 
-def validate_item(item, raw=None):
+def validate_item(item, raw=None, *, reference_year=None):
     errors = []
     for key in ("source", "listing_id", "url"):
         if not item.get(key):
@@ -12,7 +12,8 @@ def validate_item(item, raw=None):
         errors.append("url must be HTTP/HTTPS")
     if item.get("price") is None or item["price"] <= 0:
         errors.append("price must be > 0 VND")
-    if item.get("year") is None or not 1886 <= item["year"] <= datetime.now(timezone.utc).year + 1:
+    reference_year = reference_year if reference_year is not None else datetime.now(timezone.utc).year
+    if item.get("year") is None or not 1886 <= item["year"] <= reference_year + 1:
         errors.append("year is missing or outside valid range")
     if item.get("mileage") is not None and item["mileage"] < 0:
         errors.append("mileage must be >= 0")
