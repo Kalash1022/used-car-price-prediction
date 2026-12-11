@@ -61,6 +61,7 @@ def main(argv=None):
     train.add_argument("--dataset-id", required=True)
     train.add_argument("--output-dir", type=Path, default=Path("."))
     train.add_argument("--seed", type=int, default=42)
+    train.add_argument("--split-id", help="Use a verified saved split, including source-restricted integration holdouts")
     train.add_argument("--learning-rate", type=float, default=0.03)
     train.add_argument("--max-iterations", type=int, default=10000)
     train.add_argument("--ridge", type=float, default=0.0)
@@ -214,7 +215,8 @@ def main(argv=None):
                                   plots=not args.no_plots, tree_max_depth=args.tree_max_depth,
                                   tree_min_samples_leaf=args.tree_min_samples_leaf,
                                   forest_estimators=args.forest_estimators, forest_max_depth=args.forest_max_depth,
-                                  forest_min_samples_leaf=args.forest_min_samples_leaf, usage_id=args.usage_id, review_id=args.review_id)
+                                  forest_min_samples_leaf=args.forest_min_samples_leaf, usage_id=args.usage_id,
+                                  review_id=args.review_id, split_id=args.split_id)
             print(json.dumps({"run_id": result["run_id"], "dataset_id": result["dataset_id"],
                               "partition_sizes": result["partition_sizes"], "selected_model": result["selected_model"],
                               "linear_converged": result["linear_converged"], "linear_iterations": result["linear_iterations"],

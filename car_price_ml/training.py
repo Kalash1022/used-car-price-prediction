@@ -77,7 +77,7 @@ def train(dataset_id, data_dir=Path("data"), output_dir=Path("."), seed=42, min_
           learning_rate=0.03, max_iterations=10000, ridge=0.0, min_category_count=5,
           min_group_size=20, plots=True, tree_max_depth=8, tree_min_samples_leaf=2,
           forest_estimators=100, forest_max_depth=10, forest_min_samples_leaf=2,
-          usage_id=None, review_id=None):
+          usage_id=None, review_id=None, split_id=None):
     if not SAFE_ID.fullmatch(dataset_id):
         raise ValueError("Invalid dataset ID")
     if not isinstance(min_samples, int) or min_samples < 3:
@@ -98,7 +98,19 @@ def train(dataset_id, data_dir=Path("data"), output_dir=Path("."), seed=42, min_
     rows = read_rows(dataset_dir / "observations.csv")
     if len(rows) < min_samples:
         raise ValueError(f"Dataset has {len(rows)} samples; at least {min_samples} required for this run")
-    split, split_path = save_split(dataset_dir, data_dir, seed)
+    if split_id is None:
+        split, split_path = save_split(dataset_dir, data_dir, seed)
+    else:
+        if not isinstance(split_id, str) or not SAFE_ID.fullmatch(split_id):
+            raise ValueError("Invalid saved split ID")
+        split_path = data_dir / "splits" / (split_id + ".json")
+        split = json.loads(split_path.read_text(encoding="utf-8"))
+        payload = {key: value for key, value in split.items() if key != "split_id"}
+        if (split.get("split_id") != split_id or split_id != "group-" + fingerprint(payload)[:16]
+                or split.get("dataset_id") != dataset_id
+                or split.get("dataset_fingerprint") != manifest["fingerprint"]
+                or split.get("seed") != seed):
+            raise ValueError("Saved split fingerprint, dataset or seed does not match")
     parts = partition_rows(rows, split)
     training, validation = parts["train"], parts["validation"]
     started = time.perf_counter()

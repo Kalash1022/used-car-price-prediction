@@ -1,0 +1,23 @@
+{
+  "retrieved_on": "2026-11-23",
+  "purpose": "Missing seats only; manufacturer/model references are inferred specifications, not VIN or registration verification.",
+  "references": [
+    {"listing_id": "133722810", "seats": 5, "source_url": "https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2018/EcoSport/18-ecosport.pdf", "source_note": "Ford 2018 EcoSport specifications: five seats. Seating inference across market; not engine specification transfer."},
+    {"listing_id": "135924330", "seats": 5, "source_url": "https://toyotamydinh.com.vn/xe-da-qua-su-dung/toyota-camry-2-5q-2021", "source_note": "Toyota Sure dealer's 2021 Camry 2.5Q: five seats; same model/year/trim as title."},
+    {"listing_id": "136000618", "seats": 5, "source_url": "https://www.porsche.com/stories/mobility/how-many-seats-are-there-in-a-porsche/", "source_note": "Porsche model seating guide dated March 2023: Macan five seats."},
+    {"listing_id": "135648026", "seats": 5, "source_url": "https://www.porsche.com/filestore/download/multimedia/en/macanpricelist/default/0db5726b-73fa-11e5-b99f-0019999cd470/MacanPricelist%C2%AE.pdf", "source_note": "Porsche Macan October 2015 model-range specification: five seats."},
+    {"listing_id": "136000790", "seats": 5, "source_url": "https://kiavietnam.com.vn/storage/brochures/morning-e-brochure-2020.pdf", "source_note": "Kia Morning manufacturer brochure: five seats across listed variants; model specification inference for 2021 Morning S."},
+    {"listing_id": "136000792", "seats": 5, "source_url": "https://www.honda.com.vn/o-to/san-pham/honda-brio/index.html", "source_note": "Honda Vietnam Brio G/RS specification: five seats; title identifies Brio RS."},
+    {"listing_id": "136001027", "seats": 7, "source_url": "https://showroom.vw.com.vn/assets/images/viloran/viloran-brochure.pdf", "source_note": "Vietnam-market Viloran design specification: seven seats; title identifies Luxury 2024."},
+    {"listing_id": "133964801", "seats": 8, "source_url": "https://toyotadongsaigon-xedaquasudung.bonbanh.com/chi-tiet-xe/id%2C7089507/", "source_note": "Toyota Sure dealer's 2016 Innova 2.0G specifies eight seats; source title identifies Innova G 2016."},
+    {"listing_id": "135081246", "seats": 5, "source_url": "https://vinfastauto.com/vn_vi/hinh-anh-vf6", "source_note": "VinFast VF6 manufacturer specification: five seats. Title identifies VF6 Plus; generic raw model remains unchanged and requires review."},
+    {"listing_id": "135850570", "seats": 5, "source_url": "https://www.kiavietnam.com.vn/chi-tiet-san-pham/soluto", "source_note": "Kia Soluto MT manufacturer specification: five seats. Model reference, not registration verification."},
+    {"listing_id": "135957968", "seats": 5, "source_url": "https://www.peugeotvietnam.vn/thuong-hieu/tin-tuc/su-kien/NEN-MUA-XE-HANG-NAO-GOI-Y-PEUGEOT-LUA-CHON-THONG-MINH-CHO-NAM-2025.html", "source_note": "Peugeot Vietnam identifies 2008 as a five-seat SUV; source record is 2025, title says 2026. Year disagreement is not corrected."},
+    {"listing_id": "135268681", "seats": 5, "source_url": "https://www.peugeotvietnam.vn/thuong-hieu/tin-tuc/khuyen-mai/PEUGEOT-UU-DAI-THANG-8-2025-CO-HOI-SO-HUU-SUV-CHAU-AU-VOI-CHI-PHI-CHI-TU-136-TRIEU-DONG.html", "source_note": "Peugeot Vietnam identifies 3008 as a five-seat SUV. Model-family reference; not verification of a particular 2023 vehicle."},
+    {"listing_id": "135989072", "seats": 5, "source_url": "https://www.honda.com.vn/o-to/san-pham/honda-city/index.html", "source_note": "Honda Vietnam City RS specification: five seats."},
+    {"listing_id": "136003270", "seats": 5, "source_url": "https://news.mazdausa.com/download/2018-Mazda3-Specification-Deck.pdf", "source_note": "Mazda 2018 Mazda3 specification: five seats for both sedan and hatchback. Seating inference across market only."},
+    {"listing_id": "136003452", "seats": 5, "source_url": "https://www.mazdausa.com/static/manuals/2022/cx-30/contents/03030403.html", "source_note": "2022 CX-30 owner manual lists driver, front passenger and three rear seating positions: five total."},
+    {"listing_id": "136004190", "seats": 5, "source_url": "https://danang.toyota.com.vn/vios-fdx9lz1rz3", "source_note": "Toyota Vietnam dealer Vios specification: five seats. Model-family inference for 2016; not claimed to be a 2016-specific certification."},
+    {"listing_id": "136006876", "seats": 5, "source_url": "https://www.toyota.com.vn/media/2q0p3dpb/bang-gia-05_2026.pdf", "source_note": "Toyota Wigo G manufacturer specification: five seats. Model/trim reference for 2024; source price values are not used."}
+  ]
+}

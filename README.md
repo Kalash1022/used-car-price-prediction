@@ -200,6 +200,44 @@ saved_models/<run_id>/       # bundle.json: model và preprocessing
 
 Độ phủ nghiêng Hà Nội/TP.HCM, nhóm xe hiếm còn ít mẫu; có kilomet cần xác minh và hai cặp tin nghi cùng xe chưa được xác nhận. Chia nhóm hiện theo source/listing ID nên chưa bảo đảm phát hiện mọi xe đăng lại dưới ID khác. Chưa có đánh giá theo thời gian dài hoặc API/UI.
 
+### Đợt bổ sung Chợ Tốt ngày 23/11/2026 — artifact trên máy hiện tại
+
+- Sao chép 575 quan sát Chợ Tốt từ `D:\DATA`, tương ứng 343 tin riêng biệt, trong đó 305 tin xe cũ; đối chiếu hash 1237 file. Giữ nguyên dữ liệu nguồn.
+- Sửa cách đọc nhãn số chỗ `carseats`. Bổ sung 23 tin còn thiếu: 6 từ mô tả gốc, 17 theo thông số hãng/nhà phân phối có URL; 28 tin chưa rõ cấu hình giữ thiếu. Không giải mã enum số thành số chỗ. Tham chiếu theo dòng xe chưa thay thế xác minh đăng ký/VIN.
+- Dataset chuẩn mới: 991 tin đạt phạm vi (719 Bonbanh + 272 Chợ Tốt). Sau khi giữ riêng 177 Test lịch sử và 84 tin cần rà soát, còn 730 tin: **Train 511 / Validation 109 / Test 110**. Test mới chỉ gồm Chợ Tốt chưa chấm; đây là holdout nguồn offline.
+- Run `20261123T135027_24cfd1c2`: chọn **Random Forest** bằng MAE Validation 415,38 triệu VND; Test MAE 285,86 triệu, RMSE 480,67 triệu, R² 0,2344. Sai số còn lớn. Linear GD chưa đạt ngưỡng hội tụ sau 10000 vòng. Không so trực tiếp với Test 100 cũ để kết luận cải thiện.
+- CSV theo mục đích tại `data/partitions/group-35b06d21daeb4ade/`: `train.csv`, `validation.csv`, `test.csv`, `historical_evaluation.csv`, `quarantine.csv`, `excluded.csv`, kèm manifest/hash. Báo cáo và biểu đồ cục bộ tại `reports/chotot_20261123/`. Có CSV riêng 23 tin đã bổ sung và 28 tin cần tra tiếp.
+
+Các bước nhập/bổ sung/tạo dữ liệu cho snapshot hiện tại:
+
+```powershell
+cd D:\ML\car-crawler
+& '.\.venv\Scripts\python.exe' -m scripts.import_chotot_data --source-dir D:\DATA\data
+& '.\.venv\Scripts\python.exe' -m scripts.inventory_chotot_evidence
+& '.\.venv\Scripts\python.exe' -m scripts.build_chotot_supplements
+& '.\.venv\Scripts\python.exe' -m car_price_ml prepare-data
+& '.\.venv\Scripts\python.exe' -m scripts.prepare_chotot_training
+```
+
+Quy tắc tham chiếu trong `examples/chotot_seat_references_20261123.json`; cấu hình fit trong `examples/train_chotot_20261123.json`. Các script của đợt này từ chối thay đổi inventory/supplement/split đã đóng băng; dữ liệu mới cần phiên bản mới. Các ID trên phụ thuộc snapshot và phiên bản mã nguồn.
+
+Dự đoán bằng model mới, hoặc mở lại báo cáo từ kết quả Test đã lưu:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m car_price_ml predict --run-id 20261123T135027_24cfd1c2 --input examples/predict_car.json
+& '.\.venv\Scripts\python.exe' -m scripts.report_chotot_training
+```
+
+Lệnh report không chấm lại Test. Model/dataset cục bộ này chưa được nhúng vào notebook hay đưa lên GitHub. Ledger `usage-894f374f455145fc` được lập trước run ngày 11/12/2026 và đã cũ; cần tạo ledger mới trước lượt phát triển tiếp.
+
+### Dataset DATA ngày 11/12/2026 — artifact trên máy hiện tại
+
+- Nguồn `D:\DATA\data\datasets\used-cars-v1-cefc90b244c173b6\observations.csv`: 48.664 tin đã lọc. Bản dẫn xuất `used-cars-v1-dec485021d010071` có 47.965 tin; 699 tin được giữ riêng do thuộc Test cũ hoặc nghi trùng với Test cũ.
+- Split `group-a8b86ddc17b8a764`: Train 33.762 / Validation 7.233 / Test 6.970, seed 42. Tập được gom theo nhóm tin và ứng viên trùng; đây không phải Test theo thời gian. CSV nằm trong `data/partitions/group-a8b86ddc17b8a764/` trên máy đã chuẩn bị dữ liệu.
+- Run `20261211T092604_3c86b8ba` chọn Decision Tree theo MAE Validation 266,39 triệu VND. Test chưa được chấm. Đây là cấu hình thử; Linear chưa hội tụ sau 500 vòng. Không so trực tiếp với kết quả trên các tập Test khác.
+- Script `scripts/prepare_data_20261211.py` dành cho snapshot và lịch sử dữ liệu cụ thể trên máy này; cần file nguồn, ledger cũ và các dataset local mà script tham chiếu. Clone repo không mang theo các tệp đó, các tập CSV hay model đã fit. Notebook Colab chia sẻ trước đây chưa được cập nhật theo run này.
+- Chưa hoàn thành tạo ledger sau run mới; trước lượt phát triển tiếp cần chạy `python -m car_price_ml build-usage`, xác nhận Test mới được bảo vệ, và không sử dụng ledger cũ để fit tiếp.
+
 ## 8. Tài liệu và kiểm thử
 
 | Tài liệu | Nội dung |

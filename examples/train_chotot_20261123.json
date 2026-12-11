@@ -1,0 +1,18 @@
+{
+  "dataset_id": "used-cars-v1-babcd287eed6c509",
+  "parent_dataset_id": "used-cars-v1-516ac1b464ab4de2",
+  "usage_id_before_fit": "usage-2258f27cc67b6b06",
+  "split_id": "group-35b06d21daeb4ade",
+  "seed": 42,
+  "partition_sizes": {"train": 511, "validation": 109, "test": 110},
+  "models": ["global_median", "grouped_median", "linear_regression", "decision_tree", "random_forest"],
+  "selection_metric": "validation_mae_vnd",
+  "preprocessing_fit_partition": "train",
+  "min_category_count": 5,
+  "min_group_size": 20,
+  "linear_regression": {"learning_rate": 0.03, "max_iterations": 10000, "ridge": 0.01},
+  "decision_tree": {"max_depth": 8, "min_samples_leaf": 2},
+  "random_forest": {"n_estimators": 100, "max_depth": 10, "min_samples_leaf": 2, "max_features": "sqrt"},
+  "test_policy": "Chotot offline source holdout; no Test scoring until Validation selection; no tuning after Test",
+  "hyperparameter_search_in_this_run": false
+}

@@ -101,6 +101,32 @@ class RawReader:
     def __init__(self, data_dir):
         self.root = Path(data_dir).resolve()
         self.inputs = {}
+        self.spec_path = self.root / "enrichments" / "vehicle_specs_chotot_20261123.json"
+        self.specs = (json.loads(self.spec_path.read_text(encoding="utf-8"))["entries"]
+                      if self.spec_path.is_file() else {})
+
+    def recover_seats(self, raw, snapshot_id):
+        """Apply an observation-bound, sourced supplement without rewriting raw."""
+        key = f"{raw.get('source')}:{raw.get('listing_id')}:{snapshot_id}"
+        supplement = self.specs.get(key)
+        if supplement is None:
+            return raw, []
+        if supplement["raw_fingerprint"] != fingerprint(raw):
+            raise ValueError("Seat supplement no longer matches the frozen raw observation")
+        if normalize_item(raw)["seats"] is not None:
+            return raw, []
+        count = supplement["seats"]
+        if isinstance(count, bool) or not isinstance(count, int) or count < 1:
+            raise ValueError("Invalid supplemented seat count")
+        if not supplement.get("source_url") or not supplement.get("method"):
+            raise ValueError("Seat supplement requires traceable source evidence")
+        self.track(self.spec_path)
+        for evidence in supplement.get("local_evidence", []):
+            path = self.root / evidence["path"]
+            if sha256_file(path) != evidence["sha256"]:
+                raise ValueError("Supplement source evidence hash mismatch")
+            self.track(path)
+        return {**raw, "seats": count}, ["seats_from_" + supplement["method"]]
 
     def track(self, path):
         path = Path(path).resolve()
@@ -173,6 +199,9 @@ class RawReader:
                         raise ValueError(f"{relative}: cannot identify snapshot from source and filename")
                     raw["source"] = source
                     response_file, flags = self.recover_seller(raw, snapshot_id) if not reasons else (None, [])
+                    if not reasons:
+                        raw, supplement_flags = self.recover_seats(raw, snapshot_id)
+                        flags.extend(supplement_flags)
                     yield raw, {"snapshot_id": snapshot_id, "source_file": relative, "source_row": index,
                                 "response_file": response_file, "quality_flags": flags}, reasons, details
 

@@ -71,7 +71,7 @@ def vehicle_fields(raw, fuel=None):
         trim = trim_from_title(raw.get("title"), raw.get("brand"), raw.get("model"), raw.get("year"))
     return {
         "condition": condition(attribute("condition", "tinh trang", "condition_ad")),
-        "seats": seats(attribute("seats", "so cho ngoi")),
+        "seats": seats(attribute("seats", "so cho ngoi", "carseats")),
         "engine_capacity_l": None if fuel == "electric" else capacity_l(engine, explicit_litres=raw.get("engine_capacity_l") not in (None, "")),
         "trim": trim,
     }

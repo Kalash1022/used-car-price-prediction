@@ -1,17 +1,18 @@
+
 {
   "condition": "used",
   "brand": "Toyota",
-  "model": "Vios",
-  "trim": "1.5 G",
-  "year": 2019,
-  "mileage": 60000,
-  "fuel": "gasoline",
+  "model": "Fortuner",
+  "trim": "2.4G 4x2 AT",
+  "year": 2018,
+  "mileage": 12000,
+  "fuel": "diesel",
   "transmission": "automatic",
-  "body_type": "sedan",
-  "engine_capacity_l": 1.5,
-  "seats": 5,
-  "origin": "domestic",
+  "body_type": "suv",
+  "engine_capacity_l": 2.4,
+  "seats": 7,
+  "origin": "imported",
   "location": "Hà Nội",
-  "seller_type": "individual",
-  "valuation_time": "2026-11-12T00:00:00+07:00"
+  "seller_type": "dealer",
+  "valuation_time": "2026-11-16T00:00:00+07:00"
 }
