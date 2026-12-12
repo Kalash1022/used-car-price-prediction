@@ -1,0 +1,17 @@
+{
+  "condition": "used",
+  "brand": "Honda",
+  "model": "CRV",
+  "trim": "L",
+  "year": 2021,
+  "mileage": 80000,
+  "fuel": "gasoline",
+  "transmission": "automatic",
+  "body_type": "suv",
+  "engine_capacity_l": 1.5,
+  "seats": 7,
+  "origin": "domestic",
+  "location": "Hà Nội",
+  "seller_type": "dealer",
+  "valuation_time": "2026-12-09T19:08:58.942115+00:00"
+}

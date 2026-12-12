@@ -1,0 +1,17 @@
+{
+  "condition": "used",
+  "brand": "Kia",
+  "model": "Morning",
+  "trim": "MT",
+  "year": 2021,
+  "mileage": 54300,
+  "fuel": "gasoline",
+  "transmission": "manual",
+  "body_type": "hatchback",
+  "engine_capacity_l": 1.25,
+  "seats": 5,
+  "origin": "domestic",
+  "location": "Tây Ninh",
+  "seller_type": null,
+  "valuation_time": "2026-12-09T22:54:55.231338+00:00"
+}

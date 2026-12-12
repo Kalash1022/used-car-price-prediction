@@ -2,7 +2,7 @@
 
 Dự án dự đoán **giá rao bán xe đã qua sử dụng, 4–9 chỗ** tại Việt Nam: thu thập dữ liệu → kiểm tra chất lượng → tiền xử lý → huấn luyện → đánh giá → dự đoán.
 
-**Thuật toán ML cốt lõi tự cài bằng Python và NumPy**, gồm hai baseline trung vị, Linear Regression bằng Batch Gradient Descent, Decision Tree và Random Forest. Không dùng Scikit-learn, TensorFlow, PyTorch, XGBoost, LightGBM hoặc CatBoost để thay thế thuật toán. Matplotlib dùng vẽ biểu đồ; Requests và Beautiful Soup dùng cho crawler.
+**Thuật toán ML cốt lõi tự cài bằng Python và NumPy**, gồm hai baseline trung vị, Linear Regression bằng Batch Gradient Descent, Decision Tree và KNN hồi quy tùy chọn. Không dùng Scikit-learn, TensorFlow, PyTorch, XGBoost, LightGBM hoặc CatBoost để thay thế thuật toán. Matplotlib dùng vẽ biểu đồ; Requests và Beautiful Soup dùng cho crawler.
 
 Crawler tự xây dựng, không dùng Scrapy; có spider Bonbanh, Chợ Tốt Xe và JSON-LD mẫu. Tuổi xe được tính theo thời điểm quan sát/định giá, múi giờ UTC+7.
 
@@ -87,6 +87,24 @@ Sửa [examples/predict_car.json](examples/predict_car.json) để thử xe khá
 
 JSON không hỗ trợ chú thích `//` và không có dấu phẩy sau trường cuối. Kilomet tính bằng km; thiếu kilomet dùng `null`, khác với `0`. Xe điện dùng `"fuel": "electric"`, `"engine_capacity_l": null`. Thời điểm định giá có múi giờ; nếu bỏ trường này, dùng thời điểm yêu cầu hiện tại UTC+7.
 
+### Xử lý kilomet thiếu
+
+Pipeline `Preprocessor` tính trung vị kilomet từ dữ liệu fit, thay giá trị thiếu khi biến đổi và tạo thêm đặc trưng `mileage_missing`. Giá trị trung vị cùng tham số biến đổi được lưu trong model; khi dự đoán nhập `"mileage": null` để dùng lại chúng. Các mô hình dùng ma trận đặc trưng (Linear Regression, Decision Tree và KNN) dùng kilomet; hai baseline trung vị giá không dùng kilomet. Trong cross-validation, mỗi fold fit trung vị từ phần Train của fold. Khi refit trên Train + Validation sau khi chọn cấu hình, trung vị được tính lại từ phần refit.
+
+Để xem kết quả với phân chia đã lưu của dataset `used-cars-v1-d35c47b5b4f3a7ac`, chạy tại thư mục dự án:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m scripts.export_mileage_median_20261211
+```
+
+Kết quả nằm trong `data/derived/used-cars-v1-d35c47b5b4f3a7ac-mileage-median/`. Hai CSV chỉ là bảng đối chiếu: `mileage` là dữ liệu gốc, `mileage_for_model` là giá trị hiển thị sau điền và `mileage_missing` ghi nhận thiếu ban đầu. Không dùng hai bảng này làm đầu vào huấn luyện: pipeline cần tự fit trên đúng tập Train của lần chạy. Dataset phải tồn tại trong `data/ml/`; thư mục `data/` không có sẵn sau khi clone Git. Lệnh không ghi đè kết quả đã tồn tại; có thể chọn thư mục khác bằng `--output`.
+
+### Tập Test hồi cứu và quy tắc model mới
+
+Split `group-3a65f6f44dbb8282` của dataset `used-cars-v1-d35c47b5b4f3a7ac` có 32.564 Train, 4.496 Validation và 2.371 Test. Các tệp xuất nằm ở `data/partitions/group-3a65f6f44dbb8282-retrospective-v3/`, với `partition` là tập mới và `prior_partition` là tập trước khi chia; khi huấn luyện dùng `--dataset-id used-cars-v1-d35c47b5b4f3a7ac --split-id group-3a65f6f44dbb8282`. Đây là Test hồi cứu từ dữ liệu đã tham gia phát triển, chỉ cho kết quả tham khảo; đánh giá cuối cần Test độc lập mới. Các cặp nghi trùng được xếp cùng tập nhưng không loại trừ mọi tin đăng lại. Việc huấn luyện vẫn phải vượt kiểm tra `--usage-id` và bảo vệ các Test lịch sử.
+
+Model huấn luyện mới lưu chính sách làm sạch và bảng tham chiếu trong preprocessing. Các quy tắc được áp dụng cho Train, Validation, Test, các fold CV, refit và dự đoán. Chỉ suy luận dung tích khi thiếu, cấu hình khớp đủ điều kiện và `title` xác nhận dòng xe, phiên bản, năm; bỏ trống nếu không chắc. Giá trị suy luận không phải xác minh xe bằng VIN. Model cũ không có chính sách này tiếp tục dùng cách xử lý cũ. Notebook Colab chứa bản mã nhúng riêng và cần cập nhật trước khi dùng thay đổi này trên Colab.
+
 Với input trên, model mẫu trả khoảng **377.571.429 VND**, tuổi xe **7**, kèm các danh mục chưa gặp khi fit. Đây là **giá rao bán ước tính**, không phải giá giao dịch được xác nhận.
 
 Muốn lưu artifact ở nơi khác:
@@ -137,10 +155,18 @@ Với **dataset mới của một thực nghiệm độc lập**, chưa có Test
 
 - Chia theo nhóm tin: **70% Train / 15% Validation / 15% Test**, seed **42**. Nhóm không chồng giữa các tập.
 - Median/scaler/one-hot chỉ học từ Train. Baseline nhóm cần tối thiểu 20 mẫu, fallback hãng rồi toàn Train.
-- Huấn luyện hai baseline và ba thuật toán, chọn model bằng MAE trên Validation; không tự chấm Test trong lệnh train.
+- Mặc định huấn luyện hai baseline, Linear Regression không Ridge, Ridge Regression và Decision Tree; chọn model bằng MAE trên Validation, không tự chấm Test trong lệnh train. Hệ số Ridge mặc định 0,01, đổi bằng `--ridge` với giá trị dương.
 - Mặc định cần ít nhất 500 mẫu. Để thử kỹ thuật với dữ liệu nhỏ hơn, thêm `--allow-small-data`; báo cáo ghi rõ giới hạn này.
 
 Nếu workspace đã có lịch sử Test, làm theo [ML_REVIEW.md](docs/ML_REVIEW.md): dựng usage ledger, rà soát nhóm, tạo development không chứa nhóm được bảo vệ và truyền `--usage-id` cho train. Không trộn dữ liệu rồi chia lại để gọi Test cũ là Test mới.
+
+Trong run mới, `--model linear_regression` chọn hồi quy không Ridge; `--model ridge_regression` chọn mô hình Ridge. Cả hai dùng bộ giải NumPy chung, học hệ số riêng và có điểm Validation riêng. Các run cũ dùng tên `linear_regression` cho cả hai trường hợp: xem `params.ridge` trong bundle hoặc trường `ridge` khi dự đoán để biết chính xác.
+
+### Thêm KNN vào một lượt huấn luyện
+
+Với dataset development đủ điều kiện theo quy tắc trên, thêm `--include-knn --knn-neighbors 5` vào lệnh `train`. KNN tìm 5 mẫu Train gần nhất theo khoảng cách Euclid trên đặc trưng đã tiền xử lý, rồi lấy trung bình giá. Dùng `--model knn` khi dự đoán từ **run có lưu KNN**. File mẫu `examples/cv_knn.json` cho phép chỉ định các cấu hình KNN trong lệnh `cross-validate --config examples/cv_knn.json`.
+
+KNN lưu ma trận đặc trưng và nhãn Train trong bundle; file model có thể lớn và tính khoảng cách trên tập lớn có thể chậm. Điểm KNN trên Train có thể bao gồm chính mẫu đang xét làm hàng xóm, vì vậy cần dùng Validation để so sánh. Run cũ không tự có KNN; xem thêm [ML_TRAINING.md](docs/ML_TRAINING.md).
 
 Lệnh train in `RUN_ID`. Đánh giá mặc định trên Validation, dự đoán bằng model vừa huấn luyện:
 
@@ -168,7 +194,7 @@ Model refit mẫu chỉ kèm metadata cần cho inference; clone/khôi phục de
 ```text
 car_crawler/                 # Engine, scheduler, downloader, spider, parser, pipeline
 car_price_ml/                # Dataset, quality, preprocessing, split/CV, train/evaluate/predict
-  models/                    # Baseline, Linear GD, CART, Random Forest tự cài
+  models/                    # Baseline, Linear GD, CART tự cài
 examples/                    # Input dự đoán và cấu hình CV mẫu
 notebooks/                   # Notebook chia sẻ, có source/model nhúng
 scripts/                     # Khôi phục demo, xuất Colab/CSV và báo cáo
@@ -205,7 +231,7 @@ saved_models/<run_id>/       # bundle.json: model và preprocessing
 - Sao chép 575 quan sát Chợ Tốt từ `D:\DATA`, tương ứng 343 tin riêng biệt, trong đó 305 tin xe cũ; đối chiếu hash 1237 file. Giữ nguyên dữ liệu nguồn.
 - Sửa cách đọc nhãn số chỗ `carseats`. Bổ sung 23 tin còn thiếu: 6 từ mô tả gốc, 17 theo thông số hãng/nhà phân phối có URL; 28 tin chưa rõ cấu hình giữ thiếu. Không giải mã enum số thành số chỗ. Tham chiếu theo dòng xe chưa thay thế xác minh đăng ký/VIN.
 - Dataset chuẩn mới: 991 tin đạt phạm vi (719 Bonbanh + 272 Chợ Tốt). Sau khi giữ riêng 177 Test lịch sử và 84 tin cần rà soát, còn 730 tin: **Train 511 / Validation 109 / Test 110**. Test mới chỉ gồm Chợ Tốt chưa chấm; đây là holdout nguồn offline.
-- Run `20261123T135027_24cfd1c2`: chọn **Random Forest** bằng MAE Validation 415,38 triệu VND; Test MAE 285,86 triệu, RMSE 480,67 triệu, R² 0,2344. Sai số còn lớn. Linear GD chưa đạt ngưỡng hội tụ sau 10000 vòng. Không so trực tiếp với Test 100 cũ để kết luận cải thiện.
+- Run lịch sử `20261123T135027_24cfd1c2`: từng chọn **Random Forest** bằng MAE Validation 415,38 triệu VND; Test MAE 285,86 triệu, RMSE 480,67 triệu, R² 0,2344. Thuật toán này đã được bỏ khỏi pipeline hiện tại; số liệu được giữ để truy vết và run này cần chọn model còn hỗ trợ khi dự đoán. Không so trực tiếp với Test 100 cũ để kết luận cải thiện.
 - CSV theo mục đích tại `data/partitions/group-35b06d21daeb4ade/`: `train.csv`, `validation.csv`, `test.csv`, `historical_evaluation.csv`, `quarantine.csv`, `excluded.csv`, kèm manifest/hash. Báo cáo và biểu đồ cục bộ tại `reports/chotot_20261123/`. Có CSV riêng 23 tin đã bổ sung và 28 tin cần tra tiếp.
 
 Các bước nhập/bổ sung/tạo dữ liệu cho snapshot hiện tại:
@@ -234,9 +260,38 @@ Lệnh report không chấm lại Test. Model/dataset cục bộ này chưa đư
 
 - Nguồn `D:\DATA\data\datasets\used-cars-v1-cefc90b244c173b6\observations.csv`: 48.664 tin đã lọc. Bản dẫn xuất `used-cars-v1-dec485021d010071` có 47.965 tin; 699 tin được giữ riêng do thuộc Test cũ hoặc nghi trùng với Test cũ.
 - Split `group-a8b86ddc17b8a764`: Train 33.762 / Validation 7.233 / Test 6.970, seed 42. Tập được gom theo nhóm tin và ứng viên trùng; đây không phải Test theo thời gian. CSV nằm trong `data/partitions/group-a8b86ddc17b8a764/` trên máy đã chuẩn bị dữ liệu.
-- Run `20261211T092604_3c86b8ba` chọn Decision Tree theo MAE Validation 266,39 triệu VND. Test chưa được chấm. Đây là cấu hình thử; Linear chưa hội tụ sau 500 vòng. Không so trực tiếp với kết quả trên các tập Test khác.
+- Run `20261211T092604_3c86b8ba` chọn Decision Tree theo MAE Validation 266,39 triệu VND. Test 6.970 mẫu đã chấm một lần: MAE 263,32 triệu, RMSE 554,36 triệu, R² 0,7292. Đây là cấu hình thử; Linear chưa hội tụ sau 500 vòng. Không so trực tiếp với kết quả trên các tập Test khác; Test này đã xem và cần giữ ngoài các lượt phát triển tiếp.
 - Script `scripts/prepare_data_20261211.py` dành cho snapshot và lịch sử dữ liệu cụ thể trên máy này; cần file nguồn, ledger cũ và các dataset local mà script tham chiếu. Clone repo không mang theo các tệp đó, các tập CSV hay model đã fit. Notebook Colab chia sẻ trước đây chưa được cập nhật theo run này.
 - Chưa hoàn thành tạo ledger sau run mới; trước lượt phát triển tiếp cần chạy `python -m car_price_ml build-usage`, xác nhận Test mới được bảo vệ, và không sử dụng ledger cũ để fit tiếp.
+
+### Development đã xử lý sau rà soát — 11/12/2026
+
+Dataset cục bộ `used-cars-v1-e2136ec181400003` được dẫn xuất từ Train/Validation
+của split trên: Train **32.564**, Validation **6.867**, cách ly **1.564** tin
+có cờ mâu thuẫn hoặc nghi trùng. Các cặp nghi trùng chưa được xác nhận cùng xe.
+Dataset này không chứa Test; các tập cũ và nguồn D:\DATA được giữ nguyên.
+
+Thư mục `data/ml/used-cars-v1-e2136ec181400003/` có `train.csv`,
+`validation.csv`, `quarantine.csv`, `changes.csv`, manifest/hash và bản nguồn
+đóng băng. `car_price_ml/cleaning_rules_20261211.py` chứa quy tắc chuẩn hóa;
+phải dùng cùng quy tắc khi phát triển model và xử lý đầu vào dự đoán sau này.
+Chưa có model được fit trên phiên bản này; cần hoàn thành usage ledger, bảo vệ
+các nhóm Test đã xem, và tạo Test mới trước khi đưa ra đánh giá độc lập.
+
+### Bổ sung dung tích bằng tài liệu xe — 11/12/2026
+
+Dataset local `used-cars-v1-d35c47b5b4f3a7ac` dẫn xuất từ bộ development đã
+xử lý, bổ sung dung tích động cơ cho 25 tin có thông tin hãng, năm, phiên bản,
+nhiên liệu, hộp số và xuất xứ khớp quy tắc tại
+`examples/engine_reference_rules_20261211.json`. Dung tích là **suy luận theo
+tài liệu công bố**, chưa được xác nhận bằng VIN/đăng kiểm từng xe; các tin
+không đủ căn cứ vẫn giữ thiếu. Tệp `engine_enrichments.csv` và thư mục `inputs/`
+trong dataset lưu ID tin, URL, hash và bản chụp nguồn. Không dùng giá hoặc
+kilomet từ tài liệu tham khảo.
+
+Bộ này vẫn chỉ gồm Train/Validation lịch sử; chưa fit model hoặc đánh giá Test
+mới. Cần hoàn thành usage ledger trước khi phát triển tiếp và bảo đảm cách
+xử lý suy luận thông số được áp dụng nhất quán cho xe dự đoán sau này.
 
 ## 8. Tài liệu và kiểm thử
 

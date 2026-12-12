@@ -48,13 +48,13 @@ class TrainingTests(unittest.TestCase):
 
     def fitted(self, dataset=None):
         return train((dataset or self.dataset).name, self.data, self.root, min_samples=3,
-                     max_iterations=1500, min_category_count=1, min_group_size=3, plots=False, forest_estimators=5)
+                     max_iterations=1500, min_category_count=1, min_group_size=3, plots=False)
 
     def test_end_to_end_artifacts_split_save_load_and_validation_evaluation(self):
         result = self.fitted()
         self.assertEqual(result["partition_sizes"], {"train": 42, "validation": 9, "test": 9})
         self.assertFalse(result["test_evaluated"])
-        self.assertEqual(set(result["validation_scores"]), {"global_median", "grouped_median", "linear_regression", "decision_tree", "random_forest"})
+        self.assertEqual(set(result["validation_scores"]), {"global_median", "grouped_median", "linear_regression", "decision_tree"})
         metadata, bundle, split = load_run(result["run_id"], self.root)
         self.assertEqual(bundle["preprocessing"]["fit_sample_count"], 42)
         self.assertEqual(metadata["seed"], 42)
@@ -91,7 +91,7 @@ class TrainingTests(unittest.TestCase):
     def test_training_exports_png_plots_without_evaluating_test(self):
         with patch.dict(os.environ, {"MPLCONFIGDIR": str(self.root / "matplotlib")}):
             result = train(self.dataset.name, self.data, self.root, min_samples=3,
-                           max_iterations=2, plots=True, forest_estimators=3)
+                           max_iterations=2, plots=True)
         folder = self.root / "experiments" / result["run_id"]
         for name in ("training_loss.png", "train_price_distribution.png", "validation_diagnostics.png"):
             content = (folder / name).read_bytes()
@@ -110,7 +110,7 @@ class TrainingTests(unittest.TestCase):
         item = prediction_record(raw, "2026-11-12T00:00:00Z")
         expected = predictions(bundle, [item])["linear_regression"][0]
         self.assertEqual(output["estimated_asking_price_vnd"], round(expected))
-        for name in ("decision_tree", "random_forest"):
+        for name in ("decision_tree",):
             output = predict(result["run_id"], raw, self.root, "2026-11-12T00:00:00Z", name)
             self.assertEqual(output["estimated_asking_price_vnd"], round(predictions(bundle, [item])[name][0]))
         for bad in ({**raw, "condition": "new"}, {**raw, "seats": 29}, {**raw, "year": 2027},
@@ -139,7 +139,7 @@ class TrainingTests(unittest.TestCase):
         with patch("sys.stdout"), patch("sys.stderr"):
             self.assertEqual(main(["split", "--data-dir", str(self.data), "--dataset-id", self.dataset.name]), 0)
             self.assertEqual(main(["train", "--data-dir", str(self.data), "--dataset-id", self.dataset.name,
-                                   "--output-dir", str(self.root), "--allow-small-data", "--max-iterations", "20", "--no-plots", "--forest-estimators", "3"]), 0)
+                                   "--output-dir", str(self.root), "--allow-small-data", "--max-iterations", "20", "--no-plots"]), 0)
             run_id = next((self.root / "saved_models").iterdir()).name
             self.assertEqual(main(["evaluate", "--data-dir", str(self.data), "--output-dir", str(self.root), "--run-id", run_id]), 0)
             input_path = self.root / "input.json"

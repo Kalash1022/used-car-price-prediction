@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "candidates": [
+    {"name": "grouped_median", "model": "grouped_median", "params": {"min_group_size": 20}},
+    {"name": "knn_5", "model": "knn", "params": {"n_neighbors": 5}},
+    {"name": "knn_10", "model": "knn", "params": {"n_neighbors": 10}}
+  ]
+}

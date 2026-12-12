@@ -34,7 +34,7 @@ class ProjectFixture(unittest.TestCase):
                      "crawl_time": "2025-01-01T00:00:00Z"} for i in range(61)]
         self.dataset = self.prepare()
         self.source = train(self.dataset.name, self.data, self.root, min_samples=3, max_iterations=3,
-                            forest_estimators=1, plots=False)
+                            plots=False)
         self.cv = cross_validate(self.source["run_id"], self.data, self.root, n_splits=3,
                                  config={"schema_version": 1, "candidates": [
                                      {"name": "selected_tree", "model": "decision_tree", "params": {"max_depth": 3}}]})
@@ -136,7 +136,7 @@ class RefitTests(ProjectFixture):
             if row["listing_id"] in listings:
                 row.update(price_raw=10 ** 13, mileage_raw=10 ** 9, brand="ORIGINAL_TEST_ONLY")
         new_dataset = self.prepare()
-        source = train(new_dataset.name, self.data, self.root, min_samples=3, max_iterations=3, forest_estimators=1, plots=False)
+        source = train(new_dataset.name, self.data, self.root, min_samples=3, max_iterations=3, plots=False)
         cv = cross_validate(source["run_id"], self.data, self.root, n_splits=3,
                             config={"schema_version": 1, "candidates": [
                                 {"name": "selected_tree", "model": "decision_tree", "params": {"max_depth": 3}}]})

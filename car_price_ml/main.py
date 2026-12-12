@@ -56,7 +56,7 @@ def main(argv=None):
     split.add_argument("--data-dir", type=Path, default=Path("data"))
     split.add_argument("--dataset-id", required=True)
     split.add_argument("--seed", type=int, default=42)
-    train = commands.add_parser("train", help="Fit train-only preprocessing, baselines, linear regression, tree and forest")
+    train = commands.add_parser("train", help="Fit train-only preprocessing and models; KNN is optional")
     train.add_argument("--data-dir", type=Path, default=Path("data"))
     train.add_argument("--dataset-id", required=True)
     train.add_argument("--output-dir", type=Path, default=Path("."))
@@ -64,14 +64,13 @@ def main(argv=None):
     train.add_argument("--split-id", help="Use a verified saved split, including source-restricted integration holdouts")
     train.add_argument("--learning-rate", type=float, default=0.03)
     train.add_argument("--max-iterations", type=int, default=10000)
-    train.add_argument("--ridge", type=float, default=0.0)
+    train.add_argument("--ridge", type=float, default=0.01, help="Positive Ridge penalty for ridge_regression (default 0.01); ordinary linear remains unregularized")
     train.add_argument("--min-category-count", type=int, default=5)
     train.add_argument("--min-group-size", type=int, default=20)
     train.add_argument("--tree-max-depth", type=int, default=8)
     train.add_argument("--tree-min-samples-leaf", type=int, default=2)
-    train.add_argument("--forest-estimators", type=int, default=100)
-    train.add_argument("--forest-max-depth", type=int, default=10)
-    train.add_argument("--forest-min-samples-leaf", type=int, default=2)
+    train.add_argument("--include-knn", action="store_true", help="Also fit and evaluate exact KNN (can use substantial time and storage)")
+    train.add_argument("--knn-neighbors", type=int, default=5, help="Number of neighbors for KNN; default 5")
     train.add_argument("--allow-small-data", action="store_true", help="Pipeline smoke run with <500 samples; reports label this explicitly")
     train.add_argument("--no-plots", action="store_true")
     train.add_argument("--usage-id", help="Required after a usage ledger exists; block historical Test groups before fitting")
@@ -124,7 +123,7 @@ def main(argv=None):
     predict.add_argument("--input", type=Path, required=True)
     predict.add_argument("--output-dir", type=Path, default=Path("."))
     predict.add_argument("--observed-at", help="Offset-aware valuation timestamp; overrides valuation_time in JSON")
-    predict.add_argument("--model", choices=("global_median", "grouped_median", "linear_regression", "decision_tree", "random_forest"))
+    predict.add_argument("--model", choices=("global_median", "grouped_median", "linear_regression", "ridge_regression", "decision_tree", "knn"))
     args = parser.parse_args(argv)
     try:
         if args.command == "prepare-development":
@@ -213,13 +212,13 @@ def main(argv=None):
                                   learning_rate=args.learning_rate, max_iterations=args.max_iterations, ridge=args.ridge,
                                   min_category_count=args.min_category_count, min_group_size=args.min_group_size,
                                   plots=not args.no_plots, tree_max_depth=args.tree_max_depth,
-                                  tree_min_samples_leaf=args.tree_min_samples_leaf,
-                                  forest_estimators=args.forest_estimators, forest_max_depth=args.forest_max_depth,
-                                  forest_min_samples_leaf=args.forest_min_samples_leaf, usage_id=args.usage_id,
-                                  review_id=args.review_id, split_id=args.split_id)
+                                  tree_min_samples_leaf=args.tree_min_samples_leaf, usage_id=args.usage_id,
+                                  review_id=args.review_id, split_id=args.split_id, include_knn=args.include_knn,
+                                  knn_neighbors=args.knn_neighbors)
             print(json.dumps({"run_id": result["run_id"], "dataset_id": result["dataset_id"],
                               "partition_sizes": result["partition_sizes"], "selected_model": result["selected_model"],
                               "linear_converged": result["linear_converged"], "linear_iterations": result["linear_iterations"],
+                              "ridge_converged": result["ridge_converged"], "ridge_iterations": result["ridge_iterations"],
                               "test_evaluated": result["test_evaluated"],
                               "validation": {name: scores["overall"] for name, scores in result["validation_scores"].items()}}, ensure_ascii=False))
             return 0

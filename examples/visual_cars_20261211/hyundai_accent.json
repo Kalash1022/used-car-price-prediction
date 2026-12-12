@@ -1,0 +1,17 @@
+{
+  "condition": "used",
+  "brand": "Hyundai",
+  "model": "Accent",
+  "trim": "1.4 MT",
+  "year": 2022,
+  "mileage": 41000,
+  "fuel": "gasoline",
+  "transmission": "manual",
+  "body_type": "sedan",
+  "engine_capacity_l": 1.4,
+  "seats": 5,
+  "origin": "domestic",
+  "location": "Đắk Lắk",
+  "seller_type": "dealer",
+  "valuation_time": "2026-12-09T19:21:55.796489+00:00"
+}

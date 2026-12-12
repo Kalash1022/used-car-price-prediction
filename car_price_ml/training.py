@@ -18,17 +18,17 @@ from car_price_ml.artifacts import atomic_json
 from car_price_ml.data import SAFE_ID, fingerprint, git_commit, sha256_file, verify_dataset, write_json
 from car_price_ml.evaluation import regression_metrics, subgroup_metrics
 from car_price_ml.models.baseline import MedianBaseline
-from car_price_ml.models.linear import LinearRegression
+from car_price_ml.models.linear import OrdinaryLinearRegression, RidgeRegression
+from car_price_ml.models.knn import KNNRegressor
 from car_price_ml.models.tree import DecisionTreeRegressor
-from car_price_ml.models.forest import RandomForestRegressor
 from car_price_ml.models.serialization import model_from_payload, model_payload
 from car_price_ml.preprocessing import CATEGORICAL, Preprocessor, category
 from car_price_ml.quality import read_rows
 from car_price_ml.splitting import partition_rows, save_split
 
 
-MODEL_NAMES = ("global_median", "grouped_median", "linear_regression", "decision_tree", "random_forest")
-MATRIX_MODELS = ("linear_regression", "decision_tree", "random_forest")
+MODEL_NAMES = ("global_median", "grouped_median", "linear_regression", "ridge_regression", "decision_tree", "knn")
+MATRIX_MODELS = ("linear_regression", "ridge_regression", "decision_tree", "knn")
 
 
 def targets(rows):
@@ -39,16 +39,21 @@ def targets(rows):
 
 
 def predictions(bundle, rows):
+    from car_price_ml.feature_policy_20261211 import apply_rows
     preprocessor = Preprocessor.from_dict(bundle["preprocessing"])
     matrix = preprocessor.transform(rows)
     result = {}
     for name in MODEL_NAMES:
+        if name not in bundle["models"]:
+            continue
         model = model_from_payload(bundle["models"][name])
-        result[name] = model.predict(matrix) * bundle["target_scale_vnd"] if name in MATRIX_MODELS else model.predict(rows)
+        result[name] = model.predict(matrix) * bundle["target_scale_vnd"] if name in MATRIX_MODELS else model.predict(apply_rows(rows, bundle["preprocessing"].get("input_policy")))
     return result
 
 
 def unknown_categories(rows, preprocessing):
+    from car_price_ml.feature_policy_20261211 import apply_rows
+    rows = apply_rows(rows, preprocessing.get("input_policy"))
     result = {}
     for field in CATEGORICAL:
         vocab = preprocessing["vocabularies"][field]
@@ -74,14 +79,14 @@ def source_hash():
 
 
 def train(dataset_id, data_dir=Path("data"), output_dir=Path("."), seed=42, min_samples=500,
-          learning_rate=0.03, max_iterations=10000, ridge=0.0, min_category_count=5,
+          learning_rate=0.03, max_iterations=10000, ridge=0.01, min_category_count=5,
           min_group_size=20, plots=True, tree_max_depth=8, tree_min_samples_leaf=2,
-          forest_estimators=100, forest_max_depth=10, forest_min_samples_leaf=2,
-          usage_id=None, review_id=None, split_id=None):
+          usage_id=None, review_id=None, split_id=None, include_knn=False, knn_neighbors=5):
     if not SAFE_ID.fullmatch(dataset_id):
         raise ValueError("Invalid dataset ID")
     if not isinstance(min_samples, int) or min_samples < 3:
         raise ValueError("min_samples must be at least three")
+    ridge_model = RidgeRegression(learning_rate=learning_rate, max_iterations=max_iterations, ridge=ridge)
     data_dir, output_dir = Path(data_dir).resolve(), Path(output_dir).resolve()
     dataset_dir = data_dir / "ml" / dataset_id
     manifest = verify_dataset(dataset_dir)
@@ -96,6 +101,8 @@ def train(dataset_id, data_dir=Path("data"), output_dir=Path("."), seed=42, min_
         if not usage_check["allowed"]:
             raise ValueError(f"Dataset contains {usage_check['blocked_group_count']} protected Test/candidate groups; run prepare-development first")
     rows = read_rows(dataset_dir / "observations.csv")
+    from car_price_ml.usage import assert_not_reserved
+    assert_not_reserved(rows, data_dir)
     if len(rows) < min_samples:
         raise ValueError(f"Dataset has {len(rows)} samples; at least {min_samples} required for this run")
     if split_id is None:
@@ -114,17 +121,21 @@ def train(dataset_id, data_dir=Path("data"), output_dir=Path("."), seed=42, min_
     parts = partition_rows(rows, split)
     training, validation = parts["train"], parts["validation"]
     started = time.perf_counter()
-    preprocessor = Preprocessor(min_category_count=min_category_count)
+    from car_price_ml.feature_policy_20261211 import apply_rows, new_policy
+    input_policy = new_policy()
+    preprocessor = Preprocessor(min_category_count=min_category_count, input_policy=input_policy)
     matrix = preprocessor.fit_transform(training)
     y_train = targets(training)
-    fitted = {"global_median": MedianBaseline().fit(training, y_train),
-              "grouped_median": MedianBaseline(grouped=True, min_group_size=min_group_size).fit(training, y_train),
-              "linear_regression": LinearRegression(learning_rate=learning_rate, max_iterations=max_iterations,
-                                                    ridge=ridge).fit(matrix, y_train / 1_000_000),
+    normalized_training = apply_rows(training, input_policy)
+    fitted = {"global_median": MedianBaseline().fit(normalized_training, y_train),
+              "grouped_median": MedianBaseline(grouped=True, min_group_size=min_group_size).fit(normalized_training, y_train),
+              "linear_regression": OrdinaryLinearRegression(learning_rate=learning_rate, max_iterations=max_iterations).fit(matrix, y_train / 1_000_000),
+              "ridge_regression": ridge_model.fit(matrix, y_train / 1_000_000),
               "decision_tree": DecisionTreeRegressor(max_depth=tree_max_depth, min_samples_leaf=tree_min_samples_leaf,
-                                                      seed=seed).fit(matrix, y_train / 1_000_000),
-              "random_forest": RandomForestRegressor(n_estimators=forest_estimators, max_depth=forest_max_depth,
-                                                       min_samples_leaf=forest_min_samples_leaf, seed=seed).fit(matrix, y_train / 1_000_000)}
+                                                      seed=seed).fit(matrix, y_train / 1_000_000)}
+    if include_knn:
+        fitted["knn"] = KNNRegressor(n_neighbors=knn_neighbors).fit(matrix, y_train / 1_000_000)
+    model_names = tuple(fitted)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + "_" + uuid.uuid4().hex[:8]
     bundle = {"schema_version": 1, "run_id": run_id, "dataset_id": dataset_id,
               "dataset_fingerprint": manifest["fingerprint"], "split_id": split["split_id"],
@@ -133,7 +144,7 @@ def train(dataset_id, data_dir=Path("data"), output_dir=Path("."), seed=42, min_
               "models": {name: model_payload(model) for name, model in fitted.items()},
               "scope": {"condition": "used", "min_seats": 4, "max_seats": 9, "timezone": "UTC+07:00"}}
     validation_scores = score_models(bundle, validation)
-    bundle["selected_model"] = min(MODEL_NAMES, key=lambda name: validation_scores[name]["overall"]["mae_vnd"])
+    bundle["selected_model"] = min(model_names, key=lambda name: validation_scores[name]["overall"]["mae_vnd"])
     metadata = {"schema_version": 1, "run_id": run_id, "dataset_id": dataset_id,
                 "created_at": datetime.now(timezone.utc).isoformat(),
                 "dataset_fingerprint": manifest["fingerprint"], "dataset_artifacts": manifest["artifacts"],
@@ -148,9 +159,12 @@ def train(dataset_id, data_dir=Path("data"), output_dir=Path("."), seed=42, min_
                 "dependencies": {name: importlib.metadata.version(name) for name in ("numpy", "matplotlib", "requests", "beautifulsoup4")},
                 "config": {"min_samples": min_samples, "min_category_count": min_category_count,
                            "min_group_size": min_group_size, **fitted["linear_regression"].params,
+                           "ridge_regression": fitted["ridge_regression"].params,
                            "decision_tree": fitted["decision_tree"].params,
-                           "random_forest": fitted["random_forest"].params},
+                           "knn": fitted["knn"].params if include_knn else None},
                 "linear_converged": fitted["linear_regression"].converged,
+                "ridge_converged": fitted["ridge_regression"].converged,
+                "ridge_iterations": fitted["ridge_regression"].n_iterations,
                 "small_dataset_run": len(rows) < 500,
                 "linear_iterations": fitted["linear_regression"].n_iterations}
     if usage_check:
@@ -169,20 +183,20 @@ def train(dataset_id, data_dir=Path("data"), output_dir=Path("."), seed=42, min_
         estimates = predictions(bundle, validation)
         prediction_rows = [{"observation_id": row["observation_id"], "group_id": row["group_id"],
                             "brand": row.get("brand"), "model": row.get("model"), "actual_price_vnd": float(row["price"]),
-                            **{name: float(estimates[name][i]) for name in MODEL_NAMES}}
+                            **{name: float(estimates[name][i]) for name in model_names}}
                            for i, row in enumerate(validation)]
-        atomic_csv(staging / "validation_predictions.csv", ("observation_id", "group_id", "brand", "model", "actual_price_vnd", *MODEL_NAMES), prediction_rows)
+        atomic_csv(staging / "validation_predictions.csv", ("observation_id", "group_id", "brand", "model", "actual_price_vnd", *model_names), prediction_rows)
         write_json(staging / "metrics.json", {"train": metadata["train_scores"], "validation": validation_scores})
         write_json(staging / "train_eda.json", train_eda(training))
         if plots:
-            make_plots(staging, experiments_root, fitted["linear_regression"], training, validation,
+            make_plots(staging, experiments_root, fitted["linear_regression"], fitted["ridge_regression"], training, validation,
                        estimates[bundle["selected_model"]], bundle["selected_model"])
         write_json(staging / "manifest.json", metadata)
         (staging / "report.md").write_text(training_report(metadata), encoding="utf-8")
         # Check serialized inference before publishing either directory.
         restored = json.loads((model_staging / "bundle.json").read_text(encoding="utf-8"))
         restored_estimates = predictions(restored, validation)
-        for name in MODEL_NAMES:
+        for name in model_names:
             if not np.allclose(restored_estimates[name], estimates[name], rtol=1e-12, atol=1e-6):
                 raise ValueError("Saved model does not reproduce predictions")
         model_staging.rename(models_root / run_id)
@@ -201,14 +215,16 @@ def train_eda(rows):
     return result
 
 
-def make_plots(staging, experiments_root, linear, training, validation, predicted, selected_model):
+def make_plots(staging, experiments_root, linear, ridge, training, validation, predicted, selected_model):
     os.environ.setdefault("MPLCONFIGDIR", str(experiments_root / ".matplotlib"))
     import matplotlib
     matplotlib.use("Agg")
     from matplotlib import pyplot as plt
     fig, ax = plt.subplots(figsize=(7, 4))
-    ax.plot(linear.loss_history)
-    ax.set(xlabel="Iteration", ylabel="Training MSE (million VND squared)", title="Batch Gradient Descent")
+    ax.plot(linear.loss_history, label="Linear: MSE")
+    ax.plot(ridge.loss_history, label="Ridge: MSE + penalty")
+    ax.set(xlabel="Iteration", ylabel="Training objective", title="Batch Gradient Descent")
+    ax.legend()
     fig.tight_layout()
     fig.savefig(staging / "training_loss.png", dpi=150)
     plt.close(fig)
@@ -235,21 +251,24 @@ def make_plots(staging, experiments_root, linear, training, validation, predicte
 
 
 def training_report(metadata):
-    lines = ["# Thực nghiệm baseline, Linear Regression, Decision Tree và Random Forest", "", f"Run: `{metadata['run_id']}`",
+    lines = ["# Thực nghiệm các mô hình dự đoán giá xe", "", f"Run: `{metadata['run_id']}`",
              f"Dataset: `{metadata['dataset_id']}`", "", f"Số mẫu: {metadata['partition_sizes']}",
              f"Preprocessing fit trên Train: {metadata['feature_count']} feature.", "",
              "| Mô hình | Validation MAE (triệu đồng) | RMSE (triệu đồng) | R² | Số mẫu |",
              "| --- | ---: | ---: | ---: | ---: |"]
-    for name in MODEL_NAMES:
+    for name in metadata["validation_scores"]:
         score = metadata["validation_scores"][name]["overall"]
         r2 = f"{score['r2']:.4f}" if score["r2"] is not None else "N/A"
         lines.append(f"| {name} | {score['mae_million_vnd']:.3f} | {score['rmse_million_vnd']:.3f} | {r2} | {score['n_samples']} |")
     lines.extend(["", f"Chọn tạm thời bằng MAE trên Validation: **{metadata['selected_model']}**.",
                   f"Gradient Descent: {metadata['linear_iterations']} bước; converged={metadata['linear_converged']}.",
+                  f"Ridge: {metadata['ridge_iterations']} bước; converged={metadata['ridge_converged']}; lambda={metadata['config']['ridge_regression']['ridge']}.",
                   "", "Test chưa được đánh giá trong lệnh train. Đây là kết quả thực nghiệm trên giá rao bán, không phải giá giao dịch.",
                   "Sai số theo hãng/model/tuổi xe và số mẫu nằm trong metrics.json; nhóm ít mẫu cần được diễn giải thận trọng.",
                   "Giới hạn: nhóm hiện dựa trên source/listing_id; cùng xe đăng lại dưới ID khác vẫn có thể chưa được nhận diện.",
                   "Các thử nghiệm này chưa chứng minh khả năng dự đoán trên thị trường hoặc thời điểm khác."])
+    if "knn" in metadata["validation_scores"]:
+        lines.extend(["", "KNN dự đoán trên Train có thể dùng chính điểm đang xét làm hàng xóm; metric Train mang tính lạc quan."])
     selected_mae = metadata["validation_scores"][metadata["selected_model"]]["overall"]["mae_vnd"]
     for baseline in ("global_median", "grouped_median"):
         baseline_mae = metadata["validation_scores"][baseline]["overall"]["mae_vnd"]
@@ -283,6 +302,8 @@ def evaluate(run_id, data_dir=Path("data"), output_dir=Path("."), partition="val
     if partition not in ("validation", "test"):
         raise ValueError("Evaluation partition must be validation or test")
     metadata, bundle, split = load_run(run_id, output_dir)
+    if bundle["selected_model"] not in MODEL_NAMES:
+        raise ValueError("Run lịch sử chọn model không còn hỗ trợ; xem metrics đã lưu hoặc huấn luyện run mới")
     folder = Path(data_dir) / "ml" / metadata["dataset_id"]
     manifest = verify_dataset(folder)
     if manifest["fingerprint"] != bundle["dataset_fingerprint"]:

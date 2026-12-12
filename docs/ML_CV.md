@@ -16,7 +16,7 @@ Từ thư mục repo trong PowerShell, sau khi cài `requirements-ml.lock.txt` h
 & '.\.venv\Scripts\python.exe' -m car_price_ml cross-validate --run-id 20261111T191159_77defbee
 ```
 
-Mặc định: 5 fold, seed 42, 9 cấu hình gồm hai baseline, Linear Regression với Ridge 0/0,01, hai cấu hình Tree và ba cấu hình Forest. Grid đầy đủ ở [cv_candidates.json](../examples/cv_candidates.json). Các cấu hình dùng chung kế hoạch fold để so sánh.
+Mặc định: 5 fold, seed 42, 6 cấu hình gồm hai baseline, Linear Regression với Ridge 0/0,01 và hai cấu hình Tree. Grid đầy đủ ở [cv_candidates.json](../examples/cv_candidates.json). Các cấu hình dùng chung kế hoạch fold để so sánh.
 
 Có thể cung cấp grid riêng:
 
@@ -43,9 +43,9 @@ Grid JSON yêu cầu `schema_version=1` và mảng `candidates`. Mỗi cấu hì
   "schema_version": 1,
   "candidates": [
     {
-      "name": "forest_leaf_3",
-      "model": "random_forest",
-      "params": {"n_estimators": 100, "max_depth": 8, "min_samples_leaf": 3},
+      "name": "tree_leaf_3",
+      "model": "decision_tree",
+      "params": {"max_depth": 8, "min_samples_leaf": 3},
       "preprocessing": {"min_category_count": 5}
     }
   ]

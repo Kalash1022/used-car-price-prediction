@@ -27,15 +27,19 @@ def category(value):
 
 
 class Preprocessor:
-    def __init__(self, min_category_count=5):
+    def __init__(self, min_category_count=5, input_policy=None):
         if not isinstance(min_category_count, int) or min_category_count < 1:
             raise ValueError("min_category_count must be a positive integer")
         self.min_category_count = min_category_count
+        import copy
+        self.input_policy = copy.deepcopy(input_policy)
         self.state = None
 
     def fit(self, rows):
         if not rows:
             raise ValueError("Cannot fit preprocessing on an empty train set")
+        from car_price_ml.feature_policy_20261211 import apply_rows
+        rows = apply_rows(rows, self.input_policy)
         medians, means, scales = {}, {}, {}
         for field in NUMERIC:
             values = np.array([numeric(row.get(field)) for row in rows], dtype=np.float64)
@@ -58,11 +62,15 @@ class Preprocessor:
                       "numeric": list(NUMERIC), "categorical": list(CATEGORICAL), "medians": medians,
                       "means": means, "scales": scales, "vocabularies": vocabularies, "feature_names": names,
                       "fit_sample_count": len(rows)}
+        if self.input_policy is not None:
+            self.state["input_policy"] = self.input_policy
         return self
 
     def transform(self, rows):
         if self.state is None:
             raise ValueError("Preprocessor is not fitted")
+        from car_price_ml.feature_policy_20261211 import apply_rows
+        rows = apply_rows(rows, self.state.get("input_policy"))
         result = np.zeros((len(rows), len(self.state["feature_names"])), dtype=np.float64)
         offset = 0
         for field in self.state["numeric"]:
@@ -99,6 +107,6 @@ class Preprocessor:
         if state.get("schema_version") != 1 or state.get("numeric") != list(NUMERIC) or state.get("categorical") != list(CATEGORICAL):
             raise ValueError("Unsupported preprocessing schema")
         import copy
-        obj = cls(state["min_category_count"])
+        obj = cls(state["min_category_count"], state.get("input_policy"))
         obj.state = copy.deepcopy(state)
         return obj

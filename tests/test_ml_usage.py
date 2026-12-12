@@ -112,6 +112,6 @@ class UsageTests(ProjectFixture):
             with self.assertRaisesRegex(ValueError, "protected"):
                 train(self.dataset.name, self.data, self.root, min_samples=3, usage_id=usage["id"])
         result = train(prepared.name, self.data, self.root, min_samples=3, usage_id=usage["id"],
-                       max_iterations=2, forest_estimators=1, plots=False)
+                       max_iterations=2, plots=False)
         self.assertTrue(result["usage_preflight"]["allowed"])
         self.assertEqual(result["partition_sizes"], {"train": 36, "validation": 8, "test": 7})

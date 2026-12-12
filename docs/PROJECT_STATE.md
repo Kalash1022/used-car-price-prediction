@@ -388,3 +388,424 @@ cd D:\ML\car-crawler
 - Đã cập nhật README với dataset/run ngày 11/12, ghi rõ Test chưa chấm, model và các CSV chưa đi kèm repo, ledger cũ không còn dùng được và notebook chưa cập nhật. Các script theo snapshot có đường dẫn/nguồn local cụ thể; không mặc định clone là tái tạo được lịch sử.
 - Đã kiểm tra JSON ví dụ, `git diff --check`, trợ giúp CLI và chạy `python -m unittest discover -s tests`: **107 test thành công**. Không huấn luyện hoặc chấm Test trong lượt push. Cần hoàn thành `build-usage` trước lượt phát triển tiếp theo để bảo vệ 6.970 nhóm Test mới.
 - Sau commit, push `main` lên `origin` và đối chiếu mã commit từ remote; kết quả đẩy thực tế sẽ được thông báo trong hội thoại.
+
+## Đánh giá Test model DATA — 2026-12-11
+
+- Theo yêu cầu người dùng đã gọi `python -m car_price_ml evaluate --run-id 20261211T092604_3c86b8ba --partition test` một lần. Trước khi chạy đã xác nhận model/split đúng, hash model khớp manifest, `test_evaluated=false` và chưa có kết quả Test. Đã chốt Decision Tree bằng Validation từ trước; không đổi model theo Test.
+- Test 6.970 mẫu (MAE/RMSE triệu VND, R²): global median 490,978/1104,627/-0,0753; grouped median 280,132/757,917/0,4938; linear 376,081/748,499/0,5063; Decision Tree 263,316/554,357/0,7292; Random Forest 331,370/713,416/0,5515. Linear có 584 dự đoán không dương, chưa hội tụ ở lần fit; các giá trị được giữ trong metric.
+- Kết quả tại `experiments/20261211T092604_3c86b8ba/evaluations/test_20261211T094812401453.json`, SHA256 `4cd90f54fdafb357852d7626779880caa002bae35be11d8e8baa67601fa9d362`; manifest run đã ghi `test_evaluated=true`. Đã đọc lại file và xác nhận có đúng một tệp Test; README cùng README phân tập đã cập nhật trạng thái.
+- MAE Test Decision Tree theo hãng (số mẫu): Toyota 224,97 triệu (1408), Hyundai 197,99 (726), Mercedes Benz 400,50 (721), Kia 212,65 (697), Ford 202,72 (650), Mazda 111,24 (401). Chênh lệch theo hãng không kiểm soát khác biệt về giá, dòng xe hay dữ liệu.
+- Test là chia ngẫu nhiên theo cụm trên snapshot đã thu thập, không phải dữ liệu tương lai; các tin trùng chưa chắc được phát hiện hết. 699 tin lịch sử/nghi trùng được tách riêng; 6.411 kilomet không rõ được để thiếu. Không dùng Test đã xem để tuning hoặc trình bày như Test mới; trước phát triển tiếp, hoàn thành build-usage mới và kiểm tra 6.970 nhóm Test được bảo vệ. README/checkpoint thay đổi local chưa push; artifacts model/evaluation/data vẫn gitignored.
+
+### Đề xuất cải thiện — 2026-12-11
+
+- Đã đối chiếu kết quả Test đã lưu và code preprocessing/tree/forest/linear để giải thích hướng cải thiện. Ưu tiên hoàn tất ledger bảo vệ Test, rà trùng/chất lượng và chuẩn hóa hãng/dòng/địa điểm, thử đặc trưng sẵn có ở thời điểm dự đoán và điều chỉnh cấu hình bằng development/CV. Sau khi chốt cần Test thời gian mới; không dùng Test đã xem để tuning.
+- Các giá trị độ sâu, số cây, tần suất category và phương án log giá là đề xuất thí nghiệm, chưa chứng minh cải thiện. Bảo toàn yêu cầu tự cài ML cốt lõi Python/NumPy. Không train, đánh giá lại hoặc sửa code trong lượt tư vấn.
+
+## Rà soát đầu vào Train và Validation — 2026-12-11
+
+- Theo yêu cầu người dùng, đã thêm/chạy `scripts/audit_development_data_20261211.py` trên split `group-a8b86ddc17b8a764`: 33.762 Train + 7.233 Validation, tổng 40.995 tin, không mở CSV Test. Kiểm tra hash hai CSV theo export manifest, không trùng group ID giữa hai tập; hai file audit giá/mô tả nguồn khớp manifest D:\DATA.
+- Kết quả: thiếu trim 18.765; dung tích thiếu với xe cần áp dụng 20.781, riêng 1.653 xe điện không áp dụng; thiếu seller_type 19.891; kilomet thiếu trong input 5.469, gồm 1.614 mâu thuẫn, 3.852 số 0 chưa xác minh và 3 thiếu gốc. Có 583 cờ giá mâu thuẫn mô tả, 428 cờ giá thấp cần rà, 427 cờ số chỗ mâu thuẫn. Cờ và trường thiếu có thể chồng nhau; trích xuất chưa xác nhận đúng hay sai.
+- Dò thêm kilomet nguyên gốc sau khi đã để missing ở ML: phát hiện 268 cặp ứng viên Train/Validation trùng chữ ký thuộc tính và kilomet gốc, mọi cặp có ít nhất một tin mileage_status=conflict; không có ứng viên do URL ảnh trùng, một số tiêu đề khác phiên bản. Đây chưa chứng minh cùng xe hoặc rò rỉ; cần đối chiếu mô tả/ảnh, quyết định bằng chứng trước khi nhóm hoặc cách ly. Không tự sửa hay loại mẫu.
+- Báo cáo `reports/data_audit_20261211/README.md`, `summary.json`; CSV UTF-8 BOM gồm priority_review 8.492 tin, missing_fields_review 32.209 tin, cross_split_duplicate_candidates 268 cặp, normalization_candidates 105 nhóm, source_evidence 5.082 dòng. Ví dụ SantaFe/Santa Fe, CX5/CX 5/CX-5, Đăk Lăk/Đắk Lắk; đề xuất chưa áp dụng, tên model/trim cần xét theo hãng. 6.045 tin ghi origin='đang cập nhật' là chưa rõ, không phải nước xuất xứ. Seller_type chỉ dealer hoặc thiếu, không suy ra cá nhân.
+- Script đã chạy hai lần với cùng SHA256 summary `99ee45139e9d9b82e866e9a64c243416710f15c983e4db376ca52240d7ee60be`; đối chiếu hash CSV đầu vào và số dòng/hash đầu ra, xác nhận 268 cặp đều Train/Validation và có ít nhất một conflict; kiểm tra cú pháp Python thành công. Lệnh kiểm tra in JSON ban đầu lỗi do key tuple, đã sửa và chạy thành công; không ảnh hưởng script/dữ liệu. Không đọc toàn bộ HTML, không train/predict/chấm lại Test hoặc sửa dataset/model nguồn, không chạy unit suite/commit/push.
+- Bước tiếp theo: rà ưu tiên cờ giá, chỗ, kilomet và 268 cặp theo bằng chứng lưu trữ; chỉ khi xác định đủ chứng cứ tạo quy tắc/sidecar và dataset mới. Trước fit tiếp cần hoàn thành ledger mới bảo vệ Test đã xem, không dùng Test làm tập chọn quy tắc hay tuning.
+
+## Xử lý dữ liệu đầu vào — 2026-12-11 (đang làm)
+
+- Người dùng yêu cầu xử lý dữ liệu đã cung cấp. Đang tạo phiên bản dẫn xuất Train/Validation, giữ nguồn D:\DATA, dataset cũ và Test đã xem; chuẩn hóa có giới hạn, lưu log thay đổi, cách ly ứng viên trùng/mâu thuẫn thay vì tự khẳng định hay xóa. Không huấn luyện trước khi có ledger mới bảo vệ Test.
+- Đã đối chiếu các biến thể hãng/dòng cụ thể trong development: SantaFe/Santa Fe thuộc Hyundai, CX5/CX 5/CX-5 thuộc Mazda, CRV/CR V/CR-V thuộc Honda, C class/C Class thuộc Mercedes Benz; cần áp dụng theo cặp hãng/dòng, không chuẩn hóa mơ hồ toàn bộ model/trim. Chưa xuất dataset mới ở thời điểm ghi này.
+
+### Hoàn thành dataset development dẫn xuất
+
+- Đã tạo `car_price_ml/cleaning_rules_20261211.py` với quy tắc Unicode NFC/loại khoảng trắng thừa, các alias tường minh theo hãng+dòng, MINI→Mini, Đăk Lăk→Đắk Lắk, Tp.HCM→TP Hồ Chí Minh; origin `đang cập nhật` chuyển missing. Không gom quốc gia xuất xứ vào nhập khẩu/lắp ráp khi thiếu căn cứ; không thay đổi pipeline dự đoán của model cũ. Dùng cùng quy tắc này cho tiền xử lý model mới và đầu vào dự đoán model mới.
+- Đã thêm/chạy `scripts/clean_development_20261211.py`, tạo dataset `used-cars-v1-e2136ec181400003` tại `data/ml/used-cars-v1-e2136ec181400003/`: từ 33.762 Train + 7.233 Validation giữ 32.564 Train + 6.867 Validation = 39.431; cách ly 1.198 + 366 = 1.564. Các tập giữ phân vai cũ, không đưa 6.970 Test vào dataset. Đây là development đã dùng, không có Test độc lập mới.
+- Cách ly 370 observation thuộc 268 cặp nghi trùng Train/Validation, chưa kết luận trùng; thêm các cờ mâu thuẫn giá 583, số chỗ 427, năm 178, giá mơ hồ 31, giá xe hỏng 1, giá quá thấp 1. Lý do có thể chồng nhau. Tất cả tin cách ly còn nguyên tại `quarantine.csv`/`excluded.csv`, không xóa. Giữ riêng các tin cần kiểm tra, không tự chọn giá/km/chỗ từ mô tả. Các giá trị giá, kilomet, năm, số chỗ và group_id trên 39.431 mẫu được giữ khớp nguồn.
+- Có 8.203 observation được chuẩn hóa, 8.648 sự kiện thay đổi: brand37, location1158, model1676, origin5777. `changes.csv` ghi before/after/rule từng trường; `inputs/` lưu hai CSV nguồn, candidate list, policy/rules và script; `manifest.json`/`cleaning_summary.json` có hash, `quality.md` thống kê. Sau xử lý vẫn thiếu trim17.895, kilomet5.176, seller19.037, dung tích cần áp dụng19.725; xe điện không áp dụng dung tích1.604, còn 412 cờ giá thấp cần rà. Không tự điền theo thống kê toàn tập.
+- Đã đối chiếu 40.995 input = 39.431 accepted + 1.564 quarantine, không chồng ID, giữ nguyên partition, không chồng observation ID với Test trong split; phát lại toàn bộ 8.648 sự kiện từ before/after khớp CSV đầu ra. Hash kết quả Test cũ không đổi. Chạy lại script cho cùng ID và SHA summary `6af29bd369ccfbd86bdf47ff00578b92dab7272cf0638eab3bb84ee13e262bce`. Kiểm tra quy tắc theo brand, không mutate input, idempotent, giữ số km25/giá và xử lý xe điện thành công. Kiểm tra đầu dùng chữ Unicode qua PowerShell bị sai encoding nên assertion thất bại; đã chạy lại bằng Unicode escape, thành công; dữ liệu thực được đọc/ghi UTF-8 đúng.
+- Chưa huấn luyện/chấm Test trên dataset mới; model cũ không đổi. Ledger mới vẫn chưa hoàn thành và Test đã xem cần được bảo vệ trước fit tiếp; việc huấn luyện về sau cần pipeline dùng quy tắc trên nhất quán với predict và Test độc lập mới. README và các file code/audit mới chưa commit/push; nguồn D:\DATA không chỉnh sửa.
+
+### Kiểm tra các vấn đề còn lại — 2026-12-11
+
+- Theo câu hỏi người dùng, đã đọc lại `cleaning_summary.json`, `observations.csv`, cờ và thống kê theo nguồn của dataset `used-cars-v1-e2136ec181400003`, không chỉnh dataset hay chấm model. Trong 39.431 tin được giữ: thiếu trim17.895, seller19.037, kilomet5.176, origin5.890, body_type3.597; dung tích thiếu ở xe cần áp dụng19.725 và không áp dụng với 1.604 xe điện.
+- Còn 412 cờ giá thấp, 272 cờ mâu thuẫn nhiên liệu và 176 cờ mâu thuẫn hộp số trong tập giữ; là dấu hiệu rà soát, không mặc định dữ liệu sai. `seller_type` chỉ dealer/thiếu, riêng toàn bộ 4.995 tin Oto còn thiếu. Các trường thiếu và cờ có thể chồng nhau. 1.564 tin đã cách ly vẫn cần kiểm tra thủ công.
+- Chưa huấn luyện model trên dataset này; quy tắc làm sạch mới chưa được nối vào predict/model mới. Test mới độc lập chưa có và usage ledger vẫn chưa cập nhật. Kết quả Test run 20261211 cũ không đại diện trực tiếp cho phiên bản dữ liệu sau xử lý.
+
+## Tra cứu thông số theo hãng, phiên bản và năm — 2026-12-11 (đang làm)
+
+- Người dùng cho phép tìm thông số xe trên mạng để bổ sung dữ liệu theo năm sản xuất. Đã kiểm tra 19.725 tin thiếu dung tích áp dụng trong development; nhiều tin thiếu phiên bản nên không đủ căn cứ chỉ từ năm. Đang rà tài liệu Toyota/Kia theo dòng xe, phiên bản, nhiên liệu, năm và xuất xứ, lưu nguồn và mức suy luận; không điền kilomet, giá, loại người bán hay tự đoán cho xe chưa rõ cấu hình.
+- Đã tìm catalogue Toyota Vios 2023/2024 (1.496 cc), tài liệu đại lý Toyota Corolla Cross (1.798 cc), Toyota Innova 2020 (1.998 cc), brochure Kia Carnival 2.2D, và bảng tham khảo Vios 2019. Đang tải bản sao tài liệu công khai theo URL để hash/truy vết; chưa tạo dataset bổ sung hoặc huấn luyện/chấm Test. Tài liệu theo đời xe là suy luận cấu hình thị trường, không xác minh từng xe bằng VIN/đăng kiểm.
+
+### Hoàn thành đợt tham chiếu đầu tiên
+
+- Đã lưu 5 nguồn sử dụng: catalogue chính hãng Toyota Vios2023/2024, bài Toyota Việt Nam Corolla Cross2023, bài đại lý Toyota Innova2020, và bài thông số Toyota Vios2019 của Oto.com.vn (không phải hãng). URL/hash/nội dung tham chiếu tại `examples/engine_reference_rules_20261211.json`, bản chụp tại `data/references/vehicle_specs_20261211/`. Đã tra brochure Kia nhưng tải bản PDF từ carnival.kiavietnam.com.vn bị ConnectTimeout; không sử dụng nguồn Kia trong dữ liệu. Brochure Corolla Cross được tải nhưng chưa khẳng định năm áp dụng cụ thể nên không dùng để điền 2022.
+- Đã thêm/chạy `scripts/enrich_engine_references_20261211.py`: dataset dẫn xuất `used-cars-v1-d35c47b5b4f3a7ac`, 39.431 development (Train32.564 / Validation6.867), quarantine1.564 giữ hash cũ. Bổ sung 25 dung tích thiếu (23 Train/2 Validation): Vios2019 13, Vios2023 2, Vios2024 5, Innova2020 1, Corolla Cross2023 4. Vios1496cc=1,496L; Innova1998cc=1,998L; Cross1798cc=1,798L. Chưa biết dung tích của 19.700 xe cần áp dụng.
+- Quy tắc khớp chính xác brand/model/năm/trim/nhiên liệu/hộp số/xuất xứ và tiêu đề có model/năm/trim; tránh cờ mâu thuẫn/mơ hồ. `engine_capacity_origin=reference_inference`, `engine_reference_id`, cờ `engine_capacity_inferred_reference` và `engine_enrichments.csv` ghi quan sát/URL/hash trước-sau. Đây là suy luận theo cấu hình thị trường, giả định năm sản xuất tương ứng đời mẫu, không xác minh VIN/đăng kiểm; không suy ra giá/km/người bán và không điền xe không rõ trim. Đã phát hiện ví dụ title ghi 2016 trong khi year=2019 ở nhóm thiếu trim; không áp quy tắc theo năm mù quáng.
+- Xác minh 39.431 observation khớp dataset cha; đúng25 khác ở dung tích/trạng thái/cờ, tất cả trường khác không đổi, chuyển đổi cc→lít đúng, log có thể đối chiếu, Test ID overlap0, quarantine và hash kết quả Test cũ không đổi. Đối chiếu 25 tiêu đề, năm xuất hiện độc lập và không có năm khác theo regex. Lệnh bổ sung chạy lại cho cùng dataset và summary SHA256 `f8e9714952bdaf5f7826d3c6f2db0cbfaf0fc53ec824b80355dcec27ab6e3956`.
+- Chưa huấn luyện/chấm Test model trên bản này; dataset chỉ development đã xem, ledger mới chưa hoàn thành và Test độc lập mới chưa có. Cần tiếp tục tra tài liệu đúng đời/phiên bản trước khi mở rộng; rule engine inference phải được triển khai nhất quán ở thời điểm dự đoán hoặc được xem như giá trị suy luận thiếu chắc chắn. D:\DATA không thay đổi; code/README/checkpoint mới chưa commit/push.
+
+### Current data assessment - 2026-12-11
+
+- Read-only inventory of used-cars-v1-d35c47b5b4f3a7ac: 39,431 development observations; 19,700 applicable engine capacities, 17,895 trims, 19,037 seller types and 5,176 mileages missing. Electric capacity is not applicable for 1,604 observations.
+- 1,564 observations remain quarantined; flags overlap and are reasons for review rather than proof of errors. The 25 reference-filled engine values are inferred, not individually verified; assess precision consistency.
+- No new training or test evaluation. Historical test has been examined, the updated usage ledger is incomplete, and cleaning/enrichment rules still need consistent integration for future training and prediction. Protect historical test groups and obtain an independent holdout.
+
+### Xử lý kilomet thiếu bằng trung vị — 2026-12-11
+
+- Đã đối chiếu pipeline `car_price_ml/preprocessing.py`: sẵn có imputation trung vị fit trên phần Train thực tế, tạo feature `mileage_missing`, lưu tham số để predict; `mileage_per_year` được xử lý thiếu độc lập. Hai baseline giá trung vị không dùng kilomet. CV fit trung vị từng fold; refit có fit lại trên development. Không thay đổi code pipeline hoặc model cũ.
+- Đã thêm/chạy `& '.\.venv\Scripts\python.exe' -m scripts.export_mileage_median_20261211`, xuất bảng đối chiếu tại `data/derived/used-cars-v1-d35c47b5b4f3a7ac-mileage-median/` từ dataset `used-cars-v1-d35c47b5b4f3a7ac`. Median từ 28.267 kilomet có sẵn trong Train là 62.000 km; điền hiển thị 4.297/32.564 Train và 879/6.867 Validation. Giữ nguyên `mileage`, `mileage_original`, status và cờ thiếu; cột `mileage_for_model` chỉ là ước lượng. Nguồn không bị ghi đè, các giá trị conflict/zero_unverified vẫn là thiếu.
+- Khi chạy, script kiểm tra hash hai nguồn theo manifest, partition, ID/group không giao nhau, trạng thái kilomet và ghi hash output vào `summary.json`; đây là kiểm tra đầu vào khi tạo artifact, chưa chạy thêm test suite. Bảng chỉ để đối chiếu, không đưa làm đầu vào training vì cờ thiếu phải do pipeline xử lý trên dữ liệu gốc và median phải fit lại nếu split thay đổi. Đã cập nhật README hướng dẫn. Không huấn luyện hay đánh giá model; chưa có Test độc lập mới, ledger và thống nhất cleaning/inference vẫn cần xử lý trước lần train tiếp.
+
+### Kiểm tra lại dữ liệu và kilomet — 2026-12-11
+
+- Đã đọc và kiểm tra dataset `used-cars-v1-d35c47b5b4f3a7ac`: `verify_dataset` xác nhận fingerprint, observations/excluded và hash snapshot nguồn; đối chiếu thêm hash mọi artifact của dataset và hai bảng mileage. 39.431 mẫu = 32.564 Train + 6.867 Validation; 1.564 cách ly. Không giao observation/group giữa Train và Validation; không giao observation với quarantine hay group với Test trong split `group-a8b86ddc17b8a764`. Không loại trừ tin đăng lại khác group hoặc Test khác trong lịch sử.
+- Kiểm tra toàn bộ mẫu: condition=used, số chỗ 4–9, giá dương hữu hạn, năm/tuổi khớp UTC+7, kilomet không âm hữu hạn hoặc thiếu, cờ thiếu khớp, kilomet conflict/zero_unverified không được dùng như quan sát, status xe điện là not_applicable; không thấy vi phạm ở các kiểm tra này. Không xác minh từng tin gốc.
+- Fit `Preprocessor` từ 32.564 Train, lưu/tải state trong bộ nhớ, đối chiếu toàn bộ 39.431 dòng với bảng mileage: trung vị 62.000 km; 4.297 Train + 879 Validation được điền, indicator và chuẩn hóa khớp. Tập gốc vẫn thiếu 5.176 km, bảng dẫn xuất là view, không dùng làm đầu vào huấn luyện. Kết quả tổng hợp tại `reports/data_audit_20261211/current_data_validation.json`.
+- Còn thiếu engine áp dụng 19.700, trim 17.895, seller 19.037; 412 cờ giá thấp và 1.564 mẫu cách ly cần rà. Đã gọi `check_usage` cho ledger mới nhất `usage-894f374f455145fc`: báo `Usage ledger is stale`, chưa thể xác nhận bảo vệ mọi Test lịch sử; cần dựng ledger mới, kiểm tra ứng viên đăng lại và sử dụng Test độc lập mới. Chưa fit model/chấm Test; quy tắc cleaning/inference mới vẫn chưa tích hợp đầy đủ. Không kết luận dữ liệu sạch tuyệt đối hoặc model chính xác.
+
+### Dựng lại tập Test và nối quy tắc — 2026-12-11 (đang làm)
+
+- Đã tạo split `group-3a65f6f44dbb8282` từ `used-cars-v1-d35c47b5b4f3a7ac`, seed42, Train32.564 / Validation4.496 / Test2.371, tại `data/partitions/group-3a65f6f44dbb8282-retrospective/`; `data/splits/group-3a65f6f44dbb8282.json` dùng được với `--split-id`. Test hồi cứu từ Validation trước đây, đã tham gia development nên KHÔNG độc lập. Có 2.255 cặp nghi trùng được gom cùng partition, không có bucket bị bỏ qua; không khẳng định tất cả các cặp là cùng xe. 6.970 group Test cũ từ split nguồn không có trong bộ này. Chưa chấm Test.
+- Đang nối chính sách `feature_policy_20261211.py` có snapshot alias/tham chiếu vào preprocessing của model mới, prediction, CV và refit; model cũ không có policy dùng xử lý cũ. Script enrich dữ liệu dùng hàm chung; chưa chạy kiểm tra hồi quy các thay đổi code, cần rà tiếp trước khi công bố hoàn tất.
+- Đã chạy `python -m car_price_ml build-usage` trong session nền, đang chờ kết quả. Nếu bị ngắt cần kiểm tra tiến trình/artifact, không giả định ledger được dựng xong. Tập Test độc lập đòi hỏi dữ liệu mới sau khi cố định chính sách, không tạo bằng cách xáo trộn dữ liệu đã dùng.
+
+### Kết quả tiếp theo — 2026-12-11
+
+- `build-usage` hoàn tất: `usage-eefa1dfd0c79d0fb`, 49.017 groups từ 23 dataset, 6 experiments, 1 holdout, không có xung đột group development/Test trong sổ. `check-usage --usage-id usage-eefa1dfd0c79d0fb --dataset-id used-cars-v1-d35c47b5b4f3a7ac --purpose development` trả allowed=true, blocked_group_count=0. Đây là theo group, không chứng minh không có xe đăng lại bằng ID khác; sổ cần dựng lại khi registry thay đổi.
+- Xuất lại split `group-3a65f6f44dbb8282` tại `data/partitions/group-3a65f6f44dbb8282-retrospective-v3/`: cột `partition` ghi partition mới và `prior_partition` giữ partition trước khi chia. Các bản v1/v2 được giữ, dùng v3; script lặp lại việc nhóm các cặp nghi trùng qua partition đến khi không còn cặp theo quy tắc hiện có, không bỏ bucket nào. Vẫn là Test hồi cứu đã qua development, không phải Test mới độc lập. Không chấm Test.
+- Đã nối code policy: model mới lưu snapshot alias/tham chiếu trong Preprocessor; Train, predict, CV, refit và baseline dùng cùng quy tắc; chỉ suy luận dung tích khi thiếu, đủ cấu hình và tiêu đề xác nhận model/trim/đúng một năm, không có cờ mâu thuẫn; model cũ không có policy giữ hành vi cũ. `scripts/enrich_engine_references_20261211.py` gọi cùng hàm policy. Đã cập nhật README. Chưa chạy kiểm thử hồi quy, chưa huấn luyện model mới và chưa xác minh kết quả dự đoán sau save/load; không khẳng định code đã nghiệm thu. Notebook Colab nhúng mã cũ, chưa cập nhật.
+- Bước tiếp: người dùng có thể yêu cầu kiểm thử thay đổi code; trước khi dùng thực tế cần kiểm tra save/load, model cũ, từng rule và CV/refit. Muốn Test độc lập cần cố định model/chính sách rồi thu thập nhóm mới, loại nhóm đã thấy và ứng viên đăng lại; framework `freeze-holdout` hiện gắn với CV đã hoàn tất. Các thay đổi code và tài liệu chưa commit/push; `data/` bị Git bỏ qua.
+
+### Huấn luyện dữ liệu mới — 2026-12-11 (đang chạy)
+
+- Người dùng yêu cầu huấn luyện dataset `used-cars-v1-d35c47b5b4f3a7ac`, dùng split hồi cứu `group-3a65f6f44dbb8282`: Train32.564, Validation4.496, Test2.371. `check-usage` của `usage-eefa1dfd0c79d0fb` trả allowed=true, blocked_group_count=0 theo group; Test hồi cứu không độc lập và không được chấm trong train.
+- Đang chạy session 5129, dùng Python venv: `python -m car_price_ml train --dataset-id used-cars-v1-d35c47b5b4f3a7ac --split-id group-3a65f6f44dbb8282 --usage-id usage-eefa1dfd0c79d0fb --seed 42 --max-iterations 500 --ridge 0.01 --min-category-count 50 --forest-estimators 20 --no-plots`, OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1; cấu hình bằng run cũ `20261211T092604_3c86b8ba`. Chưa có kết quả, cần đối chiếu artifact và trạng thái trước khi kết luận.
+
+### Kết quả huấn luyện — 2026-12-11
+
+- Lệnh train hoàn tất, run `20261211T154918_44c9e632`; model `saved_models/20261211T154918_44c9e632/bundle.json`, kết quả `experiments/20261211T154918_44c9e632/`. 32.564 Train, 4.496 Validation, 2.371 Test; Test chưa chấm. Bộ xử lý fit trên Train với 359 features, median mileage 62.000 km, lưu policy `20261211-v1`. Quá trình train có kiểm tra save/load và so khớp dự đoán Validation trước khi lưu artifact; chưa chạy test suite hoặc thử dự đoán thủ công.
+- MAE Validation (triệu đồng): global median 499,723; grouped median 263,319; Linear Regression 366,403; Decision Tree 262,266; Random Forest 317,566. Decision Tree được chọn, RMSE 884,941 triệu, R² 0,5938; hơn grouped median khoảng 1,053 triệu (0,40%). Linear chưa hội tụ sau 500 bước và có 342 dự đoán Validation không dương. Đây là Validation hồi cứu đã được dùng trong phát triển, không phải Test độc lập; không so sánh trực tiếp điểm với run cũ khác split/dataset.
+- Model/artifact và data bị Git bỏ qua. `usage-eefa1dfd0c79d0fb` là sổ trước lần fit, sẽ cũ sau khi thêm experiment; cần `build-usage` lại trước lần fit tiếp. Chính sách làm sạch đã nằm trong model nhưng Colab nhúng mã cũ chưa cập nhật; dữ liệu mới chưa được đẩy lên Colab. Cần đánh giá trên Test độc lập mới sau khi cố định model và chính sách; chưa thử các rule/CV/refit bằng kiểm thử riêng.
+
+### Chạy ví dụ nhiều dòng xe — 2026-12-11
+
+- Theo yêu cầu xem trực quan, đã chạy `scripts/visual_prediction_examples_20261211.py` với model `20261211T154918_44c9e632` trên 9 xe thuộc Validation đã dùng chọn model (không dùng Test). Chọn xe theo observation ID đầu tiên của mỗi dòng được chỉ định có đủ km/dung tích/nhiên liệu/hộp số/xuất xứ, không chọn theo giá hay sai số. File input ở `examples/visual_cars_20261211/`, kết quả và ID truy vết ở `reports/visual_predictions_20261211/`.
+- Giá dự đoán qua API predict khớp dự đoán Validation đã lưu tới mức làm tròn VND cho cả 9 xe. Một số mẫu lệch nhiều: Accent 2022 giá rao 310 triệu dự đoán 661,15; Morning 2021 210 dự đoán 661,15; Fortuner 2019 768 dự đoán 409,07 triệu. Giá rao là dữ liệu nguồn, không khẳng định giao dịch hoặc chắc chắn đúng.
+- Đối chiếu đường đi của Decision Tree: bốn xe về cùng lá 14.961 mẫu, bốn xe về cùng lá 8.094 mẫu; đường đi cả 9 ví dụ không chia theo mileage hay mileage_per_year. Do đó thay km riêng ở các ví dụ này không đổi lá/giá; cần cải thiện đặc trưng/mô hình và đánh giá bằng dữ liệu phù hợp, không suy luận hiệu năng thị trường chỉ từ 9 mẫu. Không chấm Test. Lần in đường đi đầu lỗi mã hóa cp1252 với tên tiếng Việt, đã chạy lại bằng PYTHONIOENCODING=utf-8 thành công.
+
+### So sánh độ sâu Decision Tree — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu thực nghiệm các độ sâu 4, 6, 8, 10 và 12 trên cùng bộ chia của run `20261211T154918_44c9e632`; đo Train/Validation, phân tích 9 xe ví dụ, không chấm Test. Đang dựng lại usage ledger vì lần fit gần nhất đã thêm experiment; session 95395. Sau đó đối chiếu nhóm Train/Validation với tất cả nhóm Test được bảo vệ trước khi fit; chưa có kết quả.
+- `build-usage` xong `usage-2c892337d07702bd` (7 experiments, 9.628 test_reserved); nhóm Test hồi cứu đã từng là development nên có xung đột vai trò trong lịch sử, không coi là Test độc lập. Đang chạy `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.compare_tree_depths_20261212 --usage-id usage-2c892337d07702bd`, session 63012; đã qua preflight nhóm Test và đối chiếu preprocessing Train. Độ sâu 4 MAE Validation tạm thời 340,023 triệu; còn các độ sâu khác, chưa kết luận.
+
+### Kết quả so sánh độ sâu — 2026-12-12
+
+- Đã chạy xong `scripts/compare_tree_depths_20261212.py --usage-id usage-2c892337d07702bd`. Giữ cố định split `group-3a65f6f44dbb8282`, 32.564 Train/4.496 Validation, preprocessor fit lại trên Train khớp chính xác snapshot run nguồn, chỉ thay `max_depth` và không chấm 2.371 Test. Kiểm tra nhóm Train/Validation không giao Test bảo vệ và mọi group Test nguồn được ledger bảo vệ; ledger ghi 2.371 nhóm Test hồi cứu từng là development. So lại dự đoán depth8 với model nguồn và load lại từng model: khớp.
+- MAE Train/Validation, triệu đồng theo depth: 4=327,142/340,023; 6=274,670/289,296; 8=236,634/262,266; 10=201,964/234,439; 12=165,680/201,245. Validation RMSE depth12=850,451 triệu, R²=0,6248; 12 là tốt nhất trong 5 độ sâu trên cùng Validation, không phải chứng minh Test mới hay kết quả thị trường. Validation nhóm giá từ 1 tỷ còn MAE 541,95 triệu/836 mẫu.
+- Depth12 dùng mileage hoặc mileage_per_year trên đường đi của 363/4.496 Validation (8,07%), depth8 là 98 (2,18%); không có đường đi theo km trong 9 ví dụ, một số xe tiếp tục dự đoán giống nhau. Model thử chưa được chọn thay model mặc định và không có run-id CLI; file trees/preprocessing lưu tại `reports/tree_depth_comparison_20261212/` cùng metrics, dự đoán, biểu đồ và hash. Validation đã dùng chọn cấu hình, cần model cố định và Test độc lập mới để kết luận.
+- Matplotlib không ghi được cache mặc định ngoài workspace, tự dùng thư mục tạm và vẫn tạo `depth_mae.png`; không có lỗi khi tạo báo cáo. Không huấn luyện thêm hoặc chấm Test. Các file code/báo cáo chưa commit/push; `data/`, `saved_models/`, `experiments/` bị Git bỏ qua.
+
+### So sánh độ sâu lẻ — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu chạy độ sâu lẻ. Đã chuẩn bị `scripts/compare_tree_odd_depths_20261212.py` dùng lại cùng engine so sánh, thử 5, 7, 9, 11, 13, 15; giữ split, seed và tham số khác như lần trước, kiểm tra usage ledger và không chấm Test. Chưa chạy và chưa có kết quả.
+- Đã khởi chạy `python -m scripts.compare_tree_odd_depths_20261212 --usage-id usage-2c892337d07702bd`, session 77584; preflight và kiểm tra tái lập preprocessing đã qua, độ sâu 5 có MAE Validation tạm 313,276 triệu. Đang tiếp tục.
+
+### Kết quả độ sâu lẻ — 2026-12-12
+
+- Chạy hoàn tất các depth 5, 7, 9, 11, 13, 15, cùng dataset/split/seed/preprocessing/parameters như độ sâu chẵn và giữ Test riêng. MAE Train/Validation triệu VND: 5=299,590/313,276; 7=254,713/273,332; 9=215,152/244,922; 11=186,094/218,578; 13=151,576/186,590; 15=127,625/163,864. Depth15 tốt nhất trong các mức 4–15 đã thử; RMSE Validation 816,919 triệu, R² 0,6538, giảm MAE khoảng 18,6% so với depth12. Validation đã dùng chọn cấu hình nên không phải đánh giá độc lập.
+- Depth15 sử dụng mileage hoặc mileage_per_year trên đường đi của 755/4.496 mẫu Validation (16,8%); độ sâu 12 là 363 (8,1%). 8/9 ví dụ cũ vẫn không có kilomet trên đường đi; Accent và Morning vẫn về cùng lá 545,542 triệu dù giá rao 310/210. Nhóm giá từ 1 tỷ còn MAE khoảng 399 triệu trên 836 mẫu. Không có thay đổi model CLI mặc định, không chấm Test và chưa có Test độc lập mới.
+- Kết quả, model thử và đồ thị tại `reports/tree_odd_depth_comparison_20261212/`, script wrapper `scripts/compare_tree_odd_depths_20261212.py`. Mỗi model thử đã được lưu/tải và so dự đoán Validation; preprocessing fit Train tái lập snapshot run nguồn. Lưu policy/hash và ledger như kỳ thử chẵn. `MPLCONFIGDIR` đặt vào `experiments/.matplotlib` để cache nằm trong workspace.
+
+### So sánh độ sâu 14, 16, 17, 18 — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu thử thêm bốn độ sâu. Đã chuẩn bị `scripts/compare_tree_14_16_17_18_20261212.py` dùng cùng engine, dataset, split và preflight ledger; chưa chạy, chưa chấm Test.
+- Đã chạy lệnh wrapper với `--usage-id usage-2c892337d07702bd`, BLAS một thread, session 40300. Đang chờ kết quả.
+
+### Kết quả độ sâu 14, 16, 17, 18 — 2026-12-12
+
+- Hoàn thành `scripts/compare_tree_14_16_17_18_20261212.py --usage-id usage-2c892337d07702bd`. Cùng dataset, seed, split và preprocessing Train như các lượt so sánh; preflight bảo vệ Test và kiểm tra fit lại preprocessing đạt. Lưu/tải từng model và so sánh dự đoán Validation thành công; không chấm Test.
+- MAE Train/Validation triệu đồng: depth14=138,258/176,706; depth16=119,089/156,281; depth17=113,343/153,241; depth18=104,869/146,362. Depth18 RMSE Validation 810,490 triệu, R² 0,6593, tốt nhất theo MAE trong các depth 4–18 đã thử; Validation đã dùng lựa chọn nhiều lần và không phải đánh giá độc lập.
+- Depth18 có 1.191/4.496 đường dự đoán Validation dùng kilomet hoặc kilomet/năm (~26,5%), tăng so với depth15 là 755 (~16,8%). Tám trong chín mẫu ví dụ vẫn không đi qua nhánh km. Accent 2022 và Morning 2021 vẫn có cùng dự đoán 477,59 triệu trong khi giá rao 310/210 triệu; nhóm từ 1 tỷ có MAE 354,4 triệu/836 mẫu. Khoảng cách MAE Train/Validation depth18 khoảng 41,49 triệu, cần dữ liệu độc lập để đánh giá khả năng tổng quát.
+- Báo cáo, mẫu, preprocessing và model thử tại `reports/tree_depth_14_16_17_18_20261212/`; model CLI mặc định chưa thay. Không huấn luyện thêm hoặc chấm Test; Test hồi cứu đã có lịch sử development, cần Test độc lập mới.
+
+### Tăng độ sâu từng bước — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu tiếp tục tăng độ sâu, bước 1. Đã tạo `scripts/compare_tree_step1_20261212.py`: thử từ 19 đến tối đa 30; giữ dataset/split/preprocessing/seed như trước, bảo vệ Test. Quy tắc dừng thử nghiệm: ba mức liên tiếp không cải thiện MAE Validation ít nhất 100.000 đồng so với mức tốt nhất đã được ghi nhận; ngưỡng này chỉ là tiêu chí dừng thực dụng, không có ý nghĩa thống kê. Nếu đến 30 vẫn cải thiện, báo rõ chưa tìm điểm tối ưu. Script lưu progress từng mức vào `reports/tree_depth_step1_20261212/progress.json`; chưa chạy.
+- Đã chạy wrapper với `--usage-id usage-2c892337d07702bd`, BLAS một thread, session 71968; đang chờ mức đầu tiên. Nếu ngắt, đọc progress và từng manifest trước khi khôi phục.
+- Tiến độ session 71968: depth19–24 hoàn thành, MAE Validation lần lượt 143,187; 137,931; 133,166; 129,491; 126,672; 123,783 triệu; đang tiếp tục depth25 trở đi. Progress/metadata cho từng mức đã lưu. Chưa chấm Test.
+- Tiếp tục depth25–28: MAE Validation lần lượt 122,490; 121,318; 118,913; 117,286 triệu. Session 71968 đang chạy đến tối đa depth30; progress từng mức đã lưu, chưa chấm Test.
+
+### Kết quả tăng độ sâu từng bước — 2026-12-12
+
+- `scripts/compare_tree_step1_20261212.py --usage-id usage-2c892337d07702bd` hoàn tất depth19–30 với cùng split, policy, seed và tham số; kiểm tra ledger/preprocessing và lưu-tải từng model khớp Validation. Không chấm Test; Test hồi cứu đã qua development. Lý do dừng: đạt giới hạn thực dụng depth30, không phải điều kiện ba mức không cải thiện; chưa xác định độ sâu tối ưu.
+- MAE Train/Validation triệu VND: 19=98,440/143,187; 20=91,822/137,931; 21=85,655/133,166; 22=80,001/129,491; 23=75,374/126,672; 24=70,711/123,783; 25=67,525/122,490; 26=64,825/121,318; 27=61,877/118,913; 28=59,782/117,286; 29=56,368/115,174; 30=54,546/114,938. Depth30 RMSE Validation 800,309 triệu, R² 0,6678; depth29 RMSE 800,111 triệu nên RMSE không giảm ở bước cuối.
+- Depth30 có 3.592/4.496 đường Validation dùng kilomet hoặc kilomet/năm (79,9%); 7/9 ví dụ có nhánh kilomet. Chênh MAE Validation−Train tăng lên 60,392 triệu (depth18 khoảng 41,493), không đủ chứng minh quá khớp nhưng cần kiểm tra độc lập. MAE Validation nhóm từ 1 tỷ là 332,816 triệu/836 mẫu. Chọn mô hình theo Validation đã sử dụng nhiều lần có nguy cơ lạc quan; phải dùng dữ liệu Test độc lập mới sau khi cố định cấu hình.
+- Kết quả và biểu đồ tổng hợp ở `reports/tree_depth_step1_20261212/metrics.csv` và `depth_mae.png`, model/số liệu mỗi depth ở thư mục con. Model CLI mặc định chưa thay; tập Test chưa chấm; code và report chưa commit/push. `progress.json` ghi đủ 12 mức, stop_reason=`depth_limit_30`.
+
+### Thử thêm độ sâu từng bước từ 31 — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu tiếp tục thử nghiệm theo ngữ cảnh tăng độ sâu từng mức. Đã chuẩn bị `scripts/compare_tree_step1_31_45_20261212.py`, tham chiếu depth30 và thử 31–45; cùng ledger/split/pipeline, dừng sau 3 mức liên tiếp không giảm MAE Validation ít nhất 100.000 đồng so với mốc tốt nhất đã ghi nhận, hoặc khi đạt 45. Điều kiện dừng là quy ước kỹ thuật, không phải bằng chứng thống kê; không chấm Test. Chưa chạy.
+- Đã chạy script với `--usage-id usage-2c892337d07702bd`, session 50274, BLAS một thread; đang xử lý depth31. Tiến độ lưu tại `reports/tree_depth_step1_31_45_20261212/progress.json`.
+- Session 50274 hoàn thành depth31–33 với MAE Train/Validation lần lượt 52,526/114,321; 50,851/113,640; 49,716/113,325 triệu, tiếp tục depth34. Các output từng mức đã lưu; Test chưa chấm.
+- Tiếp tục depth34–35: MAE Validation 112,571 và 112,463 triệu; mức cải thiện 35 so với 34 khoảng 108.000 đồng, vừa vượt ngưỡng dừng. Session 50274 đang tiếp tục; progress và model từng depth đã lưu.
+- Depth36–37 hoàn thành, MAE Train/Validation tương ứng 45,908/111,917 và 44,826/110,813 triệu. Session 50274 đang chạy tiếp; trạng thái từng mức lưu ở progress.json, Test chưa chấm.
+- Depth38–39 hoàn thành: MAE Train/Validation lần lượt 43,837/110,306 và 43,175/109,941 triệu; session 50274 tiếp tục. Test chưa chấm.
+- Depth40–41 có MAE Validation 109,547 và 109,552 triệu: độ sâu 41 không cải thiện, bộ đếm dừng 1/3. Session 50274 tiếp tục; progress và model đã lưu.
+- Depth42 MAE Train/Validation 41,385/109,293 triệu; cải thiện so với depth40 nên bộ đếm dừng về 0. Session 50274 tiếp tục depth43–45.
+
+### Kết quả độ sâu 31–45 — 2026-12-12
+
+- Session 50274 hoàn tất đủ depth31–45, dừng vì đạt giới hạn 45, không đạt điều kiện ba mức không cải thiện; chưa xác định tối ưu. Cùng dataset `used-cars-v1-d35c47b5b4f3a7ac`, split `group-3a65f6f44dbb8282`, seed42, preprocessor fit Train và ledger `usage-2c892337d07702bd`; model mỗi mức lưu/tải khớp Validation, không chấm Test.
+- MAE Train/Validation triệu VND: 31=52,526/114,321; 32=50,851/113,640; 33=49,716/113,325; 34=48,264/112,571; 35=47,054/112,463; 36=45,908/111,917; 37=44,826/110,813; 38=43,837/110,306; 39=43,175/109,941; 40=42,501/109,547; 41=42,061/109,552; 42=41,385/109,293; 43=40,880/108,883; 44=40,386/108,875; 45=39,924/108,591. Depth45 RMSE Validation 798,917 triệu, R² 0,6689, giảm MAE ~5,5% so với depth30; MAE Validation−Train ~68,667 triệu. Tập Validation đã dùng chọn cấu hình nhiều lần, không suy ra sai số độc lập.
+- Depth45 có 4.172/4.496 (~92,8%) đường đi Validation dùng kilomet hoặc kilomet/năm; không đảm bảo bất kỳ thay đổi km nào cũng đổi dự đoán. MAE nhóm giá từ 1 tỷ: 328,306 triệu/836 mẫu. Kết quả, mô hình thử, `metrics.csv` và biểu đồ tại `reports/tree_depth_step1_31_45_20261212/`; model mặc định chưa thay, Test hồi cứu chưa chấm và Test độc lập mới chưa có. Lưu code wrapper và điểm neo, chưa commit/push.
+
+### Tiếp tục độ sâu 46–60 — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu tiếp tục thử nghiệm, theo ngữ cảnh tiếp tục tăng độ sâu bước 1. Đã chuẩn bị `scripts/compare_tree_step1_46_60_20261212.py`, so với depth45, giữ cùng data, split, tham số và ledger. Dừng sau ba mức liên tiếp không cải thiện MAE Validation ít nhất 100.000 đồng so với mốc cải thiện trước, hoặc ở depth60; đây là quy ước dừng, không phải kiểm định thống kê. Không chấm Test; chưa chạy.
+- Đã chạy wrapper với ledger `usage-2c892337d07702bd`, BLAS một thread, session 29208; đang chờ kết quả depth46. Tiến độ được lưu ở `reports/tree_depth_step1_46_60_20261212/progress.json`.
+- Depth46/47 MAE Train 39,506/39,075 và Validation 108,743/108,598 triệu, không cải thiện so với mốc depth45=108,591 triệu; bộ đếm dừng 2/3. Session 29208 đang xử lý depth48.
+- Depth48/49 MAE Train 38,607/38,229 và Validation 108,158/107,794 triệu; depth50 Train 37,910 / Validation 107,964 triệu, bộ đếm chưa cải thiện 1/3 so với mốc 49. Session 29208 tiếp tục; Test chưa chấm.
+
+### Kết quả độ sâu 46–52 — 2026-12-12
+
+- Session 29208 đã hoàn thành, dừng tại depth52 theo quy tắc ba mức liên tiếp không cải thiện 100.000 đồng so với mốc tốt nhất. MAE Train/Validation triệu: 46=39,506/108,743; 47=39,075/108,598; 48=38,607/108,158; 49=38,229/107,794; 50=37,910/107,964; 51=37,655/107,958; 52=37,491/107,911. Depth49 tốt nhất trong các mức thử; RMSE Validation 798,478 triệu, R² 0,6693. Cải thiện so với depth45 khoảng 0,797 triệu MAE; Validation đã dùng nhiều lần, không kết luận chắc chắn model tốt hơn trên xe mới.
+- Đã kiểm tra preprocessor fit Train và save/load từng model, không chấm Test. 4.186/4.496 đường Validation ở depth49 có kilomet/km năm; MAE nhóm giá >=1 tỷ 326,839 triệu/836 mẫu. Báo cáo, biểu đồ và model thử tại `reports/tree_depth_step1_46_60_20261212/`, model mặc định chưa thay, Test độc lập mới chưa có. Script `scripts/compare_tree_step1_46_60_20261212.py` và báo cáo chưa commit/push.
+
+### Chạy lại Linear Regression — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu chạy thử Linear Regression. Chuẩn bị `scripts/run_linear_20261212.py` tái lập cấu hình run `20261211T154918_44c9e632` trên dataset `used-cars-v1-d35c47b5b4f3a7ac`, split `group-3a65f6f44dbb8282`, kiểm tra ledger và preprocessing chỉ fit Train; không chấm Test. Chưa có kết quả.
+
+### Kết quả chạy lại Linear Regression — 2026-12-12
+
+- Chạy thành công `python -m scripts.run_linear_20261212` với OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1. Dataset `used-cars-v1-d35c47b5b4f3a7ac`, split `group-3a65f6f44dbb8282`, ledger `usage-2c892337d07702bd`; Train 32.564, Validation 4.496; 2.371 Test không chấm. Cấu hình run cũ: learning rate 0,03, 500 bước, ridge 0,01; preprocessing chỉ fit Train và khớp snapshot. Kết quả Validation khớp model run cũ; lưu và tải lại model cho dự đoán khớp.
+- MAE Train 369,443 triệu và Validation 366,403 triệu; RMSE Validation 1.112,576 triệu, R² 0,3579. Có 342 dự đoán Validation không dương; chưa hội tụ sau 500 bước. Đây là chạy lại cấu hình cũ, chưa tối ưu Linear; Validation đã dùng lựa chọn, Test hồi cứu không độc lập.
+- Artifact tại `reports/linear_regression_20261212/`: summary, model, preprocessing và prediction Validation. Model thử không thay model CLI mặc định; script và report chưa commit/push. Bước tiếp: nếu người dùng yêu cầu, thử tăng số bước và tuning hợp lý chỉ trên Train/Validation, sau đó đánh giá độc lập bằng dữ liệu mới.
+
+### Điều chỉnh Linear Regression — 2026-12-12 (đang làm)
+
+- Theo yêu cầu thử điều chỉnh, đã chuẩn bị `scripts/tune_linear_20261212.py`: 4 cấu hình 3.000 bước, ridge 0,01 hoặc 0,001, dự đoán giá gốc hoặc log(giá triệu đồng); cùng Train/Validation, fit preprocessing trên Train, kiểm tra ledger, không chấm Test. Chưa chạy, chưa có kết quả; lưu từng mô hình, dự đoán và progress trong `reports/linear_tuning_20261212/`.
+
+- Đã khởi chạy `python -m scripts.tune_linear_20261212` với OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, session 24404. Hai cấu hình giá gốc 3.000 bước đã hoàn tất: ridge 0,01 MAE Validation 333,177 triệu, ridge 0,001 là 307,751 triệu; cả hai chưa hội tụ. Đang chạy các cấu hình log; xem progress.json nếu bị ngắt.
+
+### Kết quả điều chỉnh Linear Regression — 2026-12-12
+
+- `python -m scripts.tune_linear_20261212` hoàn thành bốn cấu hình trên dataset `used-cars-v1-d35c47b5b4f3a7ac`, split `group-3a65f6f44dbb8282` và ledger `usage-2c892337d07702bd`. Fit preprocessing chỉ trên 32.564 Train khớp snapshot; đánh giá 4.496 Validation, không chấm 2.371 Test hồi cứu. Từng model đã lưu và tải lại đối chiếu dự đoán; không chạy test suite.
+- 3.000 bước, learning rate 0,03: giá gốc/ridge 0,01 MAE Validation 333,177 triệu; giá gốc/ridge 0,001 là 307,751 triệu; log giá triệu/ridge 0,01 là 227,506 triệu; log/ridge 0,001 là 199,796 triệu. Tất cả chưa hội tụ theo ngưỡng gradient 1e-6. Model log/ridge 0,001: Train MAE 197,943 triệu, Validation RMSE 1.062,292 triệu, R² 0,4146, không có giá âm/0; nhóm >=1 tỷ MAE 730,53 triệu trên 836 mẫu. Hàm loss log khác hàm loss giá gốc, không so sánh trực tiếp loss; so MAE/RMSE sau chuyển về VND.
+- Artifacts tại `reports/linear_tuning_20261212/summary.json`, `progress.json`, `preprocessing.json`, các model và prediction Validation. Log model lưu kèm target_transform và cần exp rồi nhân 1 triệu khi suy luận; chưa tích hợp CLI hoặc thay model mặc định. Validation đã dùng chọn nhiều lần nên kết quả có thể lạc quan; cần Test độc lập mới sau khi cố định mô hình. Script/report chưa commit/push.
+
+### Tiếp tục điều chỉnh Linear Regression — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu tiếp tục thử nghiệm. Chuẩn bị `scripts/tune_linear_more_20261212.py` dùng cùng engine và split: log giá, 6.000 bước, ridge 0,001 / 0,0001 / 0; cùng Train/Validation, kiểm tra ledger, không chấm Test. Chưa chạy. Lưu từng model và progress tại `reports/linear_tuning_more_20261212/`.
+
+- Đã khởi chạy `python -m scripts.tune_linear_more_20261212` với OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, session 44389. Theo dõi progress.json; chưa hoàn thành.
+
+- Session 44389: cấu hình log, ridge 0,001, 6.000 bước xong, MAE Validation 184,205 triệu, chưa hội tụ; các cấu hình ridge 0,0001 và 0 còn đang chạy.
+
+### Kết quả tiếp tục điều chỉnh Linear Regression — 2026-12-12
+
+- `python -m scripts.tune_linear_more_20261212` hoàn tất 3 cấu hình log giá / 6.000 bước, learning rate 0,03; cùng dataset `used-cars-v1-d35c47b5b4f3a7ac`, split `group-3a65f6f44dbb8282` và ledger `usage-2c892337d07702bd`, Train 32.564 / Validation 4.496, không chấm 2.371 Test hồi cứu. Preprocessing fit Train khớp snapshot; từng model lưu/tải lại đối chiếu dự đoán.
+- MAE Train/Validation triệu: ridge 0,001 = 182,073 / 184,205; ridge 0,0001 = 175,498 / 177,857; ridge 0 = 174,790 / 177,137. Tất cả chưa hội tụ theo ngưỡng 1e-6. Ridge 0 tốt nhất trên Validation lần này: RMSE 1.051,615 triệu, R² 0,4264, không có dự đoán không dương; MAE các nhóm giá dưới 500 triệu / 500 triệu đến dưới 1 tỷ / từ 1 tỷ: 53,63 / 94,13 / 648,77 triệu (2.234 / 1.426 / 836 mẫu). Không chứng minh Ridge 0 tốt hơn trên dữ liệu mới; Validation đã sử dụng lặp lại, Test hồi cứu không độc lập.
+- Artifacts `reports/linear_tuning_more_20261212/summary.json`, progress, preprocessing, model và prediction; wrapper `scripts/tune_linear_more_20261212.py`, engine `scripts/tune_linear_20261212.py`. Model thử dùng log, chưa tích hợp CLI hoặc thay model mặc định; chưa commit/push. Bước sau cần dữ liệu Test độc lập mới sau khi cố định mô hình; muốn thử thêm phải xét đánh giá ngoài mẫu, không chỉ tăng số bước.
+
+### Rà soát dữ liệu D:\DATA — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu rà soát dữ liệu sẵn có tại D:\DATA để tìm tập Test ứng viên. Giữ nguồn chỉ đọc; đang lập danh mục các dataset observations, CSV processed và raw all_sources, đối chiếu nguồn/ID với ledger `usage-2c892337d07702bd`. Chưa kết luận mẫu độc lập, không fit hoặc chấm Test.
+
+### Kết quả rà soát D:\DATA — 2026-12-12
+
+- Đã chạy `python -m scripts.audit_data_available_20261212` và `python -m scripts.audit_data_available_excluded_20261212` (kết quả cuối `exclusion_review_v2.json`), chỉ đọc D:\DATA, không fit/chấm Test. Báo cáo `reports/data_availability_audit_20261212/README.md`; kiểm 12 observations dataset theo manifest, 17 CSV processed có source/listing_id, raw/all_sources.csv; so với ledger `usage-2c892337d07702bd`, 49.017 danh tính. 12 hash observations khớp manifest; đối chiếu thêm tất cả observations/excluded của data/ml và excluded nguồn cefc theo hash.
+- Dataset cefc 48.664 mẫu đều đã có trong ledger. Trong tất cả 12 dataset có 25 danh tính không có trong ledger, cả 25 đều bị loại ở cefc do invalid_record và price_needs_review. Raw 64.501 danh tính, 15.484 không có trong ledger, cả 15.484 có trong excluded cefc; 6.194 trong số này chỉ có lý do seats_unknown, có thể rà tiếp nguồn số chỗ sau khi cố định mô hình/quy tắc, chưa phải Test hợp lệ. Các lý do khác/đồng thời lưu ở JSON. Match ID không phát hiện hết đăng lại, EDA/hoạt động ngoài repo chưa xác minh; chưa xác nhận được Test độc lập.
+- Kiểm tra usage trên toàn bộ dataset d35 trả allowed=false, blocked_group_count=2.371 do Test hồi cứu nằm trong dataset; các lần fit trước kiểm tra riêng Train/Validation. Không dùng toàn bộ dataset làm development. Script và report chưa commit/push. Bước tiếp nếu được yêu cầu: audit 6.194 tin seats_unknown, bổ sung số chỗ theo nguồn phù hợp, kiểm tra trùng, lịch sử và khả năng dùng làm tập đánh giá trước khi chấm; cần bảo toàn nguồn và tiền xử lý cố định.
+
+### Rà 6.194 tin thiếu số chỗ — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu rà nhóm 6.194 tin chỉ có lý do `seats_unknown` và không có danh tính trong ledger. Đang đối chiếu thông tin nhận dạng, mức độ đầy đủ theo hãng/model/năm/phiên bản và dấu hiệu tin đăng lại với các quan sát đã ghi; không dùng giá/sai số để chọn, không tự điền số chỗ và không chấm Test. Nguồn D:\DATA chỉ đọc. Chưa có kết quả.
+
+### Kết quả rà 6.194 tin thiếu số chỗ — 2026-12-12
+
+- Đã chạy `scripts.audit_missing_seats_20261212`, `scripts.summarize_missing_seats_20261212` và `scripts.audit_seat_source_hints_20261212`; kết quả tại `reports/missing_seats_audit_20261212/README.md` và các CSV/JSON. Nguồn D:\DATA chỉ đọc; hash observations/excluded khớp manifest, raw khớp hash lần rà trước, đủ 6.194 danh tính riêng. Không dùng giá để chọn, không chấm/fit model, không tự gán seats; tiêu đề/trang liên kết có thể chứa giá.
+- Nguồn Chợ Tốt 5.655, Oto 538, Bonbanh 1. Hãng/model/năm không rỗng 6.193; trường trim trống 6.038; xuất xứ trống hoặc đang cập nhật 4.224. 2.299 tin trùng bộ hãng/model/năm/km/fuel/transmission với lịch sử, chỉ là tín hiệu yếu, 0 trùng URL ảnh chính, chưa rà ảnh khác. 42 tiêu đề có từ khóa số chỗ, trong đó 37 có số 4–9, 5 ngoài khoảng. Mô tả raw 62 có gợi ý, 23 nhắc 4–9, 42 ngoài khoảng, 7 có nhiều số, các nhóm giao; không tự xác nhận, 1 mẫu có tập số title/description khác. Chợ Tốt có carseats trống 4.630, Khác 1.025.
+- km zero_unverified 264, conflict 229, low_review 330, high_annual_review 15, high_young_review 8, missing 1; còn lại observed/observed_young. Lần thống kê nhanh ban đầu lỗi in cp1252, đã chạy lại với PYTHONIOENCODING=utf-8. Chưa có Test độc lập, regex bỏ sót và ghép theo thuộc tính dễ nhầm; không dùng unmatched như chứng minh không trùng. Bước tiếp: nếu người dùng muốn bổ sung, đặt chính sách trước và rà nguồn gốc đời/phiên bản, xác định seats từ tiêu đề/mô tả gốc có bằng chứng hoặc tài liệu đúng cấu hình, đối chiếu đăng lại và lịch sử; không quyết định theo giá hay kết quả dự đoán. Script/report chưa commit/push.
+
+### Chuẩn bị tập Test chờ — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu xử lý 6.194 tin thành tập Test nhưng chưa dùng. Đã bắt đầu bổ sung registry `data/reserved_tests` vào usage ledger, cùng kiểm tra chặn group dành riêng tại Train/CV/refit; thay đổi code chưa được kiểm tra. Đang chuẩn bị snapshot ứng viên theo bằng chứng số chỗ, cách ly tin thiếu căn cứ/nghi trùng, không dự đoán hay chấm. Nhóm nguồn là dữ liệu lịch sử đã được rà tổng hợp nên không khẳng định Test tương lai/độc lập hoàn toàn.
+
+- Đã tạo registry `data/reserved_tests/reserved-seats-20261212-v1`: dành riêng toàn bộ 6.194 group, 22 tin Test ứng viên theo khai báo tiêu đề chưa xác minh độc lập, 6.172 tin tạm hoãn. Chưa chấm Test, chưa dựng lại ledger; code guard Train/CV/refit mới sửa chưa kiểm tra. Tiếp theo dựng usage ledger, kiểm tra tính nhất quán snapshot và chặn group, ghi hạn chế và hướng dẫn.
+
+- Đã chạy `python -m car_price_ml build-usage` trong session 9659; đang chờ kết quả, chưa xác nhận ledger mới. Báo cáo tạm `reports/reserved_test_20261212.md`; không chấm hay fit. Nếu phiên ngắt, kiểm tra tiến trình và registry trước khi tiếp tục.
+
+### Kết quả chuẩn bị Test ứng viên — 2026-12-12
+
+- Đã chạy `python -m scripts.reserve_missing_seats_20261212` tạo `data/reserved_tests/reserved-seats-20261212-v1/`: 6.194 group dành riêng; `test_candidates.csv` 22 tin tạm chọn (seat do người đăng khai trong tiêu đề, chưa xác minh từ hãng/giấy tờ); `deferred.csv` 6.172 tin cần rà, `changes.csv`, `policy.json` và manifest/hash. Chỉ chọn tạm tin used có claim seats 4–9 duy nhất, xác nhận tên hãng/model theo tiêu đề, không có mâu thuẫn đã bắt, và không có dấu hiệu trùng theo quy tắc so khớp; không chọn theo giá trị giá hay dự đoán, có dùng cờ chất lượng giá. Không huấn luyện/chấm Test.
+- Kiểm tra integrity bằng `load_reserved_candidates`: hash artifacts khớp, 6.194 group duy nhất, 22+6.172 bao phủ không giao, 22 used và seats 4–9, manifest evaluated=false. `build-usage` session 9659 đã hoàn tất ledger `usage-7bf66f6aea83b7af`; đối chiếu 6.194/6.194 groups có role test_reserved từ registry. `check_usage` dataset d35 cho development vẫn allowed=false, 2.371 group Test hồi cứu cũ. Ledger cũ stale sau khi registry thay đổi.
+- Đã mở rộng `car_price_ml/usage.py` và guard registry ở train/CV/refit; chỉ kiểm tra integrity và ledger thực tế, chưa chạy test suite/kiểm thử hồi quy các đường huấn luyện. Custom script ngoài các đường này có thể không dùng guard. Tập 22 là ứng viên hồi cứu, có thể thiên lệch và chưa xác nhận độc lập/đủ lớn; file chưa tích hợp CLI holdout và chưa khóa lựa chọn mô hình cuối. Báo cáo `reports/reserved_test_20261212.md`. Bước tiếp: rà tay 22 khai báo số chỗ và trùng, rà tiếp 6.172 tin, chốt model/policy trước khi đánh giá, hoặc thu thập Test mới. Mọi thay đổi chưa commit/push; D:\DATA không chỉnh sửa.
+
+### Tiếp tục Linear Regression sau khi dành riêng Test — 2026-12-12 (đang làm)
+
+- Theo yêu cầu, chuẩn bị `scripts/tune_linear_12000_20261212.py`: log giá, 12.000 bước, ridge 0 và 0,0001, learning rate 0,03; dùng dataset `used-cars-v1-d35c47b5b4f3a7ac`, split `group-3a65f6f44dbb8282` và ledger mới `usage-7bf66f6aea83b7af`. Kiểm tra group Train/Validation không thuộc registry 6.194 tin và không giao Test trong ledger; không chấm Test hồi cứu hay Test ứng viên. Chưa chạy.
+
+- Đã khởi chạy `python -m scripts.tune_linear_12000_20261212` với OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, session 21301. Theo dõi `reports/linear_tuning_12000_20261212/progress.json`; chưa có kết quả.
+
+- Session 21301 đã hoàn thành log giá, ridge 0, 12.000 bước: MAE Validation 163,821 triệu, chưa hội tụ. Đang chạy ridge 0,0001; tiến độ và model đã lưu, Test chưa chấm.
+
+### Kết quả Linear Regression 12.000 bước — 2026-12-12
+
+- Session 21301 hoàn thành `python -m scripts.tune_linear_12000_20261212`. Dataset `used-cars-v1-d35c47b5b4f3a7ac`, split `group-3a65f6f44dbb8282`, ledger `usage-7bf66f6aea83b7af`; kiểm tra registry 6.194 nhóm dành riêng, Train 32.564 / Validation 4.496, không dự đoán hay chấm Test hồi cứu hoặc Test ứng viên. Preprocessor fit trên Train tái lập snapshot cũ; lưu/tải lại từng model so khớp dự đoán Validation.
+- Log giá, learning rate 0,03, 12.000 bước: ridge 0 có MAE Train/Validation 163,015/163,821 triệu, RMSE Validation 1.043,792 triệu, R² 0,4349; ridge 0,0001 MAE Train/Validation 163,926/164,707 triệu, RMSE 1.044,286 triệu, R² 0,4343. Cả hai chưa hội tụ, không có dự đoán không dương. Ridge 0 Validation nhóm dưới 500 triệu / 500 triệu–dưới 1 tỷ / từ 1 tỷ lần lượt 49,73 / 89,18 / 596,02 triệu trên 2.234 / 1.426 / 836 mẫu. So 6.000 bước ridge 0 MAE Validation 177,137 triệu, giảm 13,316 triệu (~7,5%), cùng dataset và split.
+- Kết quả `reports/linear_tuning_12000_20261212/summary.json`, model/prediction và preprocessing cùng thư mục; wrapper `scripts/tune_linear_12000_20261212.py`. Chưa thay model CLI mặc định; log model cần exp và đổi triệu sang VND. Validation đã dùng lặp lại, không suy ra hiệu năng độc lập; Test ứng viên chỉ 22, chưa được đánh giá. Script/report chưa commit/push.
+
+### Thử tốc độ học Linear Regression — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu thử tiếp. Chuẩn bị `scripts/tune_linear_rates_20261212.py` chạy log giá, ridge 0, 12.000 bước, learning rate 0,06 và 0,12 so với mốc 0,03; cùng dataset/split, ledger `usage-7bf66f6aea83b7af`, kiểm tra registry Test và không chấm Test. Script ghi lỗi nếu cấu hình phân kỳ, chưa chạy.
+
+- Đã khởi chạy `python -m scripts.tune_linear_rates_20261212` với OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, session 97327. Progress `reports/linear_tuning_rates_20261212/progress.json`; chưa có kết quả.
+
+- Session 97327: learning rate 0,06 hoàn tất 12.000 bước, MAE Validation 157,901 triệu, chưa hội tụ; đang chạy learning rate 0,12. Không chấm Test.
+
+### Kết quả thử tốc độ học Linear Regression — 2026-12-12
+
+- Session 97327 hoàn tất `python -m scripts.tune_linear_rates_20261212`: dataset `used-cars-v1-d35c47b5b4f3a7ac`, split `group-3a65f6f44dbb8282`, ledger `usage-7bf66f6aea83b7af`; Train 32.564 / Validation 4.496, tiền xử lý fit Train khớp snapshot, kiểm tra registry 6.194 group dành riêng, không chấm Test hồi cứu hay Test ứng viên; từng model lưu/tải lại khớp Validation.
+- Log giá, ridge 0, 12.000 bước: learning rate 0,06 MAE Train/Validation 157,282/157,901 triệu, RMSE Validation 1.038,622 triệu, R² 0,4404; rate 0,12 MAE 154,888/155,399 triệu, RMSE 1.036,172 triệu, R² 0,4431. Hai cấu hình chưa hội tụ, không giá dự đoán không dương; rate 0,12 tốt nhất trên Validation đợt này, giảm MAE ~5,1% so rate 0,03 163,821 triệu. Nhóm dưới 500 triệu / 500 triệu đến dưới 1 tỷ / từ 1 tỷ MAE lần lượt 47,96 / 87,81 / 557,79 triệu trên 2.234 / 1.426 / 836 mẫu.
+- Kết quả `reports/linear_tuning_rates_20261212/summary.json`, model/predictions/preprocessing cùng thư mục; script `scripts/tune_linear_rates_20261212.py`. Model log thử chưa tích hợp CLI và không thay default. Validation đã dùng nhiều lần, không suy ra hiệu năng độc lập; Test ứng viên chưa chấm. Script/report chưa commit/push.
+
+### Đánh giá mô hình hiện tại — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu đánh giá mô hình theo ngữ cảnh Linear Regression mới. Đang đối chiếu các model Linear log lr=0,12 và Decision Tree depth49 với run gốc trên cùng Validation; không dùng Test hồi cứu hoặc 22 Test ứng viên. Chưa có phân tích mới.
+
+### Đánh giá các model hiện tại trên Validation — 2026-12-12
+
+- Đã chạy `python -m scripts.evaluate_current_validation_20261212`: nạp các model đã lưu, tính lại dự đoán trên 4.496 Validation, so khớp ID/split/hash CSV, model depth49/preprocessing và dự đoán đã lưu, kiểm tra registry Test; không fit, không đọc/chấm Test. Báo cáo `reports/model_assessment_20261212/summary.json` và `by_price_band.csv`; script và report chưa commit/push.
+- Trên Validation: Linear log lr0,12 MAE/RMSE 155,399/1.036,172 triệu, R² 0,4431, trung vị sai số tuyệt đối 47,77 triệu, 3.359/4.496 (74,71%) trong 20% giá rao; Decision Tree depth49 MAE/RMSE 107,794/798,478 triệu, R² 0,6693, trung vị sai số 36,67 triệu, 3.659/4.496 (81,38%) trong 20%. Tree49 tốt hơn Linear ~30,63% MAE trên tập này; cả hai đều là thử nghiệm, chưa thay model mặc định trong run `20261211T154918_44c9e632` là Decision Tree depth8 MAE 262,266 triệu. So sánh có thiên lệch chọn do dùng Validation nhiều lần.
+- Linear log nhóm giá >=1 tỷ (836 mẫu) MAE 557,79 triệu, bias trung bình -375,02 triệu; nhóm dưới 500 triệu (2.234 mẫu) MAE 47,96 triệu, 500 triệu–dưới 1 tỷ (1.426 mẫu) 87,81 triệu. 462 mẫu kilomet thiếu: Linear MAE 242,27 triệu so với 145,45 triệu trên 4.034 mẫu km có giá trị; đây chỉ là tương quan theo nhóm, chưa chứng minh nguyên nhân. Kết quả Test ứng viên 22 tin chưa dùng; cần Test mới/đánh giá độc lập và làm rõ giá trị giá rao.
+
+
+### Bỏ Random Forest khỏi dự án — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu bỏ Random Forest. Đang loại thuật toán khỏi huấn luyện, lựa chọn CV/CLI, serialization và mã notebook hiện hành; giữ nguyên dataset, model và báo cáo thực nghiệm lịch sử. Các run cũ chọn Random Forest sẽ không còn dự đoán theo model đó. Chưa hoàn thành; chưa chạy kiểm thử.
+
+- Đã loại Random Forest khỏi train/CV/CLI và serialization; xóa `car_price_ml/models/forest.py`, cập nhật lưới CV, tài liệu, bộ kiểm thử có sẵn và exporter notebook. Run cũ chọn Random Forest sẽ cần chỉ định model còn hỗ trợ; artifact lịch sử không sửa. Đang chuẩn bị tạo lại notebook; chưa chạy kiểm thử theo yêu cầu của phiên làm việc.
+
+- Đã rà tĩnh các module Python và JSON cấu hình CV; `git diff --check` với `core.whitespace=cr-at-eol` đạt, tìm không còn import/CLI/hyperparameter rừng trong mã hiện hành. Đã cập nhật bộ kiểm thử sẵn có để loại kỳ vọng forest nhưng chưa chạy test suite. Đang tạo lại notebook sau thay đổi cuối; chưa push hoặc sửa bản Colab trên Drive.
+
+### Kết quả bỏ Random Forest — 2026-12-12
+
+- Đã loại Random Forest khỏi train, danh sách model, cấu hình CV mặc định/JSON, CLI và serializer; xóa `car_price_ml/models/forest.py`. Các phương pháp hiện tại: global median, grouped median, Linear Regression và Decision Tree. Dự đoán hoặc đánh giá run cũ từng chọn forest sẽ báo model không còn hỗ trợ; có thể chỉ định model khác có sẵn trong run khi dự đoán. Bảo tồn artifacts và báo cáo lịch sử.
+
+### Giải thích mã nguồn và luồng hoạt động — 2026-12-12
+
+- Đã đọc mã crawler, chuẩn bị dữ liệu, chia tập, tiền xử lý, mô hình, đánh giá và dự đoán; tạo `docs/GIAI_THICH_MA_NGUON.md` để giải thích luồng, vai trò các file, công thức và vị trí artifact. Phân biệt cấu hình mặc định, kết quả thí nghiệm và Test hồi cứu.
+- Đã đối chiếu tĩnh các file và đường dẫn chính; không chạy huấn luyện hoặc kiểm thử trong lượt giải thích. Tài liệu mô tả workspace local tại thời điểm viết, notebook Colab đã chia sẻ có thể là bản cũ.
+
+### Bổ sung KNN và tách thư mục mô hình — 2026-12-12 (đang làm)
+
+- Đang triển khai KNN hồi quy bằng NumPy, tích hợp train tùy chọn, CV/refit/predict/serialization; tách mã từng mô hình vào thư mục riêng và giữ import tương thích. Chưa hoàn thành, chưa chạy huấn luyện hoặc kiểm thử.
+
+### Kết quả bổ sung KNN — 2026-12-12
+
+- Đã thêm `models/knn/model.py`: KNN hồi quy NumPy, Euclid, trung bình k láng giềng, lưu/tải X và y, chia lô dự đoán để giới hạn ma trận khoảng cách tạm thời. Mặc định train không chạy KNN; dùng `--include-knn --knn-neighbors 5`. CV có thể chỉ định `examples/cv_knn.json`; refit/predict hỗ trợ model đã lưu. Điểm Train KNN có thể chứa chính mẫu đó trong láng giềng. KNN có thể chậm và bundle JSON lớn trên dataset hiện tại.
+
+### Tách hồi quy tuyến tính và Ridge — 2026-12-12 (đang làm)
+
+- Đang tách hai model độc lập trong train/CV/predict: tuyến tính không Ridge và Ridge có hệ số dương, giữ khả năng đọc artifact `linear_regression` lịch sử. Chưa hoàn thành hoặc kiểm thử.
+
+### Kết quả tách hồi quy tuyến tính và Ridge — 2026-12-12
+
+- Đã thêm `models/linear/ordinary/model.py` và `models/linear/ridge/model.py`, dùng chung loss/gradient và Batch GD trong `models/linear/model.py`. Train mới fit riêng `linear_regression` (ridge=0) và `ridge_regression` (ridge dương mặc định 0,01), mỗi model có metric/hội tụ riêng; CLI `--ridge` chỉ đặt hệ số cho model Ridge và phải dương. Đã tích hợp serializer, dự đoán và ứng viên CV mặc định.
+
+### Huấn luyện KNN — 2026-12-12 (đang làm)
+
+- Đang chuẩn bị train KNN k=5 trên Train của run `20261211T154918_44c9e632` (32.564 Train, 4.496 Validation), sử dụng ledger và kiểm tra registry nhóm Test. Dự kiến lưu bundle KNN có thể dùng với lệnh dự đoán; chưa fit, chưa có metric.
+
+- Đã chạy `python -m scripts.train_knn_20261212`: run `20261212T160922_73519366`, k=5, Train 32.564, Validation 4.496; MAE 122,350 triệu VND, RMSE 713,644 triệu, R² 0,73583; bundle 49.732.180 byte. Không chấm Test; chưa kiểm tra dự đoán qua CLI.
+
+### Kết quả huấn luyện KNN — 2026-12-12
+
+- Model: `saved_models/20261212T160922_73519366/bundle.json`; báo cáo, split và dự đoán Validation: `experiments/20261212T160922_73519366/`. Dataset `used-cars-v1-d35c47b5b4f3a7ac`, split `group-3a65f6f44dbb8282`; preprocessing được fit lại trên Train và khớp run nguồn. Dự đoán: `python -m car_price_ml predict --run-id 20261212T160922_73519366 --model knn --input examples/predict_car.json`.
+
+### Đánh giá KNN — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu đánh giá KNN `20261212T160922_73519366`. Đang tải model để đánh giá lại Validation và phân tích theo khoảng giá, kilomet; chưa chấm Test được bảo vệ.
+
+### Kết quả đánh giá KNN — 2026-12-12
+
+- Đã chạy `python -m car_price_ml evaluate --run-id 20261212T160922_73519366 --partition validation`; model đã lưu tải lại thành công, metric trùng kết quả lúc train. Kết quả `experiments/20261212T160922_73519366/evaluations/validation_20261212T161426455593.json`. Chưa chấm Test hồi cứu hoặc tập ứng viên.
+
+### So sánh số láng giềng KNN — 2026-12-12 (đang làm)
+
+- Người dùng yêu cầu thử k=1,3,5,7,10,15,20 trên cùng Train/Validation. Đang dựng lại ledger vì đã có run KNN mới; chưa có kết quả thử k. Tập Test và tập ứng viên tiếp tục được bảo vệ.
+- Đã dựng thành công ledger `usage-62b28cf0ba2cd1da`, bao gồm run KNN trước; chuẩn bị chạy `python -m scripts.compare_knn_k_20261212 --usage-id usage-62b28cf0ba2cd1da`.
+
+### Kết quả so sánh k KNN — 2026-12-12
+
+- Đã chạy `python -m scripts.compare_knn_k_20261212 --usage-id usage-62b28cf0ba2cd1da`: 32.564 Train, 4.496 Validation, preflight ledger/registry, preprocessing chỉ fit Train, k=5 tái hiện run cũ, không chấm Test. Bảng/nhãn/dự đoán từng k tại `reports/knn_k_comparison_20261212/summary.json` và `validation_predictions.csv`.
+
+### Thử k=2,4,6,8,9 — 2026-12-12 (đang làm)
+
+- Dùng split và preprocessing của đợt trước, ledger `usage-620cced8bc027250`; `k=5` được chạy lại làm mốc đối chiếu. Chưa có kết quả mới, không chấm Test.
+
+### Kết quả thử k=2,4,6,8,9 — 2026-12-12
+
+- Đã chạy `python -m scripts.compare_knn_more_k_20261212 --usage-id usage-620cced8bc027250` trên 32.564 Train/4.496 Validation; preflight ledger, nhóm Test, preprocessing fit Train và k=5 khớp run trước. Kết quả `reports/knn_more_k_comparison_20261212/summary.json`; không chấm Test.
+- MAE (triệu VND): k=2 118,369; k=4 121,669; k=6 124,009; k=8 130,025; k=9 132,760. K=2 tốt nhất trong các k=1..10,15,20 đã thử trên Validation này; k=3 trước đó 120,613. Đã lưu model k=2 run `20261212T164416_e6562931` và đánh giá lại Validation qua CLI, MAE khớp. Validation đã dùng nhiều lần, chưa có kết luận trên Test độc lập.
+- Đã dựng ledger mới `usage-9813f944f5966b23` (55.211 nhóm, 10 thí nghiệm) sau khi lưu model k=2; dùng ledger này cho tiền kiểm train/CV kế tiếp.
+
+### Thử k lớn — 2026-12-13 (đang làm)
+
+- Đang so sánh k=25,30,40,50,75,100 trên cùng Train/Validation với k=2 và k=5 làm mốc, ledger `usage-9813f944f5966b23`; không chấm Test. Chưa có kết quả.
+
+### Kết quả thử k lớn — 2026-12-13
+
+- Đã chạy `python -m scripts.compare_knn_large_k_20261213 --usage-id usage-9813f944f5966b23` trên 32.564 Train, 4.496 Validation; preprocessing fit Train khớp nguồn, tiền kiểm ledger/nhóm Test, dự đoán k=2 và k=5 khớp các run tham chiếu; chưa chấm Test. Kết quả `reports/knn_large_k_comparison_20261213/summary.json` và `validation_predictions.csv`.
+- MAE Validation triệu VND: k=25 170,289; k=30 177,379; k=40 189,819; k=50 198,860; k=75 215,657; k=100 228,795. Tất cả cao hơn k=2 118,369; k=2 vẫn tốt nhất theo MAE trong các k đã thử, chỉ trên Validation đã dùng nhiều lần.
+- Lượt này chỉ lưu báo cáo và dự đoán, không tạo experiment/model mới; ledger `usage-9813f944f5966b23` không bị đổi bởi lượt này. Model k=2 vẫn ở `saved_models/20261212T164416_e6562931/`.
+
+### Quét k từ 1 đến 100, bước 1 — 2026-12-13 (đang làm)
+
+- Đang quét từng giá trị nguyên k=1..100 trên cùng Train/Validation và ledger `usage-9813f944f5966b23`. Đối chiếu các k đã chạy trước, không chấm Test; chưa có kết quả mới.
+
+### Kết quả quét k từ 1 đến 100 — 2026-12-13
+
+- Đã chạy `python -m scripts.compare_knn_step1_20261213 --usage-id usage-9813f944f5966b23`; dataset `used-cars-v1-d35c47b5b4f3a7ac`, split `group-3a65f6f44dbb8282`, 32.564 Train/4.496 Validation, preprocessing fit Train, preflight nhóm Test. Quét đủ 100 giá trị nguyên, MAE 18 cấu hình đã chạy khớp báo cáo trước, k=2 và k=5 khớp dự đoán đã lưu. Không chấm Test.
+- K=2 MAE 118,369 triệu thấp nhất trong khoảng k=1..100; k=3 120,613, k=4 121,669, k=1 121,697, k=5 122,350. Theo RMSE k=1 thấp nhất 653,633 triệu. K=2 cũng có MAE thấp nhất trong khoảng k=1..100 ở cả ba nhóm giá được phân tích: <500 triệu 50,88; 500 triệu–<1 tỷ 77,49; >=1 tỷ 368,43 triệu. Các kết quả chỉ dựa trên Validation đã dùng nhiều lần, không chứng minh tốt nhất cho dữ liệu khác hoặc k>100.
+- Báo cáo đầy đủ `reports/knn_step1_comparison_20261213/summary.json`, dự đoán 100 cột `validation_predictions.csv`; không tạo run mới, ledger `usage-9813f944f5966b23` tiếp tục dùng được nếu registry không thay đổi. Model k=2 đã có `20261212T164416_e6562931`.
+
+### Chạy hai mô hình tuyến tính — 2026-12-13 (đang làm)
+
+- Chuẩn bị train hai model mới `linear_regression` không Ridge và `ridge_regression` với lambda=0,01, cùng 32.564 Train/4.496 Validation và ledger `usage-9813f944f5966b23`. Dùng giá gốc quy về triệu VND, learning rate 0,03 và tối đa 10.000 vòng. Không chấm Test. Chưa có kết quả mới.
+- Phiên đang chạy `scripts.train_linear_models_20261213`: model không Ridge đã hoàn tất 10.000 vòng, MAE Validation 276,067 triệu, `converged=False`; đã lưu model tạm và kết quả trong `reports/linear_models_20261213/`. Ridge 0,01 đang fit. Chưa có bundle chung hoặc đánh giá Test.
+
+### Kết quả chạy hai mô hình tuyến tính — 2026-12-13
+
+- Đã chạy `python -m scripts.train_linear_models_20261213 --usage-id usage-9813f944f5966b23`: dataset `used-cars-v1-d35c47b5b4f3a7ac`, split `group-3a65f6f44dbb8282`, 32.564 Train/4.496 Validation, 359 đặc trưng, giá gốc triệu VND, learning rate 0,03, 10.000 vòng. Ledger/registry, Test và preprocessing fit Train đã tiền kiểm; không chấm Test.
+- Không Ridge: MAE Validation 276,067 triệu, RMSE 1.062,460 triệu, R² 0,41446, 299 dự đoán không dương; Ridge lambda 0,01: MAE 330,362 triệu, RMSE 1.091,567 triệu, R² 0,38194, 307 dự đoán không dương. Cả hai hết 10.000 vòng, chưa hội tụ; lựa chọn Validation trong run là không Ridge. Chưa kết luận điều chuẩn Ridge nói chung kém hơn; cần thử tham số và Test độc lập.
+- Bundle `saved_models/20261212T173105_83d4d31d/bundle.json`, manifest/split/Validation predictions `experiments/20261212T173105_83d4d31d/`; model riêng, cấu hình, giá và thống kê `reports/linear_models_20261213/`. Đã dựng ledger `usage-82b6109e6201314e` (55.211 nhóm, 11 thí nghiệm) sau run; chưa kiểm thử dự đoán qua CLI.
+
+### Tiếp tục tuyến tính đến hội tụ — 2026-12-13 (đang làm)
+
+- Đang tiếp tục hai model từ run `20261212T173105_83d4d31d`, giữ objective, learning rate và ngưỡng gradient 1e-6; tăng tốc các bước Batch GD tương đương bằng biểu diễn phổ của hàm bậc hai, kiểm tra gradient trực tiếp trên toàn Train. Số bước tăng tốc là số bước tương đương, không chạy từng bước. Dùng ledger `usage-82b6109e6201314e`; chưa có kết quả hội tụ, không chấm Test.
+- Đã chạy `scripts.converge_linear_models_20261213`, cả hai đạt ngưỡng gradient thực: không Ridge 2,353e-10 sau thêm 4.194.304 bước tương đương; Ridge 0,01 6,055e-7 sau thêm 65.536 bước tương đương. MAE Validation lần lượt 263,537 và 330,342 triệu, 305/307 dự đoán không dương. Run mới `20261212T174134_c86d44bc`; đang đối chiếu load/evaluate và cập nhật ledger. Không chấm Test.
+
+### Kết quả tuyến tính hội tụ — 2026-12-13
+
+- Đã chạy `python -m scripts.converge_linear_models_20261213 --usage-id usage-82b6109e6201314e` trên Train 32.564/Validation 4.496, objective và preprocessing cũ; tiền kiểm ledger/nhóm Test. Không Ridge: gradient chuẩn trực tiếp 2,353e-10 <= 1e-6, MAE Validation 263,537 triệu, RMSE 1.055,968 triệu, R² 0,4216, 305 dự đoán không dương; Ridge lambda 0,01: chuẩn 6,055e-7, MAE 330,342 triệu, RMSE 1.091,549 triệu, R² 0,3820, 307 không dương.
+- Tiếp tục dùng tăng tốc phổ cho objective bậc hai, chỉ giữ 327/360 chiều phổ có trị riêng trên ngưỡng số ở model không Ridge và 360/360 ở Ridge; số cập nhật thêm 4.194.304/65.536 là tương đương trong biểu diễn phổ, không phải thực thi từng vòng. Mốc cuối được xác nhận bằng gradient trực tiếp trên toàn Train; `loss_history` sau 10.000 vòng gốc chỉ ghi các mốc, không phải từng bước.
+- Model/bundle `saved_models/20261212T174134_c86d44bc/bundle.json`; kết quả và gradient từng mốc `reports/linear_convergence_20261213/summary.json`; lệnh `evaluate --run-id 20261212T174134_c86d44bc --partition validation` đã tải lại và khớp metric. Không chấm Test; Validation đã dùng nhiều lần. Đã dựng ledger `usage-7ce4eaa468a8b9bc` (55.211 nhóm, 12 thí nghiệm).
+- MAE Validation triệu VND: k=1 121,697; k=3 120,613; k=5 122,350; k=7 126,257; k=10 136,567; k=15 151,612; k=20 162,417. K=3 tốt nhất theo MAE trên Validation đã dùng nhiều lần, giảm khoảng 1,42% so với k=5; k=1 RMSE 653,633 triệu thấp hơn k=3 739,702 triệu. Không suy ra hiệu quả độc lập.
+- Đã lưu model được chọn k=3 vào run `20261212T163758_d79bb5c6`; `python -m car_price_ml evaluate --run-id 20261212T163758_d79bb5c6 --partition validation` tải thành công và tái hiện MAE. Sau khi lưu run đã dựng lại ledger `usage-620cced8bc027250` (55.211 nhóm, 9 thí nghiệm); dùng ledger mới cho tiền kiểm train/CV kế tiếp. Chưa chấm Test.
+- `python -m scripts.report_knn_validation_20261212` xuất `reports/knn_assessment_20261212/summary.json`, đối chiếu hash tập Validation, split và ID/nhãn, bảo vệ nhóm dự trữ, so sánh dự đoán lưu với metric; không fit hoặc chấm Test. Trên 4.496 Validation: MAE 122,350 triệu, RMSE 713,644 triệu, R² 0,73583; median sai số 41,8 triệu, 3.497 mẫu (77,78%) trong 20% giá rao. Nhóm <500 triệu (2.234 mẫu) MAE 51,70 triệu; 500 triệu–<1 tỷ (1.426) 78,50 triệu; >=1 tỷ (836) 385,96 triệu, bias -148,85 triệu. Nhóm km thiếu (462) MAE 195,49 triệu so với km có giá trị (4.034) 113,97 triệu; đây là tương quan, chưa chứng minh nguyên nhân.
+- Cùng Validation, MAE grouped median 263,32 triệu; Linear log thử nghiệm 155,40; Tree depth49 thử nghiệm 107,79. KNN RMSE 713,64 triệu thấp hơn Tree49 798,48 dù MAE cao hơn. Validation được dùng nhiều lần, Tree49 đã chọn trên chính tập này; không suy ra hiệu năng độc lập. Ledger cũ đã stale sau khi thêm run; cần `build-usage` trước train/CV sau.
+- Đã chạy tiền kiểm ledger `usage-7bf66f6aea83b7af`, không có nhóm Test được bảo vệ trong Train/Validation; không chấm 2.371 Test hồi cứu hay tập ứng viên. Validation được dùng nhiều lần, không phải đánh giá độc lập. Đã thử `python -m car_price_ml build-usage` sau khi thêm run; tiến trình lâu và không in kết quả, đã chủ động dừng, chưa có ledger mới. Các ledger trước đó không còn cập nhật theo registry run mới: cần chạy lại `build-usage` và đợi hoàn tất trước khi train/CV tiếp theo. Không chạy bộ test hoặc kiểm tra dự đoán model vừa lưu trong lượt này.
+- Artifact/CV cũ vẫn dùng tên `linear_regression` với ridge bất kỳ; tiếp tục đọc theo tham số đã lưu, không thay đổi model cũ. Dự đoán tuyến tính trả hệ số `ridge` thực tế. Model Ridge tên mới chỉ có trong run mới. Cần theo quy tắc ledger và dataset development trước khi train; chưa chấm Test.
+- Phân tích cú pháp tĩnh 37 file Python và 2 JSON; `git diff --check` đạt, chỉ cảnh báo LF/CRLF. Không chạy test suite, train hoặc dự đoán; chưa có kết quả so sánh hai model mới. Cần kiểm thử train/CV/save-load khi được yêu cầu. Xuất lại notebook local sau cập nhật này; notebook Drive không tự đồng bộ.
+- Đã chuyển baseline/linear/tree vào các thư mục riêng, giữ đường import cũ bằng `__init__.py`; phần đánh giá bundle chỉ duyệt model đang hỗ trợ và có sẵn trong run để không yêu cầu KNN ở artifact cũ. Đã cập nhật tài liệu và exporter notebook. Không thay đổi tập dữ liệu hay các model đã lưu; chưa train KNN và chưa có metric KNN.
+- Đã phân tích cú pháp tĩnh 34 file Python và 3 file JSON/notebook; `git diff --check` đạt, chỉ có cảnh báo chuyển LF/CRLF. Không chạy test suite, dự đoán, huấn luyện hoặc đánh giá trong lượt này. Cần kiểm thử KNN và luồng train/CV/save-load khi người dùng yêu cầu kiểm thử; cần cập nhật notebook trên Drive thủ công sau khi xuất bản local.
+- Đã cập nhật tài liệu hiện hành, điều chỉnh bộ test có sẵn và tạo lại `notebooks/Car_Crawler_Visual.ipynb`, `notebooks/Car_Crawler_Team.ipynb` với run tree `refit_20261112T014726_ec981a7e`. Đã phân tích cú pháp 12 file Python/JSON, kiểm tra tĩnh không còn import/CLI/hyperparameter forest và `git diff --check` (CRLF cho phép) đạt; chưa chạy test suite, huấn luyện, dự đoán hoặc đánh giá. Notebook JSON được xuất thành công, notebook trực quan không còn source `forest.py`; chưa chạy Colab. Bản Colab trên Drive vẫn là snapshot cũ; cần người dùng cập nhật thủ công nếu muốn chia sẻ phiên bản mới. Chưa commit/push. Test dành riêng chưa sử dụng.
+
+
+## C?p nh?t Git 13/12/2026
+
+- Chu?n b? nh?nh `ml-models-update-20261213` t? `main` ?? chia s? m? ngu?n, t?i li?u, notebook, v? d? v? script hi?n c?.
+- D? li?u, m? h?nh ?? l?u, experiment v? b?o c?o ph?t sinh v?n ? m?y; c?c file trong `reports/` kh?ng n?m trong commit chia s? m? ngu?n n?y.
+- C?c th? nghi?m KNN, h?i quy v? t?p Test d? ph?ng ti?p t?c theo tr?ng th?i ?? ghi ? c?c m?c tr??c; Test d? ph?ng ch?a ???c ??nh gi?.
+- Kh?ng ch?y th?m ki?m th? trong l??t ??a m? ngu?n l?n Git. Sau khi ??ng b?, c? th? ti?p t?c r? so?t ch?t l??ng v? ??nh gi? m? h?nh theo k? ho?ch.

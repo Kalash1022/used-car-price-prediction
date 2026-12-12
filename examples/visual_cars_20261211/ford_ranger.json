@@ -1,0 +1,17 @@
+{
+  "condition": "used",
+  "brand": "Ford",
+  "model": "Ranger",
+  "trim": "XLS 2.2L 4x2 AT",
+  "year": 2016,
+  "mileage": 95000,
+  "fuel": "diesel",
+  "transmission": "automatic",
+  "body_type": "pickup",
+  "engine_capacity_l": 2.2,
+  "seats": 5,
+  "origin": "imported",
+  "location": "TP Hồ Chí Minh",
+  "seller_type": "dealer",
+  "valuation_time": "2026-12-09T18:11:56.806586+00:00"
+}

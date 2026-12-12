@@ -15,11 +15,12 @@ from car_price_ml.data import sha256_file, verify_dataset, write_json
 from car_price_ml.preprocessing import Preprocessor
 from car_price_ml.quality import read_rows
 from car_price_ml.splitting import partition_rows
-from car_price_ml.training import MODEL_NAMES, load_run
+from car_price_ml.training import load_run
 
 
 RUN = "20261123T135027_24cfd1c2"
 SPLIT = "group-35b06d21daeb4ade"
+HISTORICAL_MODELS = ("global_median", "grouped_median", "linear_regression", "decision_tree", "random_forest")
 
 
 def report():
@@ -52,7 +53,7 @@ def report():
     summary = {"run_id": RUN, "dataset_id": metadata["dataset_id"], "split_id": SPLIT,
                "purposes": purposes, "selected_model": metadata["selected_model"],
                "metrics": {name: {"validation": metadata["validation_scores"][name]["overall"],
-                                  "test": evaluation["scores"][name]["overall"]} for name in MODEL_NAMES},
+                                  "test": evaluation["scores"][name]["overall"]} for name in HISTORICAL_MODELS},
                "seat_supplement_methods": dict(Counter(e["method"] for e in supplements["entries"].values())),
                "seat_supplements_unresolved": len(supplements["unresolved"]),
                "checks": {"preprocessing_matches_train_only_fit": True,
@@ -65,7 +66,7 @@ def report():
     labels = ["Global median", "Grouped median", "Linear GD", "Decision Tree", "Random Forest"]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
     for ax, partition in zip(axes, ("validation", "test")):
-        values = [summary["metrics"][name][partition]["mae_million_vnd"] for name in MODEL_NAMES]
+        values = [summary["metrics"][name][partition]["mae_million_vnd"] for name in HISTORICAL_MODELS]
         bars = ax.bar(range(5), values, color=["#8a959e"] * 4 + ["#167d9a"])
         ax.bar_label(bars, fmt="%.1f", padding=3, fontsize=9)
         ax.set_xticks(range(5), labels, rotation=25, ha="right")
@@ -97,7 +98,7 @@ def report():
     table = "\n".join(f"| {label} | {summary['metrics'][name]['validation']['mae_million_vnd']:.2f} | "
                       f"{summary['metrics'][name]['test']['mae_million_vnd']:.2f} | "
                       f"{summary['metrics'][name]['test']['rmse_million_vnd']:.2f} | "
-                      f"{summary['metrics'][name]['test']['r2']:.4f} |" for label, name in zip(labels, MODEL_NAMES))
+                      f"{summary['metrics'][name]['test']['r2']:.4f} |" for label, name in zip(labels, HISTORICAL_MODELS))
     text = f"""# Huấn luyện Bonbanh + Chợ Tốt — 23/11/2026
 
 Run `{RUN}`; dataset `{metadata['dataset_id']}`; split `{SPLIT}`.

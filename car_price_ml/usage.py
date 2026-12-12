@@ -27,6 +27,50 @@ def manifest_paths(root):
     return paths
 
 
+def load_reserved_candidates(path):
+    """Validate an explicitly reserved candidate pool without reading its prices."""
+    path = Path(path)
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    if (manifest.get("schema_version") != 1 or manifest.get("kind") != "reserved_test_candidates"
+            or manifest.get("id") != path.parent.name):
+        raise ValueError("Unsupported or mismatched reserved-test manifest")
+    for name, expected in manifest.get("artifacts", {}).items():
+        relative = Path(name)
+        if (relative.is_absolute() or relative.drive or ".." in relative.parts
+                or fingerprint_bytes((path.parent / relative).read_bytes()) != expected):
+            raise ValueError("Reserved-test artifact hash mismatch")
+    groups_path = path.parent / "groups.json"
+    content = groups_path.read_bytes()
+    if fingerprint_bytes(content) != manifest.get("groups_sha256"):
+        raise ValueError("Reserved-test groups hash mismatch")
+    rows = json.loads(content)
+    if not isinstance(rows, list) or len(rows) != manifest.get("group_count"):
+        raise ValueError("Reserved-test group count mismatch")
+    identities, groups = set(), set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Invalid reserved-test group")
+        source, listing_id, group = row.get("source"), row.get("listing_id"), row.get("group_id")
+        if not all(isinstance(value, str) and value for value in (source, listing_id, group)):
+            raise ValueError("Reserved-test identity must be nonempty strings")
+        if group != fingerprint([source, listing_id]) or (source, listing_id) in identities or group in groups:
+            raise ValueError("Duplicate or invalid reserved-test identity")
+        identities.add((source, listing_id))
+        groups.add(group)
+    return manifest, rows
+
+
+def assert_not_reserved(rows, data_dir=Path("data")):
+    """Reject reserved candidate groups from a development operation."""
+    reserved = set()
+    for path in manifest_paths(Path(data_dir) / "reserved_tests"):
+        _, entries = load_reserved_candidates(path)
+        reserved.update(row["group_id"] for row in entries)
+    overlap = reserved & {row.get("group_id") for row in rows}
+    if overlap:
+        raise ValueError(f"Development rows contain {len(overlap)} reserved test candidate groups")
+
+
 def build_usage(data_dir=Path("data"), output_dir=Path(".")):
     """Discover all completed datasets/runs/CVs/policies/holdouts in these roots.
 
@@ -184,6 +228,15 @@ def build_usage(data_dir=Path("data"), output_dir=Path(".")):
             if fingerprint_bytes(content) != raw["artifacts"][name]:
                 raise ValueError("Holdout changed while building usage ledger")
 
+    for path in manifest_paths(data_dir / "reserved_tests"):
+        manifest, rows = load_reserved_candidates(path)
+        capture(path, data_dir, "data")
+        content = capture(path.parent / "groups.json", data_dir, "data")
+        if fingerprint_bytes(content) != manifest["groups_sha256"]:
+            raise ValueError("Reserved-test groups changed while building usage ledger")
+        for row in rows:
+            register(row, "test_reserved", "reserved_candidates:" + manifest["id"])
+
     for identifier, metadata in experiments.items():
         if metadata.get("kind") != "cv_refit":
             continue
@@ -221,7 +274,7 @@ def build_usage(data_dir=Path("data"), output_dir=Path(".")):
         + "Snapshot chỉ bao phủ artifact có mặt trong các thư mục đã quét; cần dựng lại sau mỗi lần thu thập/thực nghiệm.\n"
         + "Nhóm vẫn theo source/listing_id; báo cáo ứng viên đăng lại cần rà soát trước khi gộp.\n").encode("utf-8")
     return publish_review(data_dir, KIND, "usage", {"summary": summary, "group_definition": "source/listing_id",
-                          "discovery": ["data/ml/*", "output/experiments/*", "data/holdouts/*"],
+                          "discovery": ["data/ml/*", "output/experiments/*", "data/holdouts/*", "data/reserved_tests/*"],
                           "fits_or_scores_models": False}, files)
 
 
@@ -245,8 +298,11 @@ def check_usage(usage_id, dataset_id, purpose, data_dir=Path("data"), output_dir
     # Do not silently accept a ledger which predates new/changed experiments or Tests.
     current = {}
     for root, namespace, subdir in ((Path(output_dir).resolve(), "output", "experiments"),
-                                    (Path(data_dir).resolve(), "data", "holdouts")):
+                                    (Path(data_dir).resolve(), "data", "holdouts"),
+                                    (Path(data_dir).resolve(), "data", "reserved_tests")):
         for path in manifest_paths(root / subdir):
+            if subdir == "reserved_tests":
+                load_reserved_candidates(path)
             name = "inputs/" + namespace + "/" + path.relative_to(root).as_posix()
             current[name] = fingerprint_bytes(path.read_bytes())
             if namespace == "output":
@@ -258,7 +314,7 @@ def check_usage(usage_id, dataset_id, purpose, data_dir=Path("data"), output_dir
                     name = "inputs/output/" + result.relative_to(root).as_posix()
                     current[name] = fingerprint_bytes(result.read_bytes())
     saved = {name: digest for name, digest in usage["artifacts"].items()
-             if ((name.endswith("/manifest.json") and name.startswith(("inputs/output/experiments/", "inputs/data/holdouts/")))
+             if ((name.endswith("/manifest.json") and name.startswith(("inputs/output/experiments/", "inputs/data/holdouts/", "inputs/data/reserved_tests/")))
                  or (name.startswith("inputs/output/experiments/") and "/evaluations/" in name))}
     if current != saved:
         raise ValueError("Usage ledger is stale: experiment/holdout registry changed; run build-usage first")

@@ -15,8 +15,8 @@ from car_crawler.pipelines.csv_writer import atomic_csv
 from car_price_ml.data import SAFE_ID, fingerprint, git_commit, sha256_file, verify_dataset, write_json
 from car_price_ml.evaluation import regression_metrics, subgroup_metrics
 from car_price_ml.models.baseline import MedianBaseline
-from car_price_ml.models.forest import RandomForestRegressor
-from car_price_ml.models.linear import LinearRegression
+from car_price_ml.models.linear import LinearRegression, OrdinaryLinearRegression, RidgeRegression
+from car_price_ml.models.knn import KNNRegressor
 from car_price_ml.models.serialization import model_from_payload, model_payload
 from car_price_ml.models.tree import DecisionTreeRegressor
 from car_price_ml.preprocessing import Preprocessor
@@ -29,12 +29,9 @@ DEFAULT_CANDIDATES = [
     {"name": "global_median", "model": "global_median"},
     {"name": "grouped_median", "model": "grouped_median", "params": {"min_group_size": 20}},
     {"name": "linear_ridge_0", "model": "linear_regression", "params": {"ridge": 0.0}},
-    {"name": "linear_ridge_0p01", "model": "linear_regression", "params": {"ridge": 0.01}},
+    {"name": "linear_ridge_0p01", "model": "ridge_regression", "params": {"ridge": 0.01}},
     {"name": "tree_depth_6_leaf_5", "model": "decision_tree", "params": {"max_depth": 6, "min_samples_leaf": 5}},
     {"name": "tree_depth_8_leaf_2", "model": "decision_tree", "params": {"max_depth": 8, "min_samples_leaf": 2}},
-    {"name": "forest_depth_6_leaf_3", "model": "random_forest", "params": {"max_depth": 6, "min_samples_leaf": 3}},
-    {"name": "forest_depth_10_leaf_2", "model": "random_forest", "params": {"max_depth": 10, "min_samples_leaf": 2}},
-    {"name": "forest_depth_10_leaf_1", "model": "random_forest", "params": {"max_depth": 10, "min_samples_leaf": 1}},
 ]
 
 
@@ -51,11 +48,14 @@ def make_model(name, params, seed):
     if "seed" in params:
         raise ValueError("Use the CV seed rather than a seed in candidate parameters")
     if name == "linear_regression":
-        return LinearRegression(**params)
+        # Historical CV configs used this name for both zero and nonzero Ridge.
+        return LinearRegression(**params) if params.get("ridge", 0.0) != 0 else OrdinaryLinearRegression(**params)
+    if name == "ridge_regression":
+        return RidgeRegression(**params)
+    if name == "knn":
+        return KNNRegressor(**params)
     if name == "decision_tree":
         return DecisionTreeRegressor(**params, seed=seed)
-    if name == "random_forest":
-        return RandomForestRegressor(**params, seed=seed)
     raise ValueError("Unsupported candidate model")
 
 
@@ -92,15 +92,16 @@ def normalize_candidates(config=None):
     return result
 
 
-def fit_candidate(candidate, rows, seed):
-    preprocessing = Preprocessor(**candidate["preprocessing"])
+def fit_candidate(candidate, rows, seed, input_policy=None):
+    from car_price_ml.feature_policy_20261211 import apply_rows
+    preprocessing = Preprocessor(**candidate["preprocessing"], input_policy=input_policy)
     matrix = preprocessing.fit_transform(rows)
     model = make_model(candidate["model"], candidate["params"], seed)
     price = targets(rows)
     if candidate["model"] in MATRIX_MODELS:
         model.fit(matrix, price / 1_000_000)
     else:
-        model.fit(rows, price)
+        model.fit(apply_rows(rows, input_policy), price)
     return {"schema_version": 1, "candidate": candidate, "seed": seed, "target_scale_vnd": 1_000_000,
             "preprocessing": preprocessing.to_dict(), "model": model_payload(model)}
 
@@ -110,7 +111,8 @@ def candidate_predictions(bundle, rows):
     if bundle["candidate"]["model"] in MATRIX_MODELS:
         matrix = Preprocessor.from_dict(bundle["preprocessing"]).transform(rows)
         return model.predict(matrix) * bundle["target_scale_vnd"]
-    return model.predict(rows)
+    from car_price_ml.feature_policy_20261211 import apply_rows
+    return model.predict(apply_rows(rows, bundle["preprocessing"].get("input_policy")))
 
 
 def fold_summary(scores):
@@ -127,13 +129,16 @@ def cross_validate(run_id, data_dir=Path("data"), output_dir=Path("."), n_splits
         raise ValueError("CV seed must be an integer in [0, 2**32)")
     candidates = normalize_candidates(config)
     data_dir, output_dir = Path(data_dir).resolve(), Path(output_dir).resolve()
-    origin, _, split = load_run(run_id, output_dir)
+    origin, origin_bundle, split = load_run(run_id, output_dir)
+    input_policy = origin_bundle["preprocessing"].get("input_policy")
     dataset_dir = data_dir / "ml" / origin["dataset_id"]
     manifest = verify_dataset(dataset_dir)
     if manifest["fingerprint"] != origin["dataset_fingerprint"]:
         raise ValueError("CV dataset differs from the source run dataset")
     parts = partition_rows(read_rows(dataset_dir / "observations.csv"), split)
     rows = sorted(parts["train"] + parts["validation"], key=lambda row: row["observation_id"])
+    from car_price_ml.usage import assert_not_reserved
+    assert_not_reserved(rows, data_dir)
     excluded_ids = sorted(row["observation_id"] for row in parts["test"])
     excluded_groups = sorted({row["group_id"] for row in parts["test"]})
     if set(excluded_groups) & {row["group_id"] for row in rows}:
@@ -165,7 +170,7 @@ def cross_validate(run_id, data_dir=Path("data"), output_dir=Path("."), n_splits
             for candidate in candidates:
                 began = time.perf_counter()
                 name = candidate["name"]
-                bundle = fit_candidate(candidate, training, fold_seed)
+                bundle = fit_candidate(candidate, training, fold_seed, input_policy)
                 predicted = candidate_predictions(bundle, validation)
                 train_predicted = candidate_predictions(bundle, training)
                 model_path = staging / "fold_models" / f"fold_{fold['fold']:02d}" / (name + ".json")
@@ -216,6 +221,7 @@ def cross_validate(run_id, data_dir=Path("data"), output_dir=Path("."), n_splits
             "selected_candidate": selected, "selection_metric": "pooled_oof_mae_vnd",
             "selection_is_development_only": True, "small_dataset_run": origin["small_dataset_run"],
             "source_sha256": source_hash(), "git_commit": git_commit(), "python_version": platform.python_version(),
+            "input_policy": input_policy,
             "dependencies": {name: importlib.metadata.version(name) for name in ("numpy", "matplotlib")},
             "seconds": time.perf_counter() - started, "timings": timings,
             "pooled_scores": {name: result["pooled_oof"] for name, result in metrics.items()}}
@@ -264,6 +270,11 @@ def load_cv(cv_id, output_dir=Path(".")):
     config = json.loads((folder / "candidates.json").read_text(encoding="utf-8"))
     if fingerprint(plan) != metadata["fold_plan_fingerprint"] or fingerprint(config["candidates"]) != metadata["config_fingerprint"]:
         raise ValueError("CV plan/config fingerprint mismatch")
+    if "input_policy" in metadata:
+        source, bundle, _ = load_run(metadata["source_run_id"], output_dir)
+        if (source["model_sha256"] != metadata["source_model_sha256"] or
+                bundle["preprocessing"].get("input_policy") != metadata["input_policy"]):
+            raise ValueError("CV input policy differs from the saved source model")
     return metadata, plan, json.loads((folder / "metrics.json").read_text(encoding="utf-8"))
 
 

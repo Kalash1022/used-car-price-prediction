@@ -34,14 +34,19 @@ def refit(cv_id, data_dir=Path("data"), output_dir=Path(".")):
     excluded_ids, excluded_groups = set(plan["excluded_ids"]), set(plan["excluded_groups"])
     rows = sorted((row for row in read_rows(dataset_dir / "observations.csv")
                    if row["observation_id"] not in excluded_ids), key=lambda row: row["observation_id"])
+    from car_price_ml.usage import assert_not_reserved
+    assert_not_reserved(rows, data_dir)
     validate_folds(rows, plan["folds"])
     groups = sorted({row["group_id"] for row in rows})
     if len(rows) != cv["development_samples"] or set(groups) & excluded_groups:
         raise ValueError("Refit development rows overlap original Test or differ from CV")
-    fitted = fit_candidate(candidate, rows, cv["seed"])
+    input_policy = cv.get("input_policy")
+    fitted = fit_candidate(candidate, rows, cv["seed"], input_policy)
     y = targets(rows)
-    models = {"global_median": model_payload(MedianBaseline().fit(rows, y)),
-              "grouped_median": model_payload(MedianBaseline(grouped=True, min_group_size=20).fit(rows, y)),
+    from car_price_ml.feature_policy_20261211 import apply_rows
+    normalized_rows = apply_rows(rows, input_policy)
+    models = {"global_median": model_payload(MedianBaseline().fit(normalized_rows, y)),
+              "grouped_median": model_payload(MedianBaseline(grouped=True, min_group_size=20).fit(normalized_rows, y)),
               candidate["model"]: fitted["model"]}
     run_id = "refit_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + "_" + uuid.uuid4().hex[:8]
     bundle = {"schema_version": 2, "kind": "cv_refit", "run_id": run_id, "cv_id": cv_id,
@@ -107,9 +112,11 @@ def refit_predictions(bundle, rows):
     from car_price_ml.models.serialization import model_from_payload
     from car_price_ml.preprocessing import Preprocessor
     from car_price_ml.training import MATRIX_MODELS
+    from car_price_ml.feature_policy_20261211 import apply_rows
     matrix = Preprocessor.from_dict(bundle["preprocessing"]).transform(rows)
+    normalized_rows = apply_rows(rows, bundle["preprocessing"].get("input_policy"))
     return {name: model_from_payload(payload).predict(matrix) * bundle["target_scale_vnd"] if name in MATRIX_MODELS
-            else model_from_payload(payload).predict(rows) for name, payload in bundle["models"].items()}
+            else model_from_payload(payload).predict(normalized_rows) for name, payload in bundle["models"].items()}
 
 
 def refit_scores(bundle, rows):

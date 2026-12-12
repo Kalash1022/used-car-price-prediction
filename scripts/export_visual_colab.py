@@ -12,14 +12,17 @@ from scripts.export_team_colab import collect_team_files, embedded_archive, setu
 
 
 RUNTIME_ROOT = "/content/car_crawler_team"
-CORE_ORDER = ("car_price_ml/models/linear.py", "car_price_ml/models/tree.py", "car_price_ml/models/forest.py",
-              "car_price_ml/models/baseline.py", "car_price_ml/preprocessing.py", "car_price_ml/evaluation.py",
+CORE_ORDER = ("car_price_ml/models/linear/model.py", "car_price_ml/models/linear/ordinary/model.py",
+              "car_price_ml/models/linear/ridge/model.py", "car_price_ml/models/tree/model.py",
+              "car_price_ml/models/knn/model.py", "car_price_ml/models/baseline/model.py", "car_price_ml/preprocessing.py", "car_price_ml/evaluation.py",
               "car_price_ml/models/serialization.py")
 DESCRIPTIONS = {
-    "car_price_ml/models/linear.py": "Linear Regression: tự tính loss, gradient và cập nhật Batch Gradient Descent bằng NumPy.",
-    "car_price_ml/models/tree.py": "Decision Tree: chọn ngưỡng theo SSE, xây cây đệ quy và điều kiện dừng.",
-    "car_price_ml/models/forest.py": "Random Forest: bootstrap mẫu, chọn feature ngẫu nhiên và lấy trung bình dự đoán các cây.",
-    "car_price_ml/models/baseline.py": "Hai baseline trung vị: toàn Train và theo nhóm, có fallback.",
+    "car_price_ml/models/linear/model.py": "Linear Regression: tự tính loss, gradient và cập nhật Batch Gradient Descent bằng NumPy.",
+    "car_price_ml/models/linear/ordinary/model.py": "Hồi quy tuyến tính đa biến không điều chuẩn: Ridge bằng 0.",
+    "car_price_ml/models/linear/ridge/model.py": "Hồi quy tuyến tính đa biến có điều chuẩn Ridge: hệ số phạt dương.",
+    "car_price_ml/models/tree/model.py": "Decision Tree: chọn ngưỡng theo SSE, xây cây đệ quy và điều kiện dừng.",
+    "car_price_ml/models/knn/model.py": "KNN hồi quy: tìm k hàng xóm gần nhất và lấy trung bình giá.",
+    "car_price_ml/models/baseline/model.py": "Hai baseline trung vị: toàn Train và theo nhóm, có fallback.",
     "car_price_ml/preprocessing.py": "Tiền xử lý: điền thiếu, chuẩn hóa và mã hóa category; fit chỉ từ Train.",
     "car_price_ml/evaluation.py": "Tự tính MAE, MSE, RMSE, R² và metric theo nhóm.",
     "car_price_ml/training.py": "Huấn luyện, so sánh trên Validation, lưu model và đánh giá theo partition đã cố định.",
@@ -109,7 +112,7 @@ def build_visual_notebook(files, original_info):
         | Phần | Nội dung |
         | --- | --- |
         | A | Môi trường, thư viện và model đã lưu |
-        | B | Linear Regression, Decision Tree, Random Forest và preprocessing |
+        | B | Linear Regression, Decision Tree, KNN và preprocessing |
         | C | Dataset, chia tập, huấn luyện, CV, đánh giá, dự đoán |
         | D–E | Spider Bonbanh/Chotot, parser, engine, pipeline crawler |
         | F–G | Scripts, công cụ, package và mã kiểm thử |

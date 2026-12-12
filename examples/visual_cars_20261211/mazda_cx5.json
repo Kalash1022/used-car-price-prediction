@@ -1,0 +1,17 @@
+{
+  "condition": "used",
+  "brand": "Mazda",
+  "model": "CX5",
+  "trim": "2.5 AT AWD",
+  "year": 2018,
+  "mileage": 138000,
+  "fuel": "gasoline",
+  "transmission": "automatic",
+  "body_type": "suv",
+  "engine_capacity_l": 2.5,
+  "seats": 5,
+  "origin": "domestic",
+  "location": "TP Hồ Chí Minh",
+  "seller_type": null,
+  "valuation_time": "2026-12-09T18:05:45.075294+00:00"
+}

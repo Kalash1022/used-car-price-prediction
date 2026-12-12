@@ -42,9 +42,13 @@ def predict(run_id, raw, output_dir=Path("."), observed_at=None, model_name=None
     else:
         metadata, bundle, _ = load_run(run_id, output_dir)
     name = model_name or bundle["selected_model"]
+    if name == "random_forest":
+        raise ValueError("Run lịch sử chọn Random Forest đã bị bỏ; chọn --model decision_tree hoặc một model còn trong run")
     if name not in MODEL_NAMES or name not in bundle["models"]:
         raise ValueError("Requested model is not saved in this run")
     item = prediction_record(raw, observed_at)
+    from car_price_ml.feature_policy_20261211 import apply_policy
+    item = apply_policy(item, bundle["preprocessing"].get("input_policy"))
     model = model_from_payload(bundle["models"][name])
     if name in MATRIX_MODELS:
         matrix = Preprocessor.from_dict(bundle["preprocessing"]).transform([item])
@@ -58,6 +62,10 @@ def predict(run_id, raw, output_dir=Path("."), observed_at=None, model_name=None
             "valuation_time": item["crawl_time"], "car_age": item["car_age"], "unseen_categories": unknown,
             "small_dataset_run": metadata["small_dataset_run"],
             "scope": bundle["scope"]}
-    if name == "linear_regression":
-        output["linear_converged"] = metadata["linear_converged"]
+    if item.get("engine_capacity_origin") == "reference_inference":
+        output["engine_capacity_reference_inference"] = {"litres": float(item["engine_capacity_l"]),
+                                                        "reference_id": item["engine_reference_id"]}
+    if name in ("linear_regression", "ridge_regression"):
+        output["linear_converged"] = bundle["models"][name]["state"].get("converged")
+        output["ridge"] = bundle["models"][name]["state"]["params"]["ridge"]
     return output

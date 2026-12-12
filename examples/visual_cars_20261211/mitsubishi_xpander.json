@@ -1,0 +1,17 @@
+{
+  "condition": "used",
+  "brand": "Mitsubishi",
+  "model": "Xpander",
+  "trim": "Premium 1.5 AT",
+  "year": 2026,
+  "mileage": 22000,
+  "fuel": "gasoline",
+  "transmission": "automatic",
+  "body_type": "suv",
+  "engine_capacity_l": 1.5,
+  "seats": 7,
+  "origin": "imported",
+  "location": "TP Hồ Chí Minh",
+  "seller_type": null,
+  "valuation_time": "2026-12-09T20:07:56.243792+00:00"
+}

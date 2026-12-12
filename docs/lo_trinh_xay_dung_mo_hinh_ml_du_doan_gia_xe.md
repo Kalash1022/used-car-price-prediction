@@ -32,7 +32,7 @@ Crawler
   -> EDA phục vụ xây dựng mô hình trên Train
   -> Fit imputer / encoder / scaler và quy tắc học từ dữ liệu trên Train
   -> Transform Validation và Test bằng bộ tiền xử lý đã fit
-  -> Baseline -> Linear Regression -> Decision Tree -> Random Forest
+  -> Baseline -> Linear Regression -> Decision Tree
   -> Chọn mô hình bằng Validation hoặc Cross Validation
   -> Đánh giá cuối cùng trên Test
   -> Lưu toàn bộ pipeline -> Hàm dự đoán / API / Demo
@@ -191,7 +191,7 @@ Trong bản đầu, `listing_id`, `snapshot_id`, `url`, `image`, `title`, `poste
 - Biến phân loại thiếu: dùng nhãn `unknown`; phân biệt category chưa thấy và xử lý bằng quy tắc đã lưu.
 - One-Hot Encoding cho nhóm không có thứ tự. Gộp category hiếm theo số lượng chỉ dựa trên Train.
 - Linear Regression: ưu tiên Standardization cho biến số; lưu mean/std, xử lý cột có phương sai bằng 0 và kiểm tra các cột phụ thuộc tuyến tính.
-- Decision Tree và Random Forest: dùng encoding nhất quán; không bắt buộc scale biến số.
+- Decision Tree: dùng encoding nhất quán; không bắt buộc scale biến số.
 - Min-Max Scaling là lựa chọn thử nghiệm, không phải bước nối tiếp bắt buộc sau Standardization.
 - Thống kê điền thiếu, ngưỡng outlier học từ phân bố, vocabulary, ánh xạ category hiếm và scaler đều chỉ fit trên Train.
 - Mọi tập đánh giá được transform bằng tham số của Train; không fit lại trên dữ liệu dự đoán.
@@ -200,7 +200,7 @@ Trong bản đầu, `listing_id`, `snapshot_id`, `url`, `image`, `title`, `poste
 
 ## 6. Giai đoạn 4 - Baseline và ML Engine tự cài
 
-Thứ tự bắt buộc: **Baseline -> Linear Regression bằng Batch Gradient Descent -> Decision Tree -> Random Forest**.
+Thứ tự: **Baseline -> Linear Regression bằng Batch Gradient Descent -> Decision Tree**.
 
 ### 6.1. Baseline
 
@@ -223,7 +223,7 @@ Baseline và mô hình ML phải được đánh giá trên cùng tập, cùng g
 
 Normal Equation dùng để giải thích và đối chiếu trên dữ liệu nhỏ: chỉ giải trực tiếp khi điều kiện ma trận cho phép; tránh mặc định tính `inv(X.T @ X)`. Kiểm tra hạng ma trận vì encoding hãng/model và intercept có thể tạo phụ thuộc tuyến tính. `np.linalg.lstsq` hoặc `pinv` là công cụ đại số tuyến tính để tham chiếu, phần học bằng Gradient Descent vẫn do nhóm tự cài. Tham khảo [NumPy least squares](https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html).
 
-Ridge là bước mở rộng ưu tiên khi pipeline cơ bản ổn định. SGD, Mini-batch Gradient Descent và Lasso thuộc phần mở rộng, không chặn việc hoàn thành ba mô hình chính.
+Ridge là bước mở rộng ưu tiên khi pipeline cơ bản ổn định. SGD, Mini-batch Gradient Descent và Lasso thuộc phần mở rộng, không chặn việc hoàn thành các mô hình chính.
 
 ### 6.3. Decision Tree Regressor
 
@@ -234,16 +234,7 @@ Ridge là bước mở rộng ưu tiên khi pipeline cơ bản ổn định. SGD
 - [ ] Dùng pipeline điền thiếu đã fit; không để NaN đi qua phép so sánh một cách ngầm định.
 - [ ] Cài `predict` và lưu/tải cấu trúc cây.
 
-### 6.4. Random Forest Regressor
-
-- [ ] Bootstrap các quan sát trong Train cho từng cây.
-- [ ] Lấy ngẫu nhiên một tập feature ứng viên mới ở mỗi node chia.
-- [ ] Huấn luyện nhiều cây và dự đoán bằng trung bình dự đoán của các cây.
-- [ ] Quản lý seed để tái lập cả bootstrap và chọn feature.
-- [ ] Điều chỉnh số cây, `max_features`, độ sâu và số mẫu tối thiểu ở lá bằng Validation/CV.
-- [ ] Ghi thời gian huấn luyện và dự đoán để đánh giá chi phí của bản tự cài.
-
-### 6.5. Thành phần dùng chung và kiểm thử
+### 6.4. Thành phần dùng chung và kiểm thử
 
 - [ ] Interface `fit`, `predict`, `save_model`, `load_model` thống nhất.
 - [ ] Cấu hình hyperparameters, schema đầu vào và thứ tự feature được lưu rõ ràng.
@@ -251,13 +242,13 @@ Ridge là bước mở rộng ưu tiên khi pipeline cơ bản ổn định. SGD
 - [ ] Kiểm tra kết quả trước/sau save-load tương đương trong dung sai quy định.
 - [ ] Kiểm tra không có nhóm trùng xuyên tập và preprocessing không học từ Validation/Test.
 
-**Đầu ra:** hai baseline và ba mô hình có thể huấn luyện, dự đoán, lưu/tải và kiểm tra độc lập.
+**Đầu ra:** hai baseline và hai mô hình có thể huấn luyện, dự đoán, lưu/tải và kiểm tra độc lập.
 
 ## 7. Giai đoạn 5 - Huấn luyện và lựa chọn mô hình
 
 1. Đóng phiên bản dataset, danh sách split và cấu hình trước khi chạy so sánh.
 2. Chạy baseline và Linear Regression trên cùng pipeline dữ liệu.
-3. Chỉ triển khai thực nghiệm Decision Tree rồi Random Forest khi pipeline cơ bản chạy hoàn chỉnh.
+3. Triển khai thực nghiệm Decision Tree khi pipeline cơ bản chạy hoàn chỉnh.
 4. Chọn cấu hình bằng MAE trên Validation; dùng RMSE, độ ổn định giữa nhóm và chi phí tính toán làm thông tin bổ sung.
 5. Giới hạn số cấu hình thử để phù hợp thời gian tự cài và quy mô dữ liệu.
 
@@ -296,7 +287,7 @@ Tự cài các metric và kiểm thử bằng ví dụ nhỏ tính được bằ
 
 ### Báo cáo kết quả
 
-- [ ] So sánh hai baseline, Linear Regression, Decision Tree và Random Forest trên cùng tập đánh giá.
+- [ ] So sánh hai baseline, Linear Regression và Decision Tree trên cùng tập đánh giá.
 - [x] Báo MAE, RMSE, R² và số mẫu; grouped CV lưu metric từng fold, pooled OOF và mean/std fold.
 - [ ] Báo mức thay đổi MAE so với từng baseline; trường hợp MAE baseline bằng 0 không tính tỷ lệ phần trăm.
 - [ ] Vẽ Actual Price vs Predicted Price và residual plot trên thang giá gốc.
@@ -372,7 +363,7 @@ car-crawler/
 | 1 | Crawler, schema, chất lượng dữ liệu và EDA | Dataset có phiên bản và báo cáo |
 | 2 | Nhóm/split dữ liệu và preprocessing | Pipeline fit/transform, kiểm tra leakage |
 | 3 | Baseline, Linear Regression và Decision Tree | Thuật toán tự cài và kiểm thử |
-| 4 | Random Forest, evaluation và tích hợp | Thực nghiệm, lưu pipeline và demo |
+| 4 | Evaluation và tích hợp | Thực nghiệm, lưu pipeline và demo |
 
 Cả nhóm thống nhất schema, đơn vị, interface và format artifact trước khi tích hợp. Khối lượng được điều chỉnh theo tiến độ; mọi thành viên cần hiểu thuật toán và cách đánh giá để trình bày đề tài.
 
@@ -400,7 +391,7 @@ Mốc dữ liệu chỉ hoàn tất khi báo cáo và quy tắc kiểm soát ch�
 - [x] Có thống kê/biểu đồ EDA cơ bản trên Train và pipeline preprocessing; EDA sâu còn tiếp tục.
 - [x] Có hai baseline trung vị giá.
 - [x] Cài Linear Regression bằng Batch Gradient Descent và đối chiếu nghiệm.
-- [x] Cài Decision Tree và Random Forest; kiểm thử split SSE, bootstrap/seed và save-load.
+- [x] Cài Decision Tree; kiểm thử split SSE và save-load. Random Forest từng được thử và đã bỏ theo quyết định mới.
 - [x] Cài và kiểm thử MAE, MSE, RMSE, R².
 - [x] So sánh năm cấu hình mặc định bằng Validation; sau đó grouped CV 5-fold với 9 cấu hình trên dữ liệu phát triển, preprocessing fit riêng từng fold.
 - [x] Lưu cấu hình, dữ liệu và artifact thực nghiệm đầu tiên.

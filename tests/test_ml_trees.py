@@ -8,7 +8,6 @@ try:
 except ModuleNotFoundError as exc:
     raise unittest.SkipTest("Install requirements-ml.txt to run tree tests") from exc
 
-from car_price_ml.models.forest import RandomForestRegressor
 from car_price_ml.models.serialization import load_model, save_model
 from car_price_ml.models.tree import DecisionTreeRegressor, feature_count
 
@@ -75,37 +74,14 @@ class TreeTests(unittest.TestCase):
             first.predict([[1]])
 
 
-class ForestTests(unittest.TestCase):
+class SerializationTests(unittest.TestCase):
     def setUp(self):
         self.X = np.arange(90, dtype=float).reshape(30, 3)
         self.y = self.X[:, 0] ** 2
 
-    def test_bootstrap_and_random_node_features_match_seed(self):
-        forest = RandomForestRegressor(n_estimators=5, seed=42).fit(self.X, self.y)
-        rng = np.random.default_rng(42)
-        indices = rng.integers(0, len(self.X), len(self.X))
-        tree_seed = int(rng.integers(0, np.iinfo(np.int32).max))
-        reference = DecisionTreeRegressor(max_depth=10, min_samples_leaf=2, max_features="sqrt", seed=tree_seed).fit(
-            self.X[indices], self.y[indices])
-        self.assertLess(len(np.unique(indices)), len(self.X))
-        self.assertEqual(forest.trees[0].to_dict(), reference.to_dict())
-        np.testing.assert_array_equal(forest.predict(self.X), np.mean([tree.predict(self.X) for tree in forest.trees], axis=0))
-        self.assertEqual(forest.to_dict(), RandomForestRegressor(n_estimators=5, seed=42).fit(self.X, self.y).to_dict())
-        self.assertNotEqual(forest.to_dict(), RandomForestRegressor(n_estimators=5, seed=7).fit(self.X, self.y).to_dict())
-
-    def test_constant_targets_and_invalid_parameters(self):
-        forest = RandomForestRegressor(n_estimators=3).fit(self.X, np.full(len(self.X), 7.0))
-        np.testing.assert_array_equal(forest.predict(self.X), np.full(len(self.X), 7.0))
-        for count in (0, -1, True):
-            with self.assertRaises(ValueError):
-                RandomForestRegressor(n_estimators=count)
-        with self.assertRaises(ValueError):
-            RandomForestRegressor().predict(self.X)
-
-    def test_tree_and_forest_save_load_preserve_predictions(self):
+    def test_tree_save_load_preserve_predictions(self):
         with tempfile.TemporaryDirectory() as temporary:
-            for i, obj in enumerate((DecisionTreeRegressor().fit(self.X, self.y),
-                                     RandomForestRegressor(n_estimators=5).fit(self.X, self.y))):
+            for i, obj in enumerate((DecisionTreeRegressor().fit(self.X, self.y),)):
                 state = json.loads(json.dumps(obj.to_dict()))
                 restored = type(obj).from_dict(state)
                 np.testing.assert_array_equal(obj.predict(self.X), restored.predict(self.X))

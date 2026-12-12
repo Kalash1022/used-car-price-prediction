@@ -9,7 +9,7 @@ Mỗi file Python hiện thành một ô code mở sẵn, có tên file và chia
 | Phần | Nội dung |
 | --- | --- |
 | A | Cài thư viện và chuẩn bị model/tệp hỗ trợ |
-| B | Linear Regression, Decision Tree, Random Forest, baseline, preprocessing, metric |
+| B | Linear Regression, Decision Tree, baseline, preprocessing, metric |
 | C | Dataset, split, huấn luyện, CV, refit, đánh giá và dự đoán |
 | D–E | Spider Bonbanh/Chotot, parser, engine, pipeline và checkpoint |
 | F–G | Scripts, công cụ, package và mã kiểm thử |
@@ -19,7 +19,7 @@ Mỗi file Python hiện thành một ô code mở sẵn, có tên file và chia
 
 1. Mở [notebook từ GitHub trên Colab](https://colab.research.google.com/github/Kalash1022/used-car-price-prediction/blob/main/notebooks/Car_Crawler_Visual.ipynb). Repo riêng tư cần quyền truy cập; nếu không mở trực tiếp được, tải notebook từ repo rồi chọn File → Upload notebook. Lưu vào Drive và Share link cho nhóm như bình thường.
 2. Lần đầu chọn runtime Python 3/CPU và **Runtime → Run all**. Các ô B–G ghi các file module; phần H mới thực thi demo. Mặc định demo dự đoán mẫu, crawl 25 URL Bonbanh với delay 2 giây rồi xuất quality.
-3. Muốn đọc code, mở thẳng chương B–G và cuộn tới file. Linear Regression/Tree/Forest được đặt gần đầu notebook; không cần nhập đường dẫn hoặc gọi lệnh đọc file.
+3. Muốn đọc code, mở thẳng chương B–G và cuộn tới file. Linear Regression và Decision Tree được đặt gần đầu notebook; không cần nhập đường dẫn hoặc gọi lệnh đọc file.
 4. Muốn sửa code, sửa ngay trong ô source, bấm ▶ ô đó, rồi chạy lại ô demo tương ứng ở H. Các ô demo nạp lại module để nhận thay đổi. Lưu notebook vào Drive để giữ code đã sửa và chia sẻ phiên bản đó.
 
 Dòng `%%writefile` đầu ô ghi phần Python bên dưới thành đúng module của dự án. Nó không chạy các lệnh crawl/huấn luyện hoặc test trong nội dung file; các thao tác đó có ô/lệnh riêng. Đây là cơ chế [writefile của IPython](https://ipython.readthedocs.io/en/stable/interactive/magics.html#cellmagic-writefile).

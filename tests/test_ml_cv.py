@@ -63,7 +63,6 @@ class CrossValidationTests(unittest.TestCase):
             {"name": "grouped", "model": "grouped_median", "params": {"min_group_size": 3}},
             {"name": "linear", "model": "linear_regression", "params": {"max_iterations": 100}},
             {"name": "tree", "model": "decision_tree", "params": {"max_depth": 3}},
-            {"name": "forest", "model": "random_forest", "params": {"n_estimators": 3, "max_depth": 3}},
         ]}
         self.source = self.prepare_source()
 
@@ -74,8 +73,7 @@ class CrossValidationTests(unittest.TestCase):
         atomic_csv(self.data / "raw" / "bonbanh_cv_synthetic.csv", RAW_SCHEMA,
                    ({**record, "raw_json": record} for record in self.raw))
         dataset = prepare_data(self.data)
-        return train(dataset.name, self.data, self.root, min_samples=3, max_iterations=10,
-                     forest_estimators=2, plots=False)
+        return train(dataset.name, self.data, self.root, min_samples=3, max_iterations=10, plots=False)
 
     def cv(self, source=None):
         return cross_validate((source or self.source)["run_id"], self.data, self.root, n_splits=4, config=self.config)
@@ -95,7 +93,7 @@ class CrossValidationTests(unittest.TestCase):
         self.assertEqual(verify_cv_predictions(result["cv_id"], self.data, self.root)["fold_models_verified"], 20)
         excluded = set(plan["excluded_ids"])
         rows = read_rows(self.root / "experiments" / result["cv_id"] / "oof_predictions.csv")
-        self.assertEqual(len(rows), 51 * 5)
+        self.assertEqual(len(rows), 51 * len(self.config["candidates"]))
         self.assertFalse(excluded & {row["observation_id"] for row in rows})
         for name in metrics:
             current = [row for row in rows if row["candidate"] == name]
