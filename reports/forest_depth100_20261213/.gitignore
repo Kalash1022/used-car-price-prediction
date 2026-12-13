@@ -1,0 +1,3 @@
+# Experiment artifacts are stored locally, not committed with the summary.
+*.npy
+trees/
