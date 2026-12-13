@@ -982,3 +982,5 @@ cd D:\ML\car-crawler
 
 - Đã stage source, kết quả, model, toàn bộ `data/`, `experiments/`, `saved_models/`, `reports/` gồm file bị ignore; tổng 3.795 file thay đổi so với nhánh cha, dữ liệu trong `data/` có phần đã nằm ở commit trước. Giữ byte chính xác bằng `.gitattributes` cho artifact và script; sáu file trên 100 MiB đã stage qua LFS. Tiếp theo kiểm tra nội dung stage, commit và push nhánh; nếu push LFS lỗi quota hoặc quyền thì giữ nguyên worktree và báo rõ.
 
+- Đã push thành công commit `88ca5f522dd1adaf148f12e56859444a3056d833` lên `origin/full-project-data-20261213` và đối chiếu SHA trên remote; Git LFS tải xong 6/6 artifact (khoảng 907 MB). GitHub cảnh báo một số file Git thông thường lớn hơn mức khuyến nghị 50 MiB nhưng chấp nhận push. Trên nhánh có 11.509 file `data/`, 206 file `experiments/`, 13 file `saved_models/`, 3.575 file `reports/`; `.venv/` và cache Python không đưa lên. Máy nhận cần cài Git LFS để tải 6 artifact. Lệnh `git status` sạch trước khi ghi mục này; cần commit/push cập nhật điểm neo và xác nhận SHA cuối.
+
