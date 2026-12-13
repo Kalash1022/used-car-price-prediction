@@ -42,3 +42,22 @@ Mốc **74 cây** có MAE thấp nhất trong 100 mốc đã thử, nhưng chỉ
 Chi tiết `forest_100_20261213/forest_d49_f50_leaf2/summary.json`. Cấu hình rừng khác chỉ được so sánh tới 21 cây; không quét mọi tổ hợp độ sâu, số cây và đặc trưng, nên đây không phải chứng minh tối ưu toàn cục. Cây 1–21 nằm trong checkpoint `forest_21_compare_20261213/forest_d49_f50_leaf2/forest_checkpoint.json`, cây 22–100 được lưu riêng trong `trees/`; đây là artifact thực nghiệm, chưa tạo model run dùng trực tiếp với CLI dự đoán.
 
 Đã tải lại các cây đã chọn và đối chiếu dự đoán từng cây với kết quả đã lưu; tính lại MAE Validation của rừng 74 cây và cây đơn depth 55/gain 100 thành công. Bằng chứng tại `forest_100_20261213/forest_d49_f50_leaf2/verification.json`. Không chấm Test và không chạy bộ test phần mềm.
+
+## So sánh thêm giới hạn độ sâu rừng 49 và 100
+
+Đã huấn luyện thêm rừng có `max_depth=100`, các tham số còn lại giống rừng depth 49, cùng seed 42 và mẫu bootstrap; tính điểm cho từng số cây 1–100. `max_depth=100` là giới hạn, không có nghĩa mọi cây đều có đúng 100 tầng.
+
+| Độ sâu tối đa | Số cây | MAE Validation (triệu đồng) | RMSE (triệu đồng) | R² |
+| ---: | ---: | ---: | ---: | ---: |
+| 49 | 74 | 93,770 | 760,803 | 0,6998 |
+| 100 | 74 | 94,315 | 759,085 | 0,7011 |
+| 49 | 98 | 94,156 | 766,753 | 0,6950 |
+| 100 | 98 | 93,926 | 757,769 | 0,7021 |
+| 49 | 100 | 94,145 | 767,663 | 0,6943 |
+| 100 | 100 | 93,942 | 759,001 | 0,7012 |
+
+Trong các mốc của riêng rừng depth 100, 98 cây có MAE thấp nhất. So sánh hai giới hạn ở 98 hoặc 100 cây thì depth 100 thấp hơn về MAE; so sánh hai cấu hình tốt nhất đã tìm theo MAE thì depth 49/74 cây thấp hơn depth 100/98 cây. Kết quả không chứng minh giới hạn độ sâu nào tốt nhất trong 1–100 vì chưa quét các độ sâu rừng trung gian; Validation cũng đã được dùng lặp lại.
+
+Kết quả chi tiết `forest_depth100_20261213/summary.json`. Các cây và ma trận đặc trưng được giữ trên máy, không nằm trong nhánh Git; đây chưa phải run CLI để dự đoán.
+
+Đã tải lại cả 98 cây được chọn, đối chiếu dự đoán từng cây và tái tạo MAE Validation; kết quả lưu ở `forest_depth100_20261213/verification.json`.
