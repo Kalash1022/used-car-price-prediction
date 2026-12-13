@@ -1,0 +1,8 @@
+{
+  "best": "power1_k5",
+  "elapsed_seconds": 10.876255900016986,
+  "status": "complete",
+  "train_samples": 32564,
+  "validation_completed": 4496,
+  "validation_samples": 4496
+}

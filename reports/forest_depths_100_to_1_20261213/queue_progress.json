@@ -1,0 +1,25 @@
+{
+  "high_completed": 44,
+  "high_depth": 56,
+  "high_status": "stopped_after_depth56",
+  "pid": 24456,
+  "previous_controller_error": "Could not stop sweep process tree: ERROR: Access denied\n\n",
+  "status": "complete_narrowed",
+  "stop_method": "manual_powershell_after_taskkill_access_denied",
+  "sweep_creation_times": [
+    134416508988505111,
+    134416508989085789
+  ],
+  "sweep_launcher_pid": 19440,
+  "sweep_leader_pid": 24176,
+  "target_depths": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+  ],
+  "usage_id": "usage-48747958e9235950"
+}

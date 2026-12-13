@@ -1,0 +1,17 @@
+{
+  "candidate_matches_frozen_policy": true,
+  "excluded_known_groups": 695,
+  "fit_samples": 436,
+  "holdout_id": "holdout_20261112T015107_ae2f3637",
+  "known_group_overlap": 0,
+  "model_sha256": "8b34352273fc82ce5fa2240d7c5e5bc063c8850e75c38d0324ce3f0a954396f3",
+  "policy_frozen_at": "2026-11-12T01:40:09.797721+00:00",
+  "policy_id": "policy_20261112T014009_84984384",
+  "run_id": "refit_20261112T014726_ec981a7e",
+  "source_hash_matches": true,
+  "test_evaluated": false,
+  "test_first_observed": "2026-11-12T01:41:36.587438+00:00",
+  "test_last_observed": "2026-11-12T01:47:49.923970+00:00",
+  "test_samples": 100,
+  "training_group_overlap": 0
+}

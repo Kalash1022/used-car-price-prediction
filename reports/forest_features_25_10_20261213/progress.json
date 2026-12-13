@@ -1,0 +1,9 @@
+{
+  "best_trees": 10,
+  "elapsed_seconds": 231.87717680001515,
+  "latest_validation_mae_million": 111.77862581820871,
+  "status": "complete",
+  "train_samples": 32564,
+  "trees_completed": 10,
+  "validation_samples": 4496
+}

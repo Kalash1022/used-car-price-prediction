@@ -1,0 +1,36 @@
+{
+  "DATA_cefc_excluded_sha256": "da8b488b73f0c45eaef6f19fc2ba6fa16b6c5962ba9a5441a133f187843797a8",
+  "DATA_exclusion_reasons_for_target": {
+    "invalid_record": 77,
+    "not_used": 7893,
+    "price_needs_review": 48,
+    "seats_out_of_scope": 1705,
+    "seats_unknown": 6289
+  },
+  "DATA_exclusion_reasons_for_unknown_accepted": {
+    "invalid_record": 25,
+    "price_needs_review": 25
+  },
+  "accepted_unknown": {
+    "matched_DATA_cefc_excluded": 25,
+    "matched_local_excluded": 0,
+    "matched_local_observations": 0,
+    "not_found_in_any_of_these": 0,
+    "unknown_to_ledger": 25
+  },
+  "ledger": "data\\reviews\\usage-2c892337d07702bd\\groups.json",
+  "limitations": [
+    "Counts overlap between columns and reasons.",
+    "Matching uses source and listing_id only; a different ID may be the same vehicle.",
+    "Missing from the checked files does not prove clean history or eligibility.",
+    "No model evaluation was performed."
+  ],
+  "matching_local_files": [],
+  "raw_unknown": {
+    "matched_DATA_cefc_excluded": 15484,
+    "matched_local_excluded": 0,
+    "matched_local_observations": 0,
+    "not_found_in_any_of_these": 0,
+    "unknown_to_ledger": 15484
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "best": "log_ridge_0",
+  "completed": [
+    "log_ridge_0",
+    "log_ridge_1e-05",
+    "log_ridge_0.0001",
+    "log_ridge_0.001",
+    "log_ridge_0.01"
+  ],
+  "status": "complete",
+  "train_samples": 32564,
+  "validation_samples": 4496
+}

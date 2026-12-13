@@ -1,0 +1,10 @@
+{
+  "best_mae_million": 93.7698403389968,
+  "best_trees": 74,
+  "completed_trees": 100,
+  "config": "forest_d49_f50_leaf2",
+  "latest_mae_million": 94.14548958431504,
+  "selected": 74,
+  "status": "complete",
+  "workers": 2
+}

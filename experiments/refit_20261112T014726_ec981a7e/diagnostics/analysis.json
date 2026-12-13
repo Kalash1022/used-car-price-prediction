@@ -1,0 +1,80 @@
+{
+  "artifact_hashes": {
+    "test_diagnostics.png": "b95b9c4150e94e5718697cbff2bf09643ccd589513fed33757f09bbd47270a15",
+    "test_mae.png": "46526215e02017799151709099d81acdeaf6ca46f51271583033e779f7fa8f6e",
+    "test_predictions.csv": "1828fd69dc83a191304ebfea6d8655b418c7a2a8fb2ca9f4cf1a0a20682e0fc2"
+  },
+  "by_true_price_band": {
+    "1b_to_2b": {
+      "mae_million_vnd": 263.3910569105691,
+      "mae_vnd": 263391056.9105691,
+      "mse_vnd2": 1.0345983111821667e+17,
+      "n_samples": 10,
+      "nonpositive_predictions": 0,
+      "r2": -0.6189252628053374,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 321.6517233254264,
+      "rmse_vnd": 321651723.3254264
+    },
+    "500m_to_1b": {
+      "mae_million_vnd": 203.08628773459225,
+      "mae_vnd": 203086287.73459226,
+      "mse_vnd2": 7.887051489120142e+16,
+      "n_samples": 33,
+      "nonpositive_predictions": 0,
+      "r2": -3.217087721645979,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 280.8389483159368,
+      "rmse_vnd": 280838948.3159368
+    },
+    "at_least_2b": {
+      "mae_million_vnd": 884.8098915989158,
+      "mae_vnd": 884809891.5989158,
+      "mse_vnd2": 1.0767562212529193e+18,
+      "n_samples": 15,
+      "nonpositive_predictions": 0,
+      "r2": -0.720099676274039,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 1037.6686471378612,
+      "rmse_vnd": 1037668647.1378613
+    },
+    "below_500m": {
+      "mae_million_vnd": 100.44294845838358,
+      "mae_vnd": 100442948.45838359,
+      "mse_vnd2": 2.250473217933185e+16,
+      "n_samples": 42,
+      "nonpositive_predictions": 0,
+      "r2": -2.1341309592585787,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 150.0157731018037,
+      "rmse_vnd": 150015773.1018037
+    }
+  },
+  "frozen_test_metrics_reconstructed_exactly": true,
+  "holdout_id": "holdout_20261112T015107_ae2f3637",
+  "purpose": "post_evaluation_diagnostics_only",
+  "quality_flags": {
+    "older_vehicle_low_mileage": 12
+  },
+  "refit_or_selection_performed": false,
+  "report_script_sha256": "c3286d27f2fbb7a030fe234774525c13ee2815abcc79416ac8e5b975425c31fd",
+  "run_id": "refit_20261112T014726_ec981a7e",
+  "selected_model": "decision_tree",
+  "true_price_band_cutoffs_vnd": [
+    500000000,
+    1000000000,
+    2000000000
+  ],
+  "unseen_categories": {
+    "body_type": 0,
+    "brand": 0,
+    "engine_capacity_status": 0,
+    "fuel": 0,
+    "location": 6,
+    "model": 6,
+    "origin": 0,
+    "seller_type": 0,
+    "transmission": 0,
+    "trim": 33
+  }
+}

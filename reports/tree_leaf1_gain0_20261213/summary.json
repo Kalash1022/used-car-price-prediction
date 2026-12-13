@@ -1,0 +1,33 @@
+{
+  "caveat": "Validation reused; no independent generalization claim.",
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "elapsed_seconds": 228.66178239998408,
+  "params": {
+    "max_depth": 49,
+    "max_features": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "seed": 42
+  },
+  "script_sha256": "e500ee31e54ad5e1b76db6cecb4534a0be0b8b2adcb44549549754cc8b8bbcb3",
+  "source_run": "20261211T154918_44c9e632",
+  "source_sha256": "a33ecbfc3ba5eec46b2d68e0f5aeae8d7c37b309b179093b31bcfbd0841a41c0",
+  "split_id": "group-3a65f6f44dbb8282",
+  "test_scored": false,
+  "train_samples": 32564,
+  "usage_id": "usage-3f95cc867d98b760",
+  "validation": {
+    "mae_million_vnd": 109.70919719689384,
+    "mae_vnd": 109709197.19689384,
+    "mse_vnd2": 6.724764724899092e+17,
+    "n_samples": 4496,
+    "nonpositive_predictions": 0,
+    "r2": 0.6511773790355431,
+    "r2_undefined_reason": null,
+    "rmse_million_vnd": 820.0466282412905,
+    "rmse_vnd": 820046628.2412905
+  },
+  "validation_samples": 4496
+}

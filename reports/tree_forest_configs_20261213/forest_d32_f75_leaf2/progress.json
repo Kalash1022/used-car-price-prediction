@@ -1,0 +1,11 @@
+{
+  "completed_trees": 6,
+  "config": "forest_d32_f75_leaf2",
+  "elapsed_seconds": 296.9597844,
+  "latest_mae_million": 106.16518374123375,
+  "mae_million": 106.16518374123375,
+  "selected": "6",
+  "status": "complete",
+  "train_samples": 32564,
+  "validation_samples": 4496
+}

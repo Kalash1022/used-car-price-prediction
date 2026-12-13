@@ -1,0 +1,9 @@
+﻿{
+    "high_depth":  56,
+    "interval_seconds":  300,
+    "last_checked_utc":  "2026-12-13T15:21:36.340335+00:00",
+    "low_depth":  null,
+    "pid":  10548,
+    "queue_status":  "waiting_high",
+    "status":  "stopped_by_user"
+}

@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=17mm,bottom=17mm,left=18mm,right=18mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage{booktabs,tabularx,array,enumitem,xcolor,fancyhdr,ragged2e}
+\usepackage{xurl}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{007D87}
+\definecolor{muted}{HTML}{526273}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,
+ pdftitle={Group23 Progress Report - Phân tích và dự đoán giá xe ô tô cũ},
+ pdfauthor={Nhóm 23},pdfsubject={Báo cáo tiến độ BTL ngày 21/11/2026}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}NHÓM 23\quad |\quad BÁO CÁO TIẾN ĐỘ BTL}
+\fancyhead[R]{\small\color{muted}21/11/2026}
+\fancyfoot[L]{\small\color{muted}Phân tích và dự đoán giá xe ô tô cũ}
+\fancyfoot[R]{\small\color{muted}\thepage/3}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\setlist[itemize]{leftmargin=4mm,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=5mm,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\large\bfseries\color{navy}#1}\par\vspace{2pt}}
+\newcommand{\subsect}[1]{\par\vspace{3pt}{\bfseries\color{navy}#1}\par}
+\newcommand{\note}[1]{{\small\color{muted}#1}\par}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\begin{document}
+\RaggedRight
+{\LARGE\bfseries\color{navy}Phân tích và dự đoán\par giá xe ô tô cũ}\par
+{\color{teal}\bfseries Báo cáo tiến độ bài tập lớn -- Nhóm 23}\par
+
+\begin{tabularx}{\linewidth}{@{}Y r@{}}
+\toprule
+\textbf{Thành viên} & \textbf{Mã sinh viên}\\
+\midrule
+Hoàng Văn Bình & 20235664\\
+Lê Quang Lợi & 20235767\\
+Ngô Thanh Thảo & 20235837\\
+Nguyễn Minh Tiệp & 20235845\\
+Nguyễn Thị Khánh Vân & 20235869\\
+\bottomrule
+\end{tabularx}
+
+\sect{1. Mô tả bài toán}
+Nhóm xây dựng hệ thống phân tích đặc điểm và dự đoán \textbf{giá rao bán xe ô tô đã qua sử dụng tại Việt Nam}, trước mắt giới hạn xe \textbf{4--9 chỗ}. Đây là bài toán hồi quy có giám sát: đầu vào gồm hãng, dòng xe, phiên bản, năm sản xuất, kilomet, nhiên liệu, động cơ, hộp số, kiểu thân xe, số chỗ, xuất xứ và khu vực; đầu ra là giá ước tính bằng VND.
+
+Phạm vi này cụ thể hóa đề tài đã đăng ký. Giá rao bán trên tin đăng là nhãn quan sát, không phải giá giao dịch. Phân tích theo hãng/dòng xe, tuổi xe, khu vực và phân khúc giá phục vụ nhận diện độ phủ, đặc điểm dữ liệu và nhóm có sai số lớn; chưa suy diễn quan hệ nhân quả.
+
+Nhóm tự cài thuật toán ML cốt lõi bằng \textbf{Python và NumPy}, không dùng Scikit-learn, TensorFlow, PyTorch, XGBoost, LightGBM hoặc CatBoost để thay thế thuật toán.
+
+\sect{2. Các tập dữ liệu}
+\subsect{2.1. Nguồn và quy mô hiện tại}
+Dữ liệu thực nghiệm được tự thu thập từ \textbf{Bonbanh}. Crawler lưu CSV raw, phản hồi HTML/JSON, thời điểm và checkpoint; mỗi lượt giới hạn 100 URL, delay ít nhất 2 giây, giữ robots/rate limit và dừng khi bị chặn. Mã có adapter Chợ Tốt, nhưng số liệu dưới đây chỉ từ Bonbanh.
+
+\begin{tabularx}{\linewidth}{@{}Y r@{}}
+\toprule
+\textbf{Chỉ tiêu của snapshot dữ liệu mới nhất} & \textbf{Số lượng}\\
+\midrule
+Quan sát raw qua 4 snapshot / mẫu hợp lệ sau lọc, loại trùng & 1.023 / 719\\
+Quan sát bị loại (lý do có thể chồng nhau) & 304\\
+Hãng / dòng xe / khu vực & 29 / 158 / 25\\
+Mẫu gắn cờ xe từ 2 năm tuổi, kilomet dưới 1.000 & 54\\
+Mẫu chưa xác định loại người bán & 197\\
+\bottomrule
+\end{tabularx}
+
+\newpage
+\sect{2. Các tập dữ liệu (tiếp)}
+\subsect{2.2. Chia tập và tiền xử lý}
+Dataset ban đầu có \textbf{513 mẫu}: Train 359, Validation 77, Test 77; chia theo nhóm tin với tỷ lệ 70/15/15 và seed 42. Sau đó dùng \textbf{436 mẫu Train + Validation} cho grouped cross-validation 5 phần, chọn cấu hình và refit; 77 mẫu Test cũ không dùng để fit. Test mới gồm \textbf{100 nhóm tin} thu thập theo chính sách chốt trước lượt crawl, loại các nhóm đã biết.
+
+Tuổi xe bằng năm quan sát hoặc định giá trừ năm sản xuất theo UTC+7; bổ sung kilomet/năm. Giá trị thiếu được điền median kèm cờ thiếu, chuẩn hóa số bằng mean và std; one-hot biến phân loại với nhóm thiếu, hiếm hoặc chưa gặp. Mọi tham số tiền xử lý chỉ học trên Train tương ứng, kể cả từng fold CV. Model refit hiện có 116 cột đặc trưng; giá, ID, URL và ảnh không đưa vào đầu vào.
+
+Dataset có manifest, hash, bản sao nguồn và danh sách loại để truy vết. Không tự nhân kilomet nhỏ với 1.000; kilomet thiếu khác 0, dung tích xe điện có trạng thái không áp dụng. Nhóm tin không chồng giữa các tập, nhưng xe đăng lại dưới ID khác vẫn cần rà soát.
+
+\sect{3. Kết quả thí nghiệm hiện thời}
+\subsect{3.1. So sánh mô hình trên dữ liệu phát triển}
+Đã cài hai baseline trung vị, Linear Regression bằng Batch Gradient Descent, cây CART và Random Forest (bootstrap mẫu, chọn ngẫu nhiên feature). CV thử \textbf{9 cấu hình}; bảng dưới lấy cấu hình có MAE thấp nhất trong từng họ mô hình trên cùng 436 dự đoán ngoài fold huấn luyện (OOF).
+
+\begin{tabularx}{\linewidth}{@{}Y r r r@{}}
+\toprule
+\textbf{Mô hình / cấu hình} & \textbf{MAE} & \textbf{RMSE} & \textbf{R\textsuperscript{2}}\\
+\midrule
+Trung vị toàn bộ & 851,011 & 1.640,656 & $-0,1508$\\
+Trung vị nhóm (tối thiểu 20 mẫu, có fallback) & 785,190 & 1.554,956 & $-0,0337$\\
+Linear Regression GD, Ridge = 0,01 & 625,734 & 1.023,468 & 0,5522\\
+Random Forest tốt nhất trong cấu hình đã thử & 496,544 & 902,005 & 0,6522\\
+\textbf{Decision Tree, depth 8, leaf tối thiểu 2} & \textbf{413,036} & \textbf{890,365} & \textbf{0,6611}\\
+\bottomrule
+\end{tabularx}
+\note{MAE/RMSE tính bằng triệu VND. Chọn theo MAE OOF, không dùng Test để tuning. Linear Ridge 0,01 còn 56/436 dự đoán không dương; các giá trị này được giữ khi tính metric, không kẹp về 0.}
+
+\subsect{3.2. Đánh giá model refit trên Test 100 mẫu}
+Decision Tree được fit lại trên 436 mẫu development. Kết quả Test chốt ngày 12/11, xác minh lại hash ngày 21/11; không fit lại sau khi xem Test.
+
+\begin{tabularx}{\linewidth}{@{}Y r r r@{}}
+\toprule
+\textbf{Mô hình} & \textbf{MAE} & \textbf{RMSE} & \textbf{R\textsuperscript{2}}\\
+\midrule
+Trung vị toàn development & 614,730 & 1.011,546 & $-0,0885$\\
+Trung vị nhóm & 551,070 & 906,160 & 0,1265\\
+\textbf{Decision Tree đã chọn} & \textbf{268,265} & \textbf{455,345} & \textbf{0,7794}\\
+\bottomrule
+\end{tabularx}
+\note{Cùng Test này, Tree giảm MAE 51,32\% so với baseline nhóm. Không so trực tiếp mức giảm với CV hoặc Test khác vì phân bố mẫu khác nhau. Sai số vẫn lớn; R\textsuperscript{2} không phải tỷ lệ dự đoán chính xác.}
+
+\newpage
+\subsect{3.3. Chẩn đoán trên toàn bộ 719 mẫu ngày 21/11}
+Chạy model refit cố định trên dataset mới nhất, không học lại preprocessing. Phân nhóm dưới đây theo lịch sử group\_id; \textbf{điểm gộp có dữ liệu huấn luyện, không phải kết quả Test độc lập}.
+
+\begin{tabularx}{\linewidth}{@{}Y r r r@{}}
+\toprule
+\textbf{Nhóm mẫu} & \textbf{n} & \textbf{MAE} & \textbf{RMSE}\\
+\midrule
+Đã dùng refit & 436 & 201,976 & 350,730\\
+Test cũ & 77 & 367,221 & 625,505\\
+Test mới đã đóng băng & 100 & 268,265 & 455,345\\
+Các nhóm còn lại & 106 & 441,465 & 922,202\\
+\textbf{Toàn bộ (chỉ chẩn đoán)} & \textbf{719} & \textbf{264,199} & \textbf{520,300}\\
+\bottomrule
+\end{tabularx}
+\note{Đơn vị sai số: triệu VND. Điểm trên 106 mẫu còn lại cũng đã được xem; đây không phải Test mới chốt trước thu thập. Cả hai Test lịch sử đã lộ kết quả, cần Test khác cho kết luận cuối của phiên bản phát triển tiếp.}
+
+\subsect{3.4. Sản phẩm đã hoàn thành, mã nguồn và hạn chế}
+Đã có CLI thu thập, chuẩn bị dữ liệu, chia tập, huấn luyện, CV, refit, đánh giá và dự đoán; lưu model, tiền xử lý, cấu hình, split và hash, kiểm tra khôi phục dự đoán. Mốc kiểm thử: \textbf{107 test thành công ngày 12/11}; chưa chạy lại suite trong lần lập báo cáo. Notebook Colab có source và model mẫu, demo dự đoán, crawl và quality; chưa có ô huấn luyện, đánh giá hoàn chỉnh hoặc xác nhận chạy Colab thật.
+
+\textbf{Mã nguồn dự án (Google Colab):}\par
+\url{https://colab.research.google.com/drive/13R2ukwseLZwsLlc3v3GgwMae88LEeljs?usp=sharing}\par
+\note{Notebook dùng chung của nhóm trình bày trực tiếp mã nguồn Python thành các ô code và nhúng model mẫu đã huấn luyện. Các tập dữ liệu và toàn bộ artifact thí nghiệm lịch sử được lưu riêng, chưa được đóng gói đầy đủ trong notebook.}
+\note{Vị trí mã nguồn trong notebook: phần B (thuật toán ML và tiền xử lý), phần C (pipeline dữ liệu, huấn luyện và đánh giá), phần D--E (spider, parser và crawler). Chạy các ô khởi tạo trước khi dùng các ô demo ở phần H.}
+
+Hạn chế chính: 54 cờ kilomet cần xác minh; 2 cặp tin nghi cùng xe chưa xác nhận (một cặp nối Train với Test cũ); dữ liệu nghiêng hai đô thị. Cây có thể gom nhiều dòng xe vào cùng lá: Fortuner tuổi 6--9 năm trong ví dụ vào lá 44 mẫu, không chia theo km nên đổi km vẫn cùng giá. Chưa đủ bằng chứng dùng định giá thực tế hoặc dự báo thị trường theo thời gian dài.
+
+\sect{4. Các bước tiếp theo cho báo cáo cuối kỳ}
+\begin{enumerate}
+\item \textbf{Củng cố dữ liệu:} cập nhật sổ nhóm theo dataset 719; xác minh/cách ly cặp nghi trùng, rà soát kilomet; crawl có mục tiêu theo hãng/dòng, đời xe, km và khu vực còn thiếu. Mục tiêu tăng development sạch lên ít nhất 500 mẫu, giữ nguyên dữ liệu nguồn và lịch sử Test.
+\item \textbf{Hoàn thiện phân tích:} thống kê/phân nhóm theo đặc điểm xe; phân tích sai số và ảnh hưởng đặc trưng trên development/CV, bổ sung kiểm tra độ nhạy theo tuổi/km; không diễn giải tương quan thành quan hệ nhân quả.
+\item \textbf{Cải thiện và đánh giá:} so sánh cấu hình GD/Tree/Forest tự cài bằng grouped CV, kiểm soát hội tụ và overfitting. Chốt model/policy trước thu thập Test độc lập mới; thêm đánh giá theo thời gian khi lịch sử đủ rộng.
+\item \textbf{Hoàn thiện bàn giao:} thêm ô train/evaluate/biểu đồ Colab, hướng dẫn tái lập và chia sẻ notebook cùng dữ liệu cho giảng viên; cập nhật source, chạy lại kiểm thử liên quan, trình bày kết quả cùng giới hạn và demo dự đoán trong báo cáo cuối kỳ.
+\end{enumerate}
+\end{document}

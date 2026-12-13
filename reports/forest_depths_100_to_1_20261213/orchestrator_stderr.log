@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\ML\car-crawler\scripts\continue_forest_grid_20261213.py", line 251, in <module>
+    main()
+  File "D:\ML\car-crawler\scripts\continue_forest_grid_20261213.py", line 216, in main
+    stop_sweep_at_56(identity)
+  File "D:\ML\car-crawler\scripts\continue_forest_grid_20261213.py", line 95, in stop_sweep_at_56
+    raise RuntimeError(f'Could not stop sweep process tree: {stopped.stderr or stopped.stdout}')
+RuntimeError: Could not stop sweep process tree: ERROR: Access denied
+
+

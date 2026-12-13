@@ -1,0 +1,48 @@
+{
+  "config": {
+    "knn": {
+      "n_neighbors": 5,
+      "weights": "distance"
+    }
+  },
+  "created_at": "2026-12-12T18:20:39.029667+00:00",
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "feature_count": 359,
+  "model_sha256": "2e39bb412edb085fa7fa6d0223d1a89dbff87cf0f2b32393a65e28c0ab1940c4",
+  "partition_sizes": {
+    "test": 2371,
+    "train": 32564,
+    "validation": 4496
+  },
+  "preprocessing_fit_partition": "train",
+  "run_id": "20261212T182027_70d68c46",
+  "schema_version": 1,
+  "script_sha256": "897dcd57f11938263ecc21a0b6f7db53d91861901edf078e8e0869940061d221",
+  "selected_model": "knn",
+  "selection_metric": "validation_mae_vnd",
+  "selection_report_sha256": "4b5120ecc86f782286aa0d74dce55a41ceb57e24b7600cbc5fe7f8611bb78dc8",
+  "small_dataset_run": false,
+  "source_run_id": "20261211T154918_44c9e632",
+  "source_sha256": "a33ecbfc3ba5eec46b2d68e0f5aeae8d7c37b309b179093b31bcfbd0841a41c0",
+  "split_id": "group-3a65f6f44dbb8282",
+  "split_sha256": "7409498c1dde61885ab010d7fc826ca19f286a6394f5338d580ac5abe1d499c7",
+  "test_evaluated": false,
+  "test_note": "Validation reused; source and reserved Test not scored",
+  "usage_id_before_training": "usage-7ce4eaa468a8b9bc",
+  "validation_scores": {
+    "knn": {
+      "overall": {
+        "mae_million_vnd": 110.11952057628642,
+        "mae_vnd": 110119520.57628642,
+        "mse_vnd2": 4.9851409682275795e+17,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.7414140108164857,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 706.0553071982096,
+        "rmse_vnd": 706055307.1982095
+      }
+    }
+  }
+}

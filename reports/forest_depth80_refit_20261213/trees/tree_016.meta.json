@@ -1,0 +1,10 @@
+{
+  "independent_refit_verified": false,
+  "index": 16,
+  "model_sha256": "736cc18578d9f58a083d85da35f0eda5dac2f049622baf8bcbbb480cce737dd9",
+  "original_actual_depth": 79,
+  "prediction_sha256": "c74410c04710c08c9f4c08dc909dcd4bc19ab3de77e0895ce9cc1b9127d97006",
+  "reused": true,
+  "seed": 128880503,
+  "source_model_sha256": "a817ed59dc0da5282b22028e7e2c3f230e115690b5ae78492af30ec784d59cc4"
+}

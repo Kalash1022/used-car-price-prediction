@@ -1,0 +1,1455 @@
+{
+  "cv_id": "cv_20261111T235751_fc76964f",
+  "dataset_fingerprint": "12e09571ff2a268483ba1145d46d5efbe9fd84771e3c4247ef06ec64a468c69b",
+  "dataset_id": "used-cars-v1-12e09571ff2a2684",
+  "kind": "cv_refit",
+  "models": {
+    "decision_tree": {
+      "kind": "decision_tree",
+      "state": {
+        "n_features": 116,
+        "params": {
+          "max_depth": 8,
+          "max_features": null,
+          "min_samples_leaf": 2,
+          "min_samples_split": 2,
+          "seed": 42
+        },
+        "root": {
+          "feature": 6,
+          "gain": 405683447.13442326,
+          "left": {
+            "feature": 23,
+            "gain": 28637384.182894766,
+            "left": {
+              "feature": 21,
+              "gain": 17959874.29491207,
+              "left": {
+                "feature": 14,
+                "gain": 10615322.614943847,
+                "left": {
+                  "feature": 20,
+                  "gain": 7545453.764577568,
+                  "left": {
+                    "feature": 0,
+                    "gain": 6277565.448717035,
+                    "left": {
+                      "feature": 6,
+                      "gain": 6876675.122070316,
+                      "left": {
+                        "feature": 35,
+                        "gain": 325749.16205768636,
+                        "left": {
+                          "n_samples": 57,
+                          "value": 459.4035087719298
+                        },
+                        "n_samples": 59,
+                        "right": {
+                          "n_samples": 2,
+                          "value": 870.0
+                        },
+                        "threshold": 0.5,
+                        "value": 473.3220338983051
+                      },
+                      "n_samples": 164,
+                      "right": {
+                        "feature": 99,
+                        "gain": 5041398.195125576,
+                        "left": {
+                          "n_samples": 41,
+                          "value": 1173.7560975609756
+                        },
+                        "n_samples": 105,
+                        "right": {
+                          "n_samples": 64,
+                          "value": 724.609375
+                        },
+                        "threshold": 0.5,
+                        "value": 899.9904761904762
+                      },
+                      "threshold": -0.744705235298577,
+                      "value": 746.4939024390244
+                    },
+                    "n_samples": 281,
+                    "right": {
+                      "feature": 0,
+                      "gain": 1331420.9335470125,
+                      "left": {
+                        "feature": 6,
+                        "gain": 1031645.5860389611,
+                        "left": {
+                          "n_samples": 28,
+                          "value": 377.57142857142856
+                        },
+                        "n_samples": 72,
+                        "right": {
+                          "n_samples": 44,
+                          "value": 623.1136363636364
+                        },
+                        "threshold": -0.4879509394024995,
+                        "value": 527.625
+                      },
+                      "n_samples": 117,
+                      "right": {
+                        "feature": 13,
+                        "gain": 271473.5320413434,
+                        "left": {
+                          "n_samples": 43,
+                          "value": 291.6046511627907
+                        },
+                        "n_samples": 45,
+                        "right": {
+                          "n_samples": 2,
+                          "value": 668.5
+                        },
+                        "threshold": 0.5,
+                        "value": 308.35555555555555
+                      },
+                      "threshold": 0.7845227044204102,
+                      "value": 443.29059829059827
+                    },
+                    "threshold": -0.14181960872054802,
+                    "value": 620.2491103202847
+                  },
+                  "n_samples": 283,
+                  "right": {
+                    "n_samples": 2,
+                    "value": 2569.5
+                  },
+                  "threshold": 0.5,
+                  "value": 634.0247349823321
+                },
+                "n_samples": 297,
+                "right": {
+                  "feature": 8,
+                  "gain": 3000186.011904762,
+                  "left": {
+                    "n_samples": 2,
+                    "value": 2660.0
+                  },
+                  "n_samples": 14,
+                  "right": {
+                    "feature": 2,
+                    "gain": 1055230.816666667,
+                    "left": {
+                      "feature": 107,
+                      "gain": 142984.01666666666,
+                      "left": {
+                        "feature": 31,
+                        "gain": 148074.0833333333,
+                        "left": {
+                          "n_samples": 4,
+                          "value": 1456.25
+                        },
+                        "n_samples": 6,
+                        "right": {
+                          "n_samples": 2,
+                          "value": 1789.5
+                        },
+                        "threshold": 0.5,
+                        "value": 1567.3333333333333
+                      },
+                      "n_samples": 10,
+                      "right": {
+                        "feature": 0,
+                        "gain": 4692.25,
+                        "left": {
+                          "n_samples": 2,
+                          "value": 1289.0
+                        },
+                        "n_samples": 4,
+                        "right": {
+                          "n_samples": 2,
+                          "value": 1357.5
+                        },
+                        "threshold": -0.2576123978631678,
+                        "value": 1323.25
+                      },
+                      "threshold": 0.5,
+                      "value": 1469.7
+                    },
+                    "n_samples": 12,
+                    "right": {
+                      "n_samples": 2,
+                      "value": 674.0
+                    },
+                    "threshold": 0.03805725957687673,
+                    "value": 1337.0833333333333
+                  },
+                  "threshold": -1.0718364387920518,
+                  "value": 1526.0714285714287
+                },
+                "threshold": 0.5,
+                "value": 676.074074074074
+              },
+              "n_samples": 301,
+              "right": {
+                "feature": 2,
+                "gain": 2626020.25,
+                "left": {
+                  "n_samples": 2,
+                  "value": 3619.5
+                },
+                "n_samples": 4,
+                "right": {
+                  "n_samples": 2,
+                  "value": 1999.0
+                },
+                "threshold": 0.03805725957687675,
+                "value": 2809.25
+              },
+              "threshold": 0.5,
+              "value": 704.421926910299
+            },
+            "n_samples": 354,
+            "right": {
+              "feature": 7,
+              "gain": 46931562.81792455,
+              "left": {
+                "feature": 0,
+                "gain": 7774855.174098672,
+                "left": {
+                  "feature": 6,
+                  "gain": 2700254.2823529416,
+                  "left": {
+                    "feature": 0,
+                    "gain": 119705.25,
+                    "left": {
+                      "n_samples": 3,
+                      "value": 1416.0
+                    },
+                    "n_samples": 7,
+                    "right": {
+                      "feature": 2,
+                      "gain": 5550.25,
+                      "left": {
+                        "n_samples": 2,
+                        "value": 1114.5
+                      },
+                      "n_samples": 4,
+                      "right": {
+                        "n_samples": 2,
+                        "value": 1189.0
+                      },
+                      "threshold": -0.3792859103805154,
+                      "value": 1151.75
+                    },
+                    "threshold": -0.6049907652910271,
+                    "value": 1265.0
+                  },
+                  "n_samples": 17,
+                  "right": {
+                    "feature": 107,
+                    "gain": 1158721.5999999999,
+                    "left": {
+                      "feature": 2,
+                      "gain": 233730.13333333336,
+                      "left": {
+                        "n_samples": 3,
+                        "value": 2465.6666666666665
+                      },
+                      "n_samples": 8,
+                      "right": {
+                        "feature": 0,
+                        "gain": 79980.03333333333,
+                        "left": {
+                          "n_samples": 2,
+                          "value": 2267.5
+                        },
+                        "n_samples": 5,
+                        "right": {
+                          "n_samples": 3,
+                          "value": 2009.3333333333333
+                        },
+                        "threshold": -0.8365763435762666,
+                        "value": 2112.6
+                      },
+                      "threshold": -1.200178523472862,
+                      "value": 2245.0
+                    },
+                    "n_samples": 10,
+                    "right": {
+                      "n_samples": 2,
+                      "value": 1394.0
+                    },
+                    "threshold": 0.5,
+                    "value": 2074.8
+                  },
+                  "threshold": -0.539301798581715,
+                  "value": 1741.3529411764705
+                },
+                "n_samples": 48,
+                "right": {
+                  "feature": 0,
+                  "gain": 1754231.2704714641,
+                  "left": {
+                    "feature": 41,
+                    "gain": 88736.40000000002,
+                    "left": {
+                      "feature": 4,
+                      "gain": 94896.0545454545,
+                      "left": {
+                        "feature": 104,
+                        "gain": 60792.24545454548,
+                        "left": {
+                          "n_samples": 6,
+                          "value": 1090.5
+                        },
+                        "n_samples": 11,
+                        "right": {
+                          "n_samples": 5,
+                          "value": 941.2
+                        },
+                        "threshold": 0.5,
+                        "value": 1022.6363636363636
+                      },
+                      "n_samples": 15,
+                      "right": {
+                        "feature": 61,
+                        "gain": 43264.0,
+                        "left": {
+                          "n_samples": 2,
+                          "value": 1306.5
+                        },
+                        "n_samples": 4,
+                        "right": {
+                          "n_samples": 2,
+                          "value": 1098.5
+                        },
+                        "threshold": 0.5,
+                        "value": 1202.5
+                      },
+                      "threshold": 0.18473530573456054,
+                      "value": 1070.6
+                    },
+                    "n_samples": 18,
+                    "right": {
+                      "n_samples": 3,
+                      "value": 1259.0
+                    },
+                    "threshold": 0.5,
+                    "value": 1102.0
+                  },
+                  "n_samples": 31,
+                  "right": {
+                    "feature": 0,
+                    "gain": 79080.66117216117,
+                    "left": {
+                      "feature": 104,
+                      "gain": 22448.16666666667,
+                      "left": {
+                        "n_samples": 3,
+                        "value": 765.3333333333334
+                      },
+                      "n_samples": 6,
+                      "right": {
+                        "n_samples": 3,
+                        "value": 643.0
+                      },
+                      "threshold": 0.5,
+                      "value": 704.1666666666666
+                    },
+                    "n_samples": 13,
+                    "right": {
+                      "feature": 93,
+                      "gain": 14029.728571428574,
+                      "left": {
+                        "n_samples": 2,
+                        "value": 618.5
+                      },
+                      "n_samples": 7,
+                      "right": {
+                        "feature": 61,
+                        "gain": 8366.7,
+                        "left": {
+                          "n_samples": 2,
+                          "value": 569.5
+                        },
+                        "n_samples": 5,
+                        "right": {
+                          "n_samples": 3,
+                          "value": 486.0
+                        },
+                        "threshold": 0.5,
+                        "value": 519.4
+                      },
+                      "threshold": 0.5,
+                      "value": 547.7142857142857
+                    },
+                    "threshold": 0.7845227044204102,
+                    "value": 619.9230769230769
+                  },
+                  "threshold": 0.3213515478499311,
+                  "value": 899.8387096774194
+                },
+                "threshold": -0.37340518700578756,
+                "value": 1197.875
+              },
+              "n_samples": 53,
+              "right": {
+                "feature": 104,
+                "gain": 29637104.133333333,
+                "left": {
+                  "n_samples": 3,
+                  "value": 2429.3333333333335
+                },
+                "n_samples": 5,
+                "right": {
+                  "n_samples": 2,
+                  "value": 7399.0
+                },
+                "threshold": 0.5,
+                "value": 4417.2
+              },
+              "threshold": 0.5,
+              "value": 1501.5849056603774
+            },
+            "threshold": 0.5,
+            "value": 823.771186440678
+          },
+          "n_samples": 436,
+          "right": {
+            "feature": 0,
+            "gain": 165691461.512195,
+            "left": {
+              "feature": 2,
+              "gain": 44992156.099200696,
+              "left": {
+                "feature": 0,
+                "gain": 13966968.914285712,
+                "left": {
+                  "feature": 4,
+                  "gain": 21322842.133333333,
+                  "left": {
+                    "n_samples": 2,
+                    "value": 10445.0
+                  },
+                  "n_samples": 5,
+                  "right": {
+                    "n_samples": 3,
+                    "value": 6229.666666666667
+                  },
+                  "threshold": -0.9207783450409237,
+                  "value": 7915.8
+                },
+                "n_samples": 7,
+                "right": {
+                  "n_samples": 2,
+                  "value": 4789.0
+                },
+                "threshold": -0.02602681957792824,
+                "value": 7022.428571428572
+              },
+              "n_samples": 41,
+              "right": {
+                "feature": 49,
+                "gain": 47347675.47338938,
+                "left": {
+                  "feature": 8,
+                  "gain": 12986639.150310557,
+                  "left": {
+                    "feature": 0,
+                    "gain": 4172378.133333332,
+                    "left": {
+                      "n_samples": 3,
+                      "value": 5898.666666666667
+                    },
+                    "n_samples": 5,
+                    "right": {
+                      "n_samples": 2,
+                      "value": 4034.0
+                    },
+                    "threshold": -0.141819608720548,
+                    "value": 5152.8
+                  },
+                  "n_samples": 28,
+                  "right": {
+                    "feature": 99,
+                    "gain": 5072948.478260867,
+                    "left": {
+                      "feature": 31,
+                      "gain": 2342016.8000000007,
+                      "left": {
+                        "feature": 2,
+                        "gain": 1281589.35,
+                        "left": {
+                          "n_samples": 6,
+                          "value": 4191.0
+                        },
+                        "n_samples": 10,
+                        "right": {
+                          "n_samples": 4,
+                          "value": 3460.25
+                        },
+                        "threshold": 0.12901666841374426,
+                        "value": 3898.7
+                      },
+                      "n_samples": 20,
+                      "right": {
+                        "feature": 23,
+                        "gain": 1581255.225,
+                        "left": {
+                          "n_samples": 8,
+                          "value": 3413.125
+                        },
+                        "n_samples": 10,
+                        "right": {
+                          "n_samples": 2,
+                          "value": 2419.0
+                        },
+                        "threshold": 0.5,
+                        "value": 3214.3
+                      },
+                      "threshold": 0.5,
+                      "value": 3556.5
+                    },
+                    "n_samples": 23,
+                    "right": {
+                      "n_samples": 3,
+                      "value": 2162.0
+                    },
+                    "threshold": 0.5,
+                    "value": 3374.608695652174
+                  },
+                  "threshold": -1.0718364387920518,
+                  "value": 3692.1428571428573
+                },
+                "n_samples": 34,
+                "right": {
+                  "feature": 0,
+                  "gain": 6518752.666666667,
+                  "left": {
+                    "n_samples": 3,
+                    "value": 7830.0
+                  },
+                  "n_samples": 6,
+                  "right": {
+                    "n_samples": 3,
+                    "value": 5745.333333333333
+                  },
+                  "threshold": -0.4891979761484073,
+                  "value": 6787.666666666667
+                },
+                "threshold": 0.5,
+                "value": 4238.411764705882
+              },
+              "threshold": -0.9892490049336271,
+              "value": 4713.731707317073
+            },
+            "n_samples": 82,
+            "right": {
+              "feature": 6,
+              "gain": 24400852.85859464,
+              "left": {
+                "feature": 8,
+                "gain": 4438390.138888889,
+                "left": {
+                  "n_samples": 2,
+                  "value": 2493.5
+                },
+                "n_samples": 20,
+                "right": {
+                  "feature": 2,
+                  "gain": 1588155.336111111,
+                  "left": {
+                    "feature": 0,
+                    "gain": 611078.4000000001,
+                    "left": {
+                      "feature": 0,
+                      "gain": 205350.0,
+                      "left": {
+                        "feature": 4,
+                        "gain": 46875.0,
+                        "left": {
+                          "n_samples": 2,
+                          "value": 1095.0
+                        },
+                        "n_samples": 6,
+                        "right": {
+                          "n_samples": 4,
+                          "value": 1282.5
+                        },
+                        "threshold": -0.48910158616668703,
+                        "value": 1220.0
+                      },
+                      "n_samples": 8,
+                      "right": {
+                        "n_samples": 2,
+                        "value": 1590.0
+                      },
+                      "threshold": 1.0161082827056498,
+                      "value": 1312.5
+                    },
+                    "n_samples": 10,
+                    "right": {
+                      "n_samples": 2,
+                      "value": 694.5
+                    },
+                    "threshold": 1.826657806703988,
+                    "value": 1188.9
+                  },
+                  "n_samples": 18,
+                  "right": {
+                    "feature": 99,
+                    "gain": 279288.375,
+                    "left": {
+                      "feature": 6,
+                      "gain": 124236.75,
+                      "left": {
+                        "feature": 0,
+                        "gain": 2970.25,
+                        "left": {
+                          "n_samples": 2,
+                          "value": 570.0
+                        },
+                        "n_samples": 4,
+                        "right": {
+                          "n_samples": 2,
+                          "value": 624.5
+                        },
+                        "threshold": 1.2476938609908892,
+                        "value": 597.25
+                      },
+                      "n_samples": 6,
+                      "right": {
+                        "n_samples": 2,
+                        "value": 902.5
+                      },
+                      "threshold": 1.1552765543323962,
+                      "value": 699.0
+                    },
+                    "n_samples": 8,
+                    "right": {
+                      "n_samples": 2,
+                      "value": 267.5
+                    },
+                    "threshold": 0.5,
+                    "value": 591.125
+                  },
+                  "threshold": 0.7764336371938013,
+                  "value": 923.2222222222222
+                },
+                "threshold": -1.0718364387920518,
+                "value": 1080.25
+              },
+              "n_samples": 41,
+              "right": {
+                "feature": 104,
+                "gain": 10081047.214880956,
+                "left": {
+                  "feature": 8,
+                  "gain": 44698.79999999999,
+                  "left": {
+                    "n_samples": 2,
+                    "value": 1500.0
+                  },
+                  "n_samples": 5,
+                  "right": {
+                    "n_samples": 3,
+                    "value": 1307.0
+                  },
+                  "threshold": 0.2945983194340722,
+                  "value": 1384.2
+                },
+                "n_samples": 21,
+                "right": {
+                  "feature": 6,
+                  "gain": 4703138.020833332,
+                  "left": {
+                    "feature": 2,
+                    "gain": 1342510.4166666665,
+                    "left": {
+                      "n_samples": 2,
+                      "value": 1950.0
+                    },
+                    "n_samples": 12,
+                    "right": {
+                      "feature": 4,
+                      "gain": 350370.41666666674,
+                      "left": {
+                        "feature": 0,
+                        "gain": 679800.25,
+                        "left": {
+                          "n_samples": 2,
+                          "value": 2664.5
+                        },
+                        "n_samples": 4,
+                        "right": {
+                          "n_samples": 2,
+                          "value": 3489.0
+                        },
+                        "threshold": 1.0161082827056498,
+                        "value": 3076.75
+                      },
+                      "n_samples": 10,
+                      "right": {
+                        "feature": 0,
+                        "gain": 170016.6666666667,
+                        "left": {
+                          "n_samples": 3,
+                          "value": 2863.0
+                        },
+                        "n_samples": 6,
+                        "right": {
+                          "n_samples": 3,
+                          "value": 2526.3333333333335
+                        },
+                        "threshold": 1.2476938609908892,
+                        "value": 2694.6666666666665
+                      },
+                      "threshold": 0.09424538528498415,
+                      "value": 2847.5
+                    },
+                    "threshold": 0.7122269956618948,
+                    "value": 2697.9166666666665
+                  },
+                  "n_samples": 16,
+                  "right": {
+                    "feature": 0,
+                    "gain": 490000.0,
+                    "left": {
+                      "n_samples": 2,
+                      "value": 4300.0
+                    },
+                    "n_samples": 4,
+                    "right": {
+                      "n_samples": 2,
+                      "value": 3600.0
+                    },
+                    "threshold": 1.7108650175613684,
+                    "value": 3950.0
+                  },
+                  "threshold": 3.671468654113956,
+                  "value": 3010.9375
+                },
+                "threshold": 0.5,
+                "value": 2623.6190476190477
+              },
+              "threshold": 1.5660834277661202,
+              "value": 1870.7560975609756
+            },
+            "threshold": 0.5529371261351707,
+            "value": 3292.243902439024
+          },
+          "threshold": 0.5904171033610259,
+          "value": 1288.0252293577983
+        },
+        "schema_version": 1
+      }
+    },
+    "global_median": {
+      "kind": "median_baseline",
+      "state": {
+        "brands": {
+          "Ford": 735000000.0,
+          "Hyundai": 547500000.0,
+          "Kia": 572500000.0,
+          "Lexus": 2600000000.0,
+          "Mercedes Benz": 1298000000.0,
+          "Toyota": 568000000.0,
+          "VinFast": 465000000.0
+        },
+        "global_median": 699000000.0,
+        "grouped": false,
+        "groups": {},
+        "min_group_size": 20,
+        "schema_version": 1
+      }
+    },
+    "grouped_median": {
+      "kind": "median_baseline",
+      "state": {
+        "brands": {
+          "Ford": 735000000.0,
+          "Hyundai": 547500000.0,
+          "Kia": 572500000.0,
+          "Lexus": 2600000000.0,
+          "Mercedes Benz": 1298000000.0,
+          "Toyota": 568000000.0,
+          "VinFast": 465000000.0
+        },
+        "global_median": 699000000.0,
+        "grouped": true,
+        "groups": {},
+        "min_group_size": 20,
+        "schema_version": 1
+      }
+    }
+  },
+  "preprocessing": {
+    "categorical": [
+      "brand",
+      "model",
+      "trim",
+      "fuel",
+      "transmission",
+      "body_type",
+      "origin",
+      "location",
+      "seller_type",
+      "engine_capacity_status"
+    ],
+    "feature_names": [
+      "car_age",
+      "car_age_missing",
+      "mileage",
+      "mileage_missing",
+      "mileage_per_year",
+      "mileage_per_year_missing",
+      "engine_capacity_l",
+      "engine_capacity_l_missing",
+      "seats",
+      "seats_missing",
+      "brand:MISSING",
+      "brand:OTHER",
+      "brand:UNKNOWN",
+      "brand:value:Audi",
+      "brand:value:BMW",
+      "brand:value:Bentley",
+      "brand:value:Ford",
+      "brand:value:Honda",
+      "brand:value:Hyundai",
+      "brand:value:Kia",
+      "brand:value:Land Rover",
+      "brand:value:Lexus",
+      "brand:value:Mazda",
+      "brand:value:Mercedes Benz",
+      "brand:value:Mini",
+      "brand:value:Mitsubishi",
+      "brand:value:Nissan",
+      "brand:value:Suzuki",
+      "brand:value:Toyota",
+      "brand:value:VinFast",
+      "model:MISSING",
+      "model:OTHER",
+      "model:UNKNOWN",
+      "model:value:3 Series",
+      "model:value:C class",
+      "model:value:CRV",
+      "model:value:CX5",
+      "model:value:Camry",
+      "model:value:Carnival",
+      "model:value:Civic",
+      "model:value:Cooper",
+      "model:value:E class",
+      "model:value:EcoSport",
+      "model:value:Everest",
+      "model:value:Fadil",
+      "model:value:Fortuner",
+      "model:value:GLC",
+      "model:value:GLS",
+      "model:value:Innova",
+      "model:value:LX",
+      "model:value:Land Cruiser",
+      "model:value:Lux A 2.0",
+      "model:value:RX",
+      "model:value:Range Rover",
+      "model:value:Ranger",
+      "model:value:S class",
+      "model:value:SantaFe",
+      "model:value:VF8",
+      "model:value:Vios",
+      "model:value:Xpander",
+      "trim:MISSING",
+      "trim:OTHER",
+      "trim:UNKNOWN",
+      "trim:value:1.5 AT",
+      "trim:value:1.8V",
+      "trim:value:2.0 AT",
+      "trim:value:2.0E",
+      "trim:value:2.5Q",
+      "trim:value:300 4Matic",
+      "trim:value:570",
+      "trim:value:C300 AMG",
+      "trim:value:Plus",
+      "trim:value:RS 1.5 AT",
+      "trim:value:Raptor 2.0L 4x4 AT",
+      "trim:value:Titanium 2.0L 4x2 AT",
+      "fuel:MISSING",
+      "fuel:OTHER",
+      "fuel:UNKNOWN",
+      "fuel:value:diesel",
+      "fuel:value:electric",
+      "fuel:value:gasoline",
+      "fuel:value:hybrid",
+      "transmission:MISSING",
+      "transmission:OTHER",
+      "transmission:UNKNOWN",
+      "transmission:value:automatic",
+      "transmission:value:manual",
+      "body_type:MISSING",
+      "body_type:OTHER",
+      "body_type:UNKNOWN",
+      "body_type:value:bán tải / pickup",
+      "body_type:value:crossover",
+      "body_type:value:hatchback",
+      "body_type:value:sedan",
+      "body_type:value:suv",
+      "body_type:value:van/minivan",
+      "origin:MISSING",
+      "origin:OTHER",
+      "origin:UNKNOWN",
+      "origin:value:domestic",
+      "origin:value:imported",
+      "location:MISSING",
+      "location:OTHER",
+      "location:UNKNOWN",
+      "location:value:Hà Nội",
+      "location:value:Hải Phòng",
+      "location:value:TP Hồ Chí Minh",
+      "seller_type:MISSING",
+      "seller_type:OTHER",
+      "seller_type:UNKNOWN",
+      "seller_type:value:dealer",
+      "engine_capacity_status:MISSING",
+      "engine_capacity_status:OTHER",
+      "engine_capacity_status:UNKNOWN",
+      "engine_capacity_status:value:known",
+      "engine_capacity_status:value:not_applicable"
+    ],
+    "fit_sample_count": 436,
+    "means": {
+      "car_age": 6.112385321100917,
+      "engine_capacity_l": 2.2751146788990826,
+      "mileage": 59221.807339449544,
+      "mileage_per_year": 11363.340367028773,
+      "seats": 5.676605504587156
+    },
+    "medians": {
+      "car_age": 5.0,
+      "engine_capacity_l": 2.0,
+      "mileage": 55500.0,
+      "mileage_per_year": 10250.0,
+      "seats": 5.0
+    },
+    "min_category_count": 5,
+    "numeric": [
+      "car_age",
+      "mileage",
+      "mileage_per_year",
+      "engine_capacity_l",
+      "seats"
+    ],
+    "scales": {
+      "car_age": 4.3180581770438184,
+      "engine_capacity_l": 0.9736935427993333,
+      "mileage": 46724.13832000848,
+      "mileage_per_year": 9761.676537505115,
+      "seats": 1.0977472513559794
+    },
+    "schema_version": 1,
+    "vocabularies": {
+      "body_type": {
+        "known": [
+          "bán tải / pickup",
+          "crossover",
+          "hatchback",
+          "sedan",
+          "suv",
+          "van/minivan"
+        ],
+        "rare": [
+          "convertible/cabriolet",
+          "coupe"
+        ]
+      },
+      "brand": {
+        "known": [
+          "Audi",
+          "BMW",
+          "Bentley",
+          "Ford",
+          "Honda",
+          "Hyundai",
+          "Kia",
+          "Land Rover",
+          "Lexus",
+          "Mazda",
+          "Mercedes Benz",
+          "Mini",
+          "Mitsubishi",
+          "Nissan",
+          "Suzuki",
+          "Toyota",
+          "VinFast"
+        ],
+        "rare": [
+          "Chevrolet",
+          "Lincoln",
+          "Lynk & Co",
+          "MG",
+          "Maserati",
+          "Peugeot",
+          "Porsche",
+          "Volkswagen",
+          "Volvo"
+        ]
+      },
+      "engine_capacity_status": {
+        "known": [
+          "known",
+          "not_applicable"
+        ],
+        "rare": [
+          "missing"
+        ]
+      },
+      "fuel": {
+        "known": [
+          "diesel",
+          "electric",
+          "gasoline",
+          "hybrid"
+        ],
+        "rare": []
+      },
+      "location": {
+        "known": [
+          "Hà Nội",
+          "Hải Phòng",
+          "TP Hồ Chí Minh"
+        ],
+        "rare": [
+          "An Giang",
+          "Bình Dương",
+          "Bình Thuận",
+          "Bắc Ninh",
+          "Cần Thơ",
+          "Hưng Yên",
+          "Lào Cai",
+          "Lâm Đồng",
+          "Nghệ An",
+          "Ninh Bình",
+          "Quảng Nam",
+          "Quảng Ninh",
+          "Thái Bình",
+          "Đà Nẵng",
+          "Đăk Lăk"
+        ]
+      },
+      "model": {
+        "known": [
+          "3 Series",
+          "C class",
+          "CRV",
+          "CX5",
+          "Camry",
+          "Carnival",
+          "Civic",
+          "Cooper",
+          "E class",
+          "EcoSport",
+          "Everest",
+          "Fadil",
+          "Fortuner",
+          "GLC",
+          "GLS",
+          "Innova",
+          "LX",
+          "Land Cruiser",
+          "Lux A 2.0",
+          "RX",
+          "Range Rover",
+          "Ranger",
+          "S class",
+          "SantaFe",
+          "VF8",
+          "Vios",
+          "Xpander"
+        ],
+        "rare": [
+          "01",
+          "06",
+          "2008",
+          "3",
+          "3008",
+          "4 Runner",
+          "4 Series",
+          "5",
+          "5 Series",
+          "6",
+          "7 Series",
+          "Accent",
+          "Almera",
+          "Alphard",
+          "Attrage",
+          "Aveo",
+          "BR V",
+          "Bentayga",
+          "Brio",
+          "CX 30",
+          "CX8",
+          "Cayenne",
+          "Cerato",
+          "City",
+          "Clubman",
+          "Colorado",
+          "Corolla Cross",
+          "Corolla altis",
+          "Creta",
+          "Cruze",
+          "Custin",
+          "Defender",
+          "EQB",
+          "EQS",
+          "ES",
+          "Elantra",
+          "Explorer",
+          "Flying Spur",
+          "Focus",
+          "G class",
+          "G50",
+          "GL",
+          "GLE Class",
+          "GX",
+          "Grand livina",
+          "Jazz",
+          "Jimny",
+          "K3",
+          "K5",
+          "LM",
+          "Levante",
+          "Lux SA 2.0",
+          "ML Class",
+          "Macan",
+          "Morning",
+          "Mulsanne",
+          "Navara",
+          "Navigator",
+          "Optima",
+          "Outlander",
+          "Outlander Sport",
+          "Pajero Sport",
+          "Prado",
+          "Q2",
+          "Q5",
+          "Q7",
+          "Q8",
+          "Qashqai",
+          "Raize",
+          "Range Rover Sport",
+          "Range Rover Velar",
+          "Rush",
+          "Sedona",
+          "Seltos",
+          "Sonet",
+          "Sorento",
+          "Sportage",
+          "Stargazer",
+          "Swift",
+          "TT",
+          "Teana",
+          "Teramont X",
+          "Terra",
+          "Tourneo",
+          "Triton",
+          "Tucson",
+          "V class",
+          "VF3",
+          "VF5",
+          "VF6",
+          "VF7",
+          "Veloz",
+          "Venza",
+          "Verna",
+          "Viloran",
+          "Vito",
+          "Wigo",
+          "X trail",
+          "X3",
+          "X5",
+          "X6",
+          "XC60",
+          "XL7",
+          "Xforce",
+          "Yaris",
+          "Zinger",
+          "i10",
+          "i30"
+        ]
+      },
+      "origin": {
+        "known": [
+          "domestic",
+          "imported"
+        ],
+        "rare": []
+      },
+      "seller_type": {
+        "known": [
+          "dealer"
+        ],
+        "rare": []
+      },
+      "transmission": {
+        "known": [
+          "automatic",
+          "manual"
+        ],
+        "rare": []
+      },
+      "trim": {
+        "known": [
+          "1.5 AT",
+          "1.8V",
+          "2.0 AT",
+          "2.0E",
+          "2.5Q",
+          "300 4Matic",
+          "570",
+          "C300 AMG",
+          "Plus",
+          "RS 1.5 AT",
+          "Raptor 2.0L 4x4 AT",
+          "Titanium 2.0L 4x2 AT"
+        ],
+        "rare": [
+          "1.2 AT",
+          "1.2G AT",
+          "1.4 AT",
+          "1.4 AT Plus",
+          "1.4 AT Đặc Biệt",
+          "1.4 MT",
+          "1.4 TFSI",
+          "1.5 AT Del",
+          "1.5 AT Lux 8S",
+          "1.5 MT",
+          "1.5G",
+          "1.5L 4x4 AT",
+          "1.5L Luxury",
+          "1.5S AT",
+          "1.6 AT",
+          "1.6 AT Turbo",
+          "1.6 AT Turbo HTRAC Đặc biệt",
+          "1.6 MT",
+          "1.8 AT",
+          "1.8G AT",
+          "110 X P400 3.0 AT",
+          "2.0",
+          "2.0 AT Cao cấp",
+          "2.0 AT Đặc biệt",
+          "2.0 CVT",
+          "2.0 CVT Premium",
+          "2.0 Luxury",
+          "2.0 TFSI",
+          "2.0 Venturer",
+          "2.0G",
+          "2.0Q",
+          "2.2 DAT Luxury",
+          "2.4 AT - TG",
+          "2.4D 4x4 AT",
+          "2.4G",
+          "2.4G 4x2 AT",
+          "2.4G 4x2 MT",
+          "2.4L 4x2 AT",
+          "2.5 AT",
+          "2.5 SV Luxury 4WD",
+          "2.7",
+          "2.7V 4x2 AT",
+          "200",
+          "200 4Matic",
+          "250",
+          "250 4Matic",
+          "250+",
+          "3.0",
+          "3.0 V6",
+          "3.3L GATH",
+          "3.5 V6",
+          "3.6 V6",
+          "300",
+          "300h Royal Lounge",
+          "320i",
+          "320i M Sport",
+          "320i Sport Line",
+          "330i M Sport",
+          "350 AWD",
+          "4.6 V8",
+          "430i Convertible M Sport",
+          "45 TFSI Quattro",
+          "450 4Matic",
+          "450h",
+          "460",
+          "460 Luxury",
+          "480 4Matic Maybach",
+          "500 4Matic",
+          "528i GT",
+          "55 TFSI S-Line Quattro",
+          "570 Super Sport",
+          "5Dr",
+          "6.75 V8",
+          "600 Urban",
+          "730Li",
+          "735i M Sport",
+          "Allure 1.2 AT",
+          "Allure 1.6 AT",
+          "Autobiography LWB 3.0 SCV6",
+          "Base 2.0 AT",
+          "Black Label",
+          "C200",
+          "C200 Avantgarde",
+          "C200 Avantgarde Plus",
+          "C200 Exclusive",
+          "C250 Exclusive",
+          "C43 AMG 4Matic",
+          "CW 1.6 AT",
+          "Cao Cấp 2.0T",
+          "Cao cấp 1.5 AT",
+          "Cao cấp 2.2L HTRAC",
+          "Cao cấp 2.4L HTRAC",
+          "Cao cấp 2.5L HTRAC",
+          "Cooper JCW ALL4",
+          "Cross HEV 2.0 CVT",
+          "Cross Top 1.5 CVT",
+          "DATH",
+          "Deluxe",
+          "Deluxe 2.0 AT",
+          "E 1.5 MT",
+          "E 2.0 MT",
+          "E CVT",
+          "E180",
+          "E200",
+          "E200 Exclusive",
+          "E250 AMG",
+          "E300",
+          "EL Premium R",
+          "Eco",
+          "Eco AWD",
+          "First Edition 4.0 V8",
+          "G 1.0 CVT",
+          "G 1.2 AT",
+          "G 1.5 AT",
+          "G 1.5 CVT",
+          "G 4x2 AT",
+          "G580 EQ",
+          "G63 AMG",
+          "GLE 400 4Matic Coupe",
+          "GLE 450 4Matic",
+          "GLS 2.4 AT",
+          "GLX 1.2 AT",
+          "GLX 1.5 AT",
+          "GLX 2WD AT",
+          "GS 2.5 MT",
+          "GT-line",
+          "GX 2.7 AT",
+          "GX.R 4.0 V6",
+          "Grand 1.2 AT",
+          "HSE",
+          "HSE 3.0",
+          "Hyper Pro",
+          "Hyper Pro 1.5 Turbo",
+          "L",
+          "L AWD",
+          "LC250 2.4L",
+          "LE AWD",
+          "LT 2.5L 4x2 MT",
+          "LTZ 1.5 AT",
+          "LTZ 1.8 AT",
+          "Limited 2.3L EcoBoost",
+          "Limited 2.5L 4x2 AT",
+          "Limousine Titanium 2.0 AT",
+          "Luxury",
+          "Luxury 1.5 AT",
+          "Luxury 2.2 AT",
+          "Luxury 2.2D",
+          "Luxury Executive Lounge",
+          "ML400 AMG 4Matic",
+          "Nâng cao 1.4 AT",
+          "Platinum 2.0 AT",
+          "Platinum Edition",
+          "Plus 2.0 AT",
+          "Plus AWD",
+          "Premium",
+          "Premium 1.2 CVT",
+          "Premium 1.4 AT",
+          "Premium 1.5 AT",
+          "Premium 1.6 AT",
+          "Premium 2.0 AT",
+          "Premium 2.2D 7S",
+          "Premium 2.2D 8S",
+          "Premium 2.4L HTRAC",
+          "Premium 2.5 AT",
+          "Premium AWD",
+          "Premium Exclusive 2.0 AT",
+          "Premium Sport 2.0 AT",
+          "Pro-4X 2.5 AT 4WD",
+          "R-Dynamic 2.0",
+          "R-Dynamic SE 2.0",
+          "RS",
+          "S 3 Door",
+          "S 5 Door",
+          "S400 Maybach",
+          "S400L",
+          "S450",
+          "S450 4Matic Maybach",
+          "S450L",
+          "S450L Luxury",
+          "SLX 2.0 AT",
+          "Si AT",
+          "Signature 1.6 Turbo HEV 7S",
+          "Signature 2.0G",
+          "Signature 2.2D",
+          "Speed",
+          "Sport 1.6 AT",
+          "Stormtrak 2.0L 4x4 AT",
+          "Supercharged 5.0",
+          "TXL 2.7L",
+          "Titanium 1.5 AT",
+          "Titanium 1.5L",
+          "Titanium 1.5L AT",
+          "Titanium 2.0 AT",
+          "Titanium 3.2L 4x4 AT",
+          "Titanium Black 1.5L AT",
+          "Titanium Plus 2.0L 4x4 AT",
+          "Tiêu chuẩn",
+          "Tiêu chuẩn 1.4 AT",
+          "Tiêu chuẩn 1.5 AT",
+          "Tiêu chuẩn 2.2L",
+          "Tourer 121",
+          "Tourer 121 V2",
+          "Ultimate Bright B6 AWD",
+          "V 2.5 AT 4WD",
+          "V250 Luxury",
+          "VL 1.0 CVT Cao cấp",
+          "VX 2.7L",
+          "VX 4.6 V8",
+          "Vogue 4.4 SDV8",
+          "Vogue LWB 3.0 I6",
+          "W12",
+          "Wildtrak 2.0L 4x4 AT",
+          "X Cao cấp 1.5 AT",
+          "XLS 2.0L 4x2 AT",
+          "XLS 2.0L 4x4 AT",
+          "XLS 2.2L 4x2 AT",
+          "XLS 2.2L 4x2 MT",
+          "sDrive20i",
+          "xDrive40i M Sport",
+          "Đặc biệt 1.5 AT"
+        ]
+      }
+    }
+  },
+  "run_id": "refit_20261112T014726_ec981a7e",
+  "schema_version": 2,
+  "scope": {
+    "condition": "used",
+    "max_seats": 9,
+    "min_seats": 4,
+    "timezone": "UTC+07:00"
+  },
+  "selected_candidate": {
+    "model": "decision_tree",
+    "name": "tree_depth_8_leaf_2",
+    "params": {
+      "max_depth": 8,
+      "max_features": null,
+      "min_samples_leaf": 2,
+      "min_samples_split": 2
+    },
+    "preprocessing": {
+      "min_category_count": 5
+    }
+  },
+  "selected_model": "decision_tree",
+  "target": "asking_price_vnd",
+  "target_scale_vnd": 1000000
+}

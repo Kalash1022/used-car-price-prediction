@@ -1,0 +1,41 @@
+{
+  "artifacts": {
+    "depth_mae.png": "a546c950af649d392a9382ccd95d9d1d6f83596d6b3d9a39f368a433f4914b1b",
+    "metrics.json": "f8b1eb1ffa4ba0c5ab11a12acc78ef924762e166236f255e21fc41524b3632d4",
+    "models/depth_11.json": "751901c42d6702875d9798ed2ab00f51bd6072075f3a0d227077d96cdc3d03bc",
+    "models/depth_13.json": "7f49b098e0a46d9790ec36faf1b96b75403cf7c72dfcff955689b6302b0cd1b9",
+    "models/depth_15.json": "734e4a232bed477ff93ec6d418f92c7766a9b017ff84fc4f980e685be5939599",
+    "models/depth_5.json": "e43b7682572ce878cab29e9175b2c2e54af91b5fa4ce2d90b2a2c49f7968e7c2",
+    "models/depth_7.json": "f693a3f6369b57098a048664f18fde370a9194dc6dd06634fee98542412cc96e",
+    "models/depth_9.json": "c4fea2b9155e5595da48c75a2d7ba373e764c4c1cb33d26c77eafc21d8dc02e3",
+    "preprocessing.json": "26917e2eea636395505faf80d824249e3c166f76933ec55323117cba272f6b0f",
+    "sample_predictions.csv": "6c630d098ba3e244e0417c1fad4f0852b9bf09c0b60234a6b9f1c3d57fab7255",
+    "validation_predictions.csv": "06f04c0f90843bce9cdb5d97312e091fa7f370da7467c14090acc5e7e1606ff5"
+  },
+  "comparison_engine_sha256": "d02c98b671df51c5aa2b2a966bc087af423920a4409f5c3bbc781312f36723cb",
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "depths": [
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+  ],
+  "numpy_version": "2.4.6",
+  "preprocessing_fit": "Train only; reproduced source bundle",
+  "script_sha256": "d02c98b671df51c5aa2b2a966bc087af423920a4409f5c3bbc781312f36723cb",
+  "selected_depth_by_validation_mae": 15,
+  "selection_caveat": "Validation has prior exposure and was used to select depths; evaluate the fixed final model on fresh independent data.",
+  "source_model_sha256": "97a9c8c7e2ce0aa0c9add6bcc7fc2fd013398ad911d7ed0898412a4f29bf25ff",
+  "source_run": "20261211T154918_44c9e632",
+  "source_split_sha256": "7409498c1dde61885ab010d7fc826ca19f286a6394f5338d580ac5abe1d499c7",
+  "test_previously_exposed_as_development": true,
+  "test_samples_reserved": 2371,
+  "train_samples": 32564,
+  "usage_id": "usage-2c892337d07702bd",
+  "uses_test_targets_or_predictions": false,
+  "validation_samples": 4496,
+  "wrapper_script_sha256": "5c1b0eb61f301c6794e4ba4258c127f0fd1507dae80395d495ec710a13a1537c"
+}

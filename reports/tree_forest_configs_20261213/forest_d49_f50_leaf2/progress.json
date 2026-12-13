@@ -1,0 +1,11 @@
+{
+  "completed_trees": 6,
+  "config": "forest_d49_f50_leaf2",
+  "elapsed_seconds": 253.0417453,
+  "latest_mae_million": 103.54340476093981,
+  "mae_million": 103.5434047609398,
+  "selected": "6",
+  "status": "complete",
+  "train_samples": 32564,
+  "validation_samples": 4496
+}

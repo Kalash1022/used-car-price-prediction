@@ -1,0 +1,30 @@
+{
+  "validation": {
+    "linear_regression": {
+      "overall": {
+        "mae_million_vnd": 263.5368871322374,
+        "mae_vnd": 263536887.1322374,
+        "mse_vnd2": 1.1150693169059447e+18,
+        "n_samples": 4496,
+        "nonpositive_predictions": 305,
+        "r2": 0.4215984981005937,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1055.9684260932922,
+        "rmse_vnd": 1055968426.0932922
+      }
+    },
+    "ridge_regression": {
+      "overall": {
+        "mae_million_vnd": 330.3419644190445,
+        "mae_vnd": 330341964.4190445,
+        "mse_vnd2": 1.191479860353372e+18,
+        "n_samples": 4496,
+        "nonpositive_predictions": 307,
+        "r2": 0.3819633180979951,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1091.5492935975783,
+        "rmse_vnd": 1091549293.5975783
+      }
+    }
+  }
+}

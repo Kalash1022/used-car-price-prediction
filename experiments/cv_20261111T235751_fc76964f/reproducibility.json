@@ -1,0 +1,33 @@
+{
+  "audit_id": "audit_20261111T235637_4a008407",
+  "audit_summary": {
+    "automatically_corrected_samples": 0,
+    "flagged_samples": 35,
+    "html_status": {
+      "matches": 35
+    },
+    "needs_manual_review": 35,
+    "raw_status": {
+      "matches": 35
+    },
+    "zero_mileage_samples": 27
+  },
+  "current_source_hash_matches_repeated_cv": true,
+  "first_cv_id": "cv_20261111T235241_fede9717",
+  "fold_models_identical": 45,
+  "fold_plan_equal": true,
+  "identical_artifacts_excluding_report": 49,
+  "metrics_oof_equal": true,
+  "original_example_prediction_unchanged_vnd": 496038098,
+  "repeated_cv_id": "cv_20261111T235751_fc76964f",
+  "source_model_unchanged": true,
+  "source_test_evaluation_count": 1,
+  "verified_predictions": {
+    "cv_id": "cv_20261111T235751_fc76964f",
+    "development_samples": 436,
+    "excluded_test_samples": 77,
+    "fold_models_verified": 45,
+    "oof_rows_verified": 3924,
+    "test_evaluated": false
+  }
+}

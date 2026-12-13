@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "depth_mae.png": "35f0e66914d9502b94a531c5015d5d385a29a40cf1733dfe18dac57d3c3c7d5f",
+    "metrics.json": "c9aa15f4094914809d95ac033cef6a57fe188a3a90dfaf40fd5f2b8c053edba8",
+    "models/depth_10.json": "c6e4895968fb18ee2af684f6c9f91dde89c3e23421d8755b5597683986428dde",
+    "models/depth_12.json": "b1eedcfd75b6f08f620430829c4d877c14bbf4295294c07742b747ab434e0ec7",
+    "models/depth_4.json": "4aa47a76227b75360f188c0f3f9c4896b63ae2ada03855840c5b2364f20f4177",
+    "models/depth_6.json": "45446e8df259ccd3c13e1c20d09b9be070db7b9e1b33bafdbadfb8264627867b",
+    "models/depth_8.json": "772dd863c79bfc9ce2e9f800aaa7ccb98085c5a4eaf52a473c45f20aabbdadf1",
+    "preprocessing.json": "26917e2eea636395505faf80d824249e3c166f76933ec55323117cba272f6b0f",
+    "sample_predictions.csv": "d71ba3acd379363889f49606dd8e39512f0e278ca3247477f1c86395cb78e0ad",
+    "validation_predictions.csv": "d8751e32f5e745b2682fbb4069e8ae1bd917a03166ce514325215e242f50019f"
+  },
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "depths": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "numpy_version": "2.4.6",
+  "preprocessing_fit": "Train only; reproduced source bundle",
+  "script_sha256": "d02c98b671df51c5aa2b2a966bc087af423920a4409f5c3bbc781312f36723cb",
+  "selected_depth_by_validation_mae": 12,
+  "selection_caveat": "Validation has prior exposure and was used to select depths; evaluate the fixed final model on fresh independent data.",
+  "source_model_sha256": "97a9c8c7e2ce0aa0c9add6bcc7fc2fd013398ad911d7ed0898412a4f29bf25ff",
+  "source_run": "20261211T154918_44c9e632",
+  "source_split_sha256": "7409498c1dde61885ab010d7fc826ca19f286a6394f5338d580ac5abe1d499c7",
+  "test_previously_exposed_as_development": true,
+  "test_samples_reserved": 2371,
+  "train_samples": 32564,
+  "usage_id": "usage-2c892337d07702bd",
+  "uses_test_targets_or_predictions": false,
+  "validation_samples": 4496
+}

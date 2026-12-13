@@ -1,0 +1,114 @@
+{
+  "observed_at": "2026-11-23T21:38:53.284268+07:00",
+  "source_root": "D:\\DATA\\data",
+  "database_sha256": "47ccee6638f31d78e081bc643d179e4f5d766c44e88d60f8a947bb58736a4712",
+  "snapshots": [
+    {
+      "file": "chotot_20261123_141927_569256_e338c1.csv",
+      "rows": 90,
+      "unique_listing_ids": 90,
+      "sha256": "ba0b27991453931cae279e235e4e0f09e2aac28efaf5f65a73e8601582b5b6f4",
+      "matches_ml_copy": true
+    },
+    {
+      "file": "chotot_20261123_194410_641025_3c6aee.csv",
+      "rows": 242,
+      "unique_listing_ids": 242,
+      "sha256": "428ded93cf871c1904d92446a9ea0d78a209439acf64ed84881edffe0f7ab912",
+      "matches_ml_copy": true
+    },
+    {
+      "file": "chotot_20261123_195539_270279_f04ffb.csv",
+      "rows": 243,
+      "unique_listing_ids": 243,
+      "sha256": "5a0f6338868142511f1ebaa38216b29457ecf664ba402b82e09fb7a8b1d3f3fc",
+      "matches_ml_copy": true
+    }
+  ],
+  "csv_observations": 575,
+  "csv_unique_listing_ids": 343,
+  "sqlite_counts": {
+    "observations": 575,
+    "unique_listings": 343
+  },
+  "runs": [
+    {
+      "run_id": "20261123_141927_569256_e338c1",
+      "status": "paused",
+      "settings": {
+        "delay": 2.0,
+        "timeout": 15.0,
+        "retries": 3,
+        "backoff": 1.0,
+        "max_pages": 100,
+        "max_depth": 3,
+        "max_urls": 10000,
+        "max_bytes": 5000000,
+        "export_every": 25,
+        "user_agent": "CarCrawler/0.1"
+      },
+      "urls_by_status": {
+        "done": 100,
+        "pending": 104
+      },
+      "items": 90
+    },
+    {
+      "run_id": "20261123_194410_641025_3c6aee",
+      "status": "complete",
+      "settings": {
+        "delay": 2.0,
+        "timeout": 15.0,
+        "retries": 3,
+        "backoff": 1.0,
+        "max_pages": 500,
+        "max_depth": 3,
+        "max_urls": 10000,
+        "max_bytes": 5000000,
+        "export_every": 25,
+        "user_agent": "CarCrawler/0.1"
+      },
+      "urls_by_status": {
+        "done": 258
+      },
+      "items": 242
+    },
+    {
+      "run_id": "20261123_195539_270279_f04ffb",
+      "status": "complete",
+      "settings": {
+        "delay": 1.0,
+        "timeout": 15.0,
+        "retries": 3,
+        "backoff": 1.0,
+        "max_pages": 10000,
+        "max_depth": 3,
+        "max_urls": 10000,
+        "max_bytes": 5000000,
+        "export_every": 25,
+        "user_agent": "CarCrawler/0.1"
+      },
+      "urls_by_status": {
+        "done": 259
+      },
+      "items": 243
+    }
+  ],
+  "continuation_evidence": {
+    "run_id": "20261123_195539_270279_f04ffb",
+    "page": 15,
+    "depth": 3,
+    "max_depth": 3,
+    "links_present_in_archived_html_but_not_scheduled": [
+      16,
+      17,
+      18
+    ],
+    "scheduler_rule": "add ignores links when depth > max_depth",
+    "log_final_done_urls": 259,
+    "log_final_items": 243,
+    "settings_are_caps_not_completed_counts": true
+  },
+  "source_database_unchanged": true,
+  "new_crawl_fit_or_evaluation": false
+}

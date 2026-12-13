@@ -1,0 +1,19 @@
+{
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "metrics": {
+    "mae_million_vnd": 93.96005350208945,
+    "mae_vnd": 93960053.50208946,
+    "mse_vnd2": 5.716085839757594e+17,
+    "n_samples": 4496,
+    "nonpositive_predictions": 0,
+    "r2": 0.7034989139620819,
+    "r2_undefined_reason": null,
+    "rmse_million_vnd": 756.0480037509254,
+    "rmse_vnd": 756048003.7509254
+  },
+  "per_tree_predictions_match": true,
+  "script_sha256": "46efd407b41e4abf885a147c119ae7e66c1fa5bcb6d6ebff844b8daad1e8ccd2",
+  "selected_trees": 98,
+  "split_id": "group-3a65f6f44dbb8282",
+  "test_scored": false
+}

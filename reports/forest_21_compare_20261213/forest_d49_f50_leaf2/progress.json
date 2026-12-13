@@ -1,0 +1,12 @@
+{
+  "checkpoint_trees": 21,
+  "completed_trees": 21,
+  "config": "forest_d49_f50_leaf2",
+  "elapsed_seconds": 642.6305846,
+  "latest_mae_million": 95.46361406694177,
+  "mae_million": 95.46361406694177,
+  "selected": "21",
+  "status": "complete",
+  "train_samples": 32564,
+  "validation_samples": 4496
+}

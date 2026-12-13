@@ -1,0 +1,17 @@
+{
+  "validation": {
+    "knn": {
+      "overall": {
+        "mae_million_vnd": 110.11952057628642,
+        "mae_vnd": 110119520.57628642,
+        "mse_vnd2": 4.9851409682275795e+17,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.7414140108164857,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 706.0553071982096,
+        "rmse_vnd": 706055307.1982095
+      }
+    }
+  }
+}

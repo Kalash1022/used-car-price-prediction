@@ -1,0 +1,381 @@
+{
+  "brands": {
+    "Acura": 16,
+    "Aion": 5,
+    "Alfa Romeo": 2,
+    "Asia": 1,
+    "Aston Martin": 1,
+    "Audi": 68,
+    "BMW": 103,
+    "BYD": 16,
+    "Baic": 2,
+    "Bentley": 7,
+    "Cadillac": 1,
+    "Chery": 6,
+    "Chevrolet": 188,
+    "Chrysler": 3,
+    "Daewoo": 52,
+    "Dongfeng": 7,
+    "Fiat": 4,
+    "Ford": 614,
+    "GAC": 1,
+    "Gaz": 3,
+    "Geely": 5,
+    "Haima": 1,
+    "Haval": 1,
+    "Hãng khác": 29,
+    "Honda": 385,
+    "Hyundai": 607,
+    "Hãng khác": 1,
+    "Infiniti": 1,
+    "Isuzu": 36,
+    "Jaguar": 5,
+    "Jeep": 3,
+    "Kia": 564,
+    "Land Rover": 56,
+    "Lexus": 72,
+    "Luxgen": 1,
+    "MG": 138,
+    "MINI": 12,
+    "Maserati": 2,
+    "Mazda": 565,
+    "Mercedes Benz": 349,
+    "Mini": 3,
+    "Mitsubishi": 352,
+    "Nissan": 80,
+    "Omoda": 4,
+    "Peugeot": 98,
+    "Porsche": 42,
+    "Renault": 1,
+    "Rover": 1,
+    "SYM": 1,
+    "Skoda": 2,
+    "Smart": 2,
+    "Ssangyong": 5,
+    "Subaru": 8,
+    "Suzuki": 108,
+    "Toyota": 1043,
+    "UAZ": 1,
+    "Veam": 1,
+    "VinFast": 465,
+    "Volkswagen": 32,
+    "Volvo": 10,
+    "Zotye": 2
+  },
+  "configuration_groups": 1802,
+  "counts": {
+    "any_possible_duplicate_with_known": 2299,
+    "brand_model_year_present": 6193,
+    "brand_model_year_trim_present": 156,
+    "has_attribute_key": 5743,
+    "has_image_key": 6191,
+    "has_seat_number_in_title": 42,
+    "matching_attributes_with_known": 2299,
+    "missing_mileage": 1,
+    "missing_model": 1,
+    "missing_origin": 272,
+    "missing_trim": 6038,
+    "records": 6194,
+    "shared_image_with_known": 0,
+    "source_bonbanh": 1,
+    "source_chotot": 5655,
+    "source_oto": 538,
+    "title_mentions_4_to_9": 37,
+    "title_mentions_outside_4_to_9": 5
+  },
+  "known_identity_indexed": 48682,
+  "ledger": "usage-2c892337d07702bd",
+  "local_dataset_ids": [
+    "used-cars-v1-019b04580b1a0a09",
+    "used-cars-v1-0343e65393da1f9d",
+    "used-cars-v1-12e09571ff2a2684",
+    "used-cars-v1-293c9ecef7348076",
+    "used-cars-v1-2c8a85d4fedea92d",
+    "used-cars-v1-516ac1b464ab4de2",
+    "used-cars-v1-5f38d9e5230187dc",
+    "used-cars-v1-7fa7fb799a1e8a8d",
+    "used-cars-v1-8e5dac1d87ddfa8e",
+    "used-cars-v1-8fceea5b9dad8374",
+    "used-cars-v1-9185d080c06a4cb9",
+    "used-cars-v1-93934f6496a9f9a6",
+    "used-cars-v1-abee70aeb52c9148",
+    "used-cars-v1-babcd287eed6c509",
+    "used-cars-v1-c667dd5ed1352f0c",
+    "used-cars-v1-cc78bc139879d519",
+    "used-cars-v1-d32964828a363617",
+    "used-cars-v1-d35c47b5b4f3a7ac",
+    "used-cars-v1-d803ce41bc150544",
+    "used-cars-v1-d9a04e742f3b0dc5",
+    "used-cars-v1-dec485021d010071",
+    "used-cars-v1-e2136ec181400003",
+    "used-cars-v1-f96ef7af12f13402"
+  ],
+  "records": 6194,
+  "restrictions": [
+    "Price fields were not used for selection or exported; titles and linked pages may mention prices.",
+    "Title seat hints are unverified; no seat values assigned.",
+    "Shared images or equal attributes are potential duplicates, not confirmed identity.",
+    "The attribute key omits seats and uploader, and may generate many false matches.",
+    "Not matching these keys does not prove independence or absence of reposts.",
+    "Descriptions, other images and unrecorded activity were not checked."
+  ],
+  "seat_numbers_in_title": {
+    "16": 1,
+    "19": 1,
+    "29": 1,
+    "3": 2,
+    "4": 2,
+    "5": 28,
+    "7": 5,
+    "8": 2
+  },
+  "source_dataset": "used-cars-v1-cefc90b244c173b6",
+  "source_excluded_sha256": "da8b488b73f0c45eaef6f19fc2ba6fa16b6c5962ba9a5441a133f187843797a8",
+  "source_observations_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "top_models": [
+    {
+      "brand": "Ford",
+      "count": 225,
+      "model": "Ranger"
+    },
+    {
+      "brand": "Toyota",
+      "count": 185,
+      "model": "Vios"
+    },
+    {
+      "brand": "Mazda",
+      "count": 182,
+      "model": "3"
+    },
+    {
+      "brand": "Toyota",
+      "count": 170,
+      "model": "Innova"
+    },
+    {
+      "brand": "Mazda",
+      "count": 162,
+      "model": "CX 5"
+    },
+    {
+      "brand": "Hyundai",
+      "count": 154,
+      "model": "Grand i10"
+    },
+    {
+      "brand": "Toyota",
+      "count": 150,
+      "model": "Fortuner"
+    },
+    {
+      "brand": "Kia",
+      "count": 144,
+      "model": "Morning"
+    },
+    {
+      "brand": "Toyota",
+      "count": 122,
+      "model": "Camry"
+    },
+    {
+      "brand": "Hyundai",
+      "count": 112,
+      "model": "Accent"
+    },
+    {
+      "brand": "Mitsubishi",
+      "count": 111,
+      "model": "Xpander"
+    },
+    {
+      "brand": "VinFast",
+      "count": 108,
+      "model": "VF3"
+    },
+    {
+      "brand": "Honda",
+      "count": 96,
+      "model": "City"
+    },
+    {
+      "brand": "Ford",
+      "count": 92,
+      "model": "Everest"
+    },
+    {
+      "brand": "Mercedes Benz",
+      "count": 91,
+      "model": "C Class"
+    },
+    {
+      "brand": "Honda",
+      "count": 88,
+      "model": "Civic"
+    },
+    {
+      "brand": "Hyundai",
+      "count": 87,
+      "model": "Santa Fe"
+    },
+    {
+      "brand": "VinFast",
+      "count": 82,
+      "model": "Fadil"
+    },
+    {
+      "brand": "Honda",
+      "count": 74,
+      "model": "CR V"
+    },
+    {
+      "brand": "Hyundai",
+      "count": 72,
+      "model": "Tucson"
+    },
+    {
+      "brand": "Kia",
+      "count": 71,
+      "model": "Cerato"
+    },
+    {
+      "brand": "VinFast",
+      "count": 66,
+      "model": "Lux A2.0"
+    },
+    {
+      "brand": "Toyota",
+      "count": 63,
+      "model": "Corolla Altis"
+    },
+    {
+      "brand": "Mercedes Benz",
+      "count": 63,
+      "model": "E Class"
+    },
+    {
+      "brand": "Toyota",
+      "count": 62,
+      "model": "Veloz Cross"
+    },
+    {
+      "brand": "Ford",
+      "count": 60,
+      "model": "EcoSport"
+    },
+    {
+      "brand": "Honda",
+      "count": 60,
+      "model": "HR-V"
+    },
+    {
+      "brand": "Mitsubishi",
+      "count": 57,
+      "model": "Triton"
+    },
+    {
+      "brand": "MG",
+      "count": 54,
+      "model": "MG5"
+    },
+    {
+      "brand": "Mitsubishi",
+      "count": 54,
+      "model": "Attrage"
+    },
+    {
+      "brand": "Kia",
+      "count": 54,
+      "model": "Carnival"
+    },
+    {
+      "brand": "Ford",
+      "count": 51,
+      "model": "Transit"
+    },
+    {
+      "brand": "Chevrolet",
+      "count": 49,
+      "model": "Cruze"
+    },
+    {
+      "brand": "Mercedes Benz",
+      "count": 48,
+      "model": "GLC"
+    },
+    {
+      "brand": "Mazda",
+      "count": 47,
+      "model": "CX 8"
+    },
+    {
+      "brand": "Land Rover",
+      "count": 46,
+      "model": "Range Rover"
+    },
+    {
+      "brand": "Kia",
+      "count": 43,
+      "model": "Sedona"
+    },
+    {
+      "brand": "Ford",
+      "count": 42,
+      "model": "Dòng khác"
+    },
+    {
+      "brand": "Mazda",
+      "count": 42,
+      "model": "2"
+    },
+    {
+      "brand": "VinFast",
+      "count": 41,
+      "model": "VF8"
+    }
+  ],
+  "years": {
+    "1983": 1,
+    "1986": 1,
+    "1987": 2,
+    "1988": 2,
+    "1989": 2,
+    "1990": 2,
+    "1991": 1,
+    "1992": 5,
+    "1993": 5,
+    "1994": 3,
+    "1995": 5,
+    "1996": 3,
+    "1997": 2,
+    "1998": 7,
+    "1999": 6,
+    "2000": 12,
+    "2001": 11,
+    "2002": 19,
+    "2003": 35,
+    "2004": 62,
+    "2005": 57,
+    "2006": 39,
+    "2007": 97,
+    "2008": 92,
+    "2009": 147,
+    "2010": 115,
+    "2011": 116,
+    "2012": 87,
+    "2013": 88,
+    "2014": 169,
+    "2015": 220,
+    "2016": 304,
+    "2017": 252,
+    "2018": 427,
+    "2019": 516,
+    "2020": 373,
+    "2021": 500,
+    "2022": 618,
+    "2023": 462,
+    "2024": 637,
+    "2025": 571,
+    "2026": 121
+  }
+}

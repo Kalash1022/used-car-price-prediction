@@ -1,0 +1,8 @@
+{
+  "actual_depth": 70,
+  "best_depth": 55,
+  "mae_million": 107.38083762861115,
+  "status": "complete",
+  "train_samples": 32564,
+  "validation_samples": 4496
+}

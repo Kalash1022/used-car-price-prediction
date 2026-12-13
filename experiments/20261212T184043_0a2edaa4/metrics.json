@@ -1,0 +1,17 @@
+{
+  "validation": {
+    "decision_tree": {
+      "overall": {
+        "mae_million_vnd": 107.72319538330315,
+        "mae_vnd": 107723195.38330315,
+        "mse_vnd2": 6.375659332845902e+17,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.6692859468190271,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 798.4772590904454,
+        "rmse_vnd": 798477259.0904454
+      }
+    }
+  }
+}

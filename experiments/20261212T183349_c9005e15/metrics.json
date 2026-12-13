@@ -1,0 +1,17 @@
+{
+  "validation": {
+    "random_forest": {
+      "overall": {
+        "mae_million_vnd": 98.70810928217186,
+        "mae_vnd": 98708109.28217186,
+        "mse_vnd2": 4.9762939074361126e+17,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.7418729197983398,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 705.4285156864664,
+        "rmse_vnd": 705428515.6864665
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "run_id": "refit_20261112T014726_ec981a7e",
+  "holdout_id": "holdout_20261112T015107_ae2f3637",
+  "selected_model": "decision_tree",
+  "n_samples": 100,
+  "scores": {
+    "decision_tree": {
+      "mae_million_vnd": 268.2651027358308,
+      "mae_vnd": 268265102.7358308,
+      "mse_vnd2": 2.0733867372917542e+17,
+      "n_samples": 100,
+      "nonpositive_predictions": 0,
+      "r2": 0.7794291788428047,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 455.34456593790094,
+      "rmse_vnd": 455344565.93790096
+    },
+    "global_median": {
+      "mae_million_vnd": 614.73,
+      "mae_vnd": 614730000.0,
+      "mse_vnd2": 1.0232244699999999e+18,
+      "n_samples": 100,
+      "nonpositive_predictions": 0,
+      "r2": -0.08852563545783743,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 1011.5455847365456,
+      "rmse_vnd": 1011545584.7365456
+    },
+    "grouped_median": {
+      "mae_million_vnd": 551.07,
+      "mae_vnd": 551070000.0,
+      "mse_vnd2": 8.21125095e+17,
+      "n_samples": 100,
+      "nonpositive_predictions": 0,
+      "r2": 0.1264715201491885,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 906.1595306567161,
+      "rmse_vnd": 906159530.6567161
+    }
+  },
+  "original_evaluated_at": "2026-11-12T01:51:30.942884+00:00",
+  "verification_date_local": "2026-11-21",
+  "hashes": {
+    "model": "8b34352273fc82ce5fa2240d7c5e5bc063c8850e75c38d0324ce3f0a954396f3",
+    "frozen_result": "f02eb5771e43ad9e8e60c287908b4b278020f3d3a0f1e2a25122c06f16429d0c"
+  },
+  "model_and_result_unchanged": true,
+  "evaluation_mode": "verified_existing_frozen_result"
+}

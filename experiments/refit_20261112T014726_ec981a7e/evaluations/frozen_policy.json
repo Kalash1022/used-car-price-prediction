@@ -1,0 +1,23 @@
+{
+  "cv_id": "cv_20261111T235751_fc76964f",
+  "holdout_id": "holdout_20261112T015107_ae2f3637",
+  "holdout_manifest_sha256": "ba1eee4cb73affe8880cf39d73589fdeed2a174a3f3824e76fadc457bae91bd3",
+  "holdout_policy_fingerprint": "3bb631d1d08edadfbb69ac9db05f9b71fb83d6068a7911be6e122788526ba39e",
+  "model_sha256": "8b34352273fc82ce5fa2240d7c5e5bc063c8850e75c38d0324ce3f0a954396f3",
+  "reselect_after_test": false,
+  "run_id": "refit_20261112T014726_ec981a7e",
+  "selected_candidate": {
+    "model": "decision_tree",
+    "name": "tree_depth_8_leaf_2",
+    "params": {
+      "max_depth": 8,
+      "max_features": null,
+      "min_samples_leaf": 2,
+      "min_samples_split": 2
+    },
+    "preprocessing": {
+      "min_category_count": 5
+    }
+  },
+  "selected_model": "decision_tree"
+}

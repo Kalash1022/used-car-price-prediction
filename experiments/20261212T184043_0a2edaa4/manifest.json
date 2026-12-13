@@ -1,0 +1,52 @@
+{
+  "config": {
+    "decision_tree": {
+      "max_depth": 49,
+      "max_features": null,
+      "min_impurity_decrease": 25.0,
+      "min_samples_leaf": 2,
+      "min_samples_split": 2,
+      "seed": 42
+    }
+  },
+  "created_at": "2026-12-12T18:40:43.958439+00:00",
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "feature_count": 359,
+  "model_sha256": "7dd1a35a2a3500bc37e1726158e10e1a6a775cf9b62310df7fcd74c0a0f34af7",
+  "partition_sizes": {
+    "test": 2371,
+    "train": 32564,
+    "validation": 4496
+  },
+  "preprocessing_fit_partition": "train",
+  "run_id": "20261212T184043_0a2edaa4",
+  "schema_version": 1,
+  "script_sha256": "5432b92a130510606b81acccca8b32c54d3de4e823cb14b96ce1e671707f7f75",
+  "selected_model": "decision_tree",
+  "selection_metric": "validation_mae_vnd",
+  "selection_report_sha256": "be18bce70b95c93c77db5af133355b3820afb363b666f749b8c3ca530f58ab0b",
+  "small_dataset_run": false,
+  "source_run_id": "20261211T154918_44c9e632",
+  "source_sha256": "a33ecbfc3ba5eec46b2d68e0f5aeae8d7c37b309b179093b31bcfbd0841a41c0",
+  "split_id": "group-3a65f6f44dbb8282",
+  "split_sha256": "7409498c1dde61885ab010d7fc826ca19f286a6394f5338d580ac5abe1d499c7",
+  "test_evaluated": false,
+  "test_note": "Validation reused; source and reserved Test not scored",
+  "usage_id_before_publishing": "usage-04996f6fc18f7742",
+  "validation_scores": {
+    "decision_tree": {
+      "overall": {
+        "mae_million_vnd": 107.72319538330315,
+        "mae_vnd": 107723195.38330315,
+        "mse_vnd2": 6.375659332845902e+17,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.6692859468190271,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 798.4772590904454,
+        "rmse_vnd": 798477259.0904454
+      }
+    }
+  }
+}

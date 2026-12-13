@@ -1,0 +1,117 @@
+{
+  "candidates": [
+    {
+      "model": "global_median",
+      "name": "global_median",
+      "params": {},
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "grouped_median",
+      "name": "grouped_median",
+      "params": {
+        "min_group_size": 20
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "linear_regression",
+      "name": "linear_ridge_0",
+      "params": {
+        "learning_rate": 0.03,
+        "max_iterations": 10000,
+        "ridge": 0.0,
+        "tolerance": 1e-06
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "linear_regression",
+      "name": "linear_ridge_0p01",
+      "params": {
+        "learning_rate": 0.03,
+        "max_iterations": 10000,
+        "ridge": 0.01,
+        "tolerance": 1e-06
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "decision_tree",
+      "name": "tree_depth_6_leaf_5",
+      "params": {
+        "max_depth": 6,
+        "max_features": null,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "decision_tree",
+      "name": "tree_depth_8_leaf_2",
+      "params": {
+        "max_depth": 8,
+        "max_features": null,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "random_forest",
+      "name": "forest_depth_6_leaf_3",
+      "params": {
+        "max_depth": 6,
+        "max_features": "sqrt",
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "n_estimators": 100
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "random_forest",
+      "name": "forest_depth_10_leaf_2",
+      "params": {
+        "max_depth": 10,
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "n_estimators": 100
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "random_forest",
+      "name": "forest_depth_10_leaf_1",
+      "params": {
+        "max_depth": 10,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 100
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    }
+  ],
+  "schema_version": 1
+}

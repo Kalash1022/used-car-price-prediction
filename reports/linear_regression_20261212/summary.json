@@ -1,0 +1,46 @@
+{
+  "caveat": "Validation has been used for model selection. Retrospective Test is not independent.",
+  "converged": false,
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "final_loss": 560928.3531433889,
+  "initial_loss": 1121505.494799989,
+  "iterations": 500,
+  "parameters": {
+    "learning_rate": 0.03,
+    "max_iterations": 500,
+    "ridge": 0.01,
+    "tolerance": 1e-06
+  },
+  "preprocessing_fit": "train only; matches source run",
+  "reference_predictions_match": true,
+  "saved_model_predictions_match": true,
+  "source_run": "20261211T154918_44c9e632",
+  "test_samples_not_scored": 2371,
+  "train": {
+    "mae_million_vnd": 369.44274720931435,
+    "mae_vnd": 369442747.20931435,
+    "mse_vnd2": 5.42803822613795e+17,
+    "n_samples": 32564,
+    "nonpositive_predictions": 2666,
+    "r2": 0.5160043128361138,
+    "r2_undefined_reason": null,
+    "rmse_million_vnd": 736.7522124933151,
+    "rmse_vnd": 736752212.4933151
+  },
+  "train_samples": 32564,
+  "usage_id": "usage-2c892337d07702bd",
+  "validation": {
+    "mae_million_vnd": 366.4030807919644,
+    "mae_vnd": 366403080.7919644,
+    "mse_vnd2": 1.2378252529704883e+18,
+    "n_samples": 4496,
+    "nonpositive_predictions": 342,
+    "r2": 0.3579233375430294,
+    "r2_undefined_reason": null,
+    "rmse_million_vnd": 1112.5759537984309,
+    "rmse_vnd": 1112575953.798431
+  },
+  "validation_nonpositive_predictions": 342,
+  "validation_samples": 4496
+}

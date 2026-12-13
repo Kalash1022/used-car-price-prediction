@@ -1,0 +1,211 @@
+{
+  "checks": {
+    "csv_hashes_match_before_fit_exports": true,
+    "historical_model_and_test_unchanged": true,
+    "preprocessing_matches_train_only_fit": true,
+    "test_evaluation_files": 1,
+    "test_rescored_by_this_report": false
+  },
+  "dataset_id": "used-cars-v1-babcd287eed6c509",
+  "historical_sha256": {
+    "experiments\\refit_20261112T014726_ec981a7e\\evaluations\\independent_test.json": "f02eb5771e43ad9e8e60c287908b4b278020f3d3a0f1e2a25122c06f16429d0c",
+    "saved_models\\refit_20261112T014726_ec981a7e\\bundle.json": "8b34352273fc82ce5fa2240d7c5e5bc063c8850e75c38d0324ce3f0a954396f3"
+  },
+  "linear_converged": false,
+  "linear_iterations": 10000,
+  "metrics": {
+    "decision_tree": {
+      "test": {
+        "mae_million_vnd": 265.8693874842639,
+        "mae_vnd": 265869387.48426387,
+        "mse_vnd2": 2.282086363998454e+17,
+        "n_samples": 110,
+        "nonpositive_predictions": 0,
+        "r2": 0.24380029160145056,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 477.7118759250658,
+        "rmse_vnd": 477711875.92506576
+      },
+      "validation": {
+        "mae_million_vnd": 519.1081024731258,
+        "mae_vnd": 519108102.4731258,
+        "mse_vnd2": 9.145957932103136e+17,
+        "n_samples": 109,
+        "nonpositive_predictions": 0,
+        "r2": 0.5473448792998759,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 956.345017872898,
+        "rmse_vnd": 956345017.872898
+      }
+    },
+    "global_median": {
+      "test": {
+        "mae_million_vnd": 342.02272727272725,
+        "mae_vnd": 342022727.27272725,
+        "mse_vnd2": 3.020350659090909e+17,
+        "n_samples": 110,
+        "nonpositive_predictions": 0,
+        "r2": -0.000833414412996003,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 549.5771701127067,
+        "rmse_vnd": 549577170.1127067
+      },
+      "validation": {
+        "mae_million_vnd": 867.3761467889908,
+        "mae_vnd": 867376146.7889909,
+        "mse_vnd2": 2.4785568623853215e+18,
+        "n_samples": 109,
+        "nonpositive_predictions": 0,
+        "r2": -0.226696497003412,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1574.3433114747627,
+        "rmse_vnd": 1574343311.4747627
+      }
+    },
+    "grouped_median": {
+      "test": {
+        "mae_million_vnd": 354.24545454545455,
+        "mae_vnd": 354245454.54545456,
+        "mse_vnd2": 3.21051e+17,
+        "n_samples": 110,
+        "nonpositive_predictions": 0,
+        "r2": -0.06384524447045492,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 566.6136249685495,
+        "rmse_vnd": 566613624.9685495
+      },
+      "validation": {
+        "mae_million_vnd": 732.8119266055046,
+        "mae_vnd": 732811926.6055046,
+        "mse_vnd2": 1.9637189655963302e+18,
+        "n_samples": 109,
+        "nonpositive_predictions": 0,
+        "r2": 0.028108972300151414,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1401.32757255266,
+        "rmse_vnd": 1401327572.55266
+      }
+    },
+    "linear_regression": {
+      "test": {
+        "mae_million_vnd": 487.69496515328206,
+        "mae_vnd": 487694965.15328205,
+        "mse_vnd2": 4.816378089419037e+17,
+        "n_samples": 110,
+        "nonpositive_predictions": 23,
+        "r2": -0.5959710220494991,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 694.0013032710411,
+        "rmse_vnd": 694001303.2710412
+      },
+      "validation": {
+        "mae_million_vnd": 478.43494426449786,
+        "mae_vnd": 478434944.2644979,
+        "mse_vnd2": 5.932102441103599e+17,
+        "n_samples": 109,
+        "nonpositive_predictions": 13,
+        "r2": 0.7064061997204285,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 770.2014308675101,
+        "rmse_vnd": 770201430.8675101
+      }
+    },
+    "random_forest": {
+      "test": {
+        "mae_million_vnd": 285.85610601861976,
+        "mae_vnd": 285856106.0186198,
+        "mse_vnd2": 2.3104159237783446e+17,
+        "n_samples": 110,
+        "nonpositive_predictions": 0,
+        "r2": 0.23441291468944025,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 480.6678607706516,
+        "rmse_vnd": 480667860.7706516
+      },
+      "validation": {
+        "mae_million_vnd": 415.38230023954384,
+        "mae_vnd": 415382300.23954386,
+        "mse_vnd2": 5.4751953402039475e+17,
+        "n_samples": 109,
+        "nonpositive_predictions": 0,
+        "r2": 0.7290196143503509,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 739.9456290974323,
+        "rmse_vnd": 739945629.0974323
+      }
+    }
+  },
+  "model_sha256": "80923ffe69d5beb01b5fa126506103b819a20e4f82a0aed2b71e3e8c7e439bb3",
+  "purposes": {
+    "candidate_pairs": 9,
+    "checks": {
+      "decision_targets_used": false,
+      "historical_test_in_development": 0,
+      "partition_group_overlap": 0,
+      "test_chotot_only": true
+    },
+    "csv_folder": "partitions\\group-35b06d21daeb4ade",
+    "csv_sha256": {
+      "excluded.csv": "18caba870c81eddbd7a156fce2c9eab1096b406937b55d6e38d45bb76cc4a244",
+      "historical_evaluation.csv": "bfc5e91240f5f8be6517cd3090213311236f291b1bf554cf35b8230f7c3ba690",
+      "quarantine.csv": "ca3b4b0a67692dd23a282c379a7707ab30cc8ec0fee4c9a057af1412ac4e8886",
+      "test.csv": "e5e318453e92ab1f9051942f2847d827f1f667825f9b1e836a96c54524fdec7c",
+      "train.csv": "fe62c932aa08b80a6054d77b40f5e9f9ffa6c945fda4f8f0da2a29dea0d5db6e",
+      "validation.csv": "a94b055226fb446bb3cc7c0024610220029915c172928b59b98f1381cd994664"
+    },
+    "dataset_id": "used-cars-v1-babcd287eed6c509",
+    "eligible_after_quality": 730,
+    "excluded_raw_observations": 607,
+    "historical_evaluation": 177,
+    "parent_accepted": 991,
+    "parent_dataset_id": "used-cars-v1-516ac1b464ab4de2",
+    "partitions": {
+      "test": {
+        "by_source": {
+          "chotot": 110
+        },
+        "rows": 110
+      },
+      "train": {
+        "by_source": {
+          "bonbanh": 404,
+          "chotot": 107
+        },
+        "rows": 511
+      },
+      "validation": {
+        "by_source": {
+          "bonbanh": 91,
+          "chotot": 18
+        },
+        "rows": 109
+      }
+    },
+    "policy_path": "partitions\\chotot-policy-67e5a19953e93838.json",
+    "quarantine": 84,
+    "quarantine_reason_counts": {
+      "older_vehicle_low_mileage_needs_confirmation": 58,
+      "previous_unresolved_duplicate_candidate": 3,
+      "source_year_2025_but_title_2026": 1,
+      "title_miles_but_mileage_unit_unconfirmed": 5,
+      "unknown_model_family": 8,
+      "unresolved_duplicate_candidate": 14
+    },
+    "split_id": "group-35b06d21daeb4ade",
+    "usage_id": "usage-2258f27cc67b6b06"
+  },
+  "run_id": "20261123T135027_24cfd1c2",
+  "seat_review_csv_sha256": {
+    "seats_supplemented.csv": "84c3eab8cc4fe4e200becac7e6a32f366bbba0fdc2d3770a0cdc22bf1244130d",
+    "seats_unresolved.csv": "cb6aacae47b578d2342622d2074b4935063611032c27fd38e02ae708f3c92b4f"
+  },
+  "seat_supplement_methods": {
+    "listing_description": 6,
+    "manufacturer_reference": 17
+  },
+  "seat_supplements_unresolved": 28,
+  "selected_model": "random_forest",
+  "split_id": "group-35b06d21daeb4ade",
+  "test_result_path": "experiments/20261123T135027_24cfd1c2/evaluations/test_20261123T135053131003.json",
+  "test_result_sha256": "7ab5568fd46bbff2a06a51815ae8386cefc09e84cfe2cb3a4359958d2c281ba0"
+}

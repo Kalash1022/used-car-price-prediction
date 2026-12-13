@@ -1,0 +1,144 @@
+{
+  "checks": {
+    "development_disjoint_from_historical_tests": true,
+    "original_partitions_disjoint": true,
+    "refit_equals_train_plus_validation": true,
+    "source_artifact_hashes_verified": true
+  },
+  "counts": {
+    "clean": 719,
+    "development": 436,
+    "excluded": 304,
+    "independent_test": 100,
+    "initial": 513,
+    "other_groups": 106,
+    "raw_observations": 1023,
+    "test": 77,
+    "train": 359,
+    "validation": 77
+  },
+  "files": {
+    "DATA_SCHEMA.txt": {
+      "bytes": 9447,
+      "sha256": "0a3dcdd8d51cf2dbbe211148906d48845972e2fe335ff3fdafb115962dc9a7cd"
+    },
+    "README.txt": {
+      "bytes": 3517,
+      "sha256": "8207187a67062967197531b43019c322b47e9176cba08dcab6bfb1cdf270e40e"
+    },
+    "diagnostics/other_groups_106.csv": {
+      "bytes": 67820,
+      "purpose": "Other groups already scored in diagnostics, not a fresh Test",
+      "rows": 106,
+      "sha256": "ac04e92dcd8176264f5c64d2e91560a980da9e2c90400ce59eb596fd88cef22d"
+    },
+    "initial_split/test.csv": {
+      "bytes": 50013,
+      "purpose": "Original frozen test partition",
+      "rows": 77,
+      "sha256": "761b91f56333db83c7b724d6f924ab8e163c7b35f873197507c7746c5160c156"
+    },
+    "initial_split/train.csv": {
+      "bytes": 233764,
+      "purpose": "Original frozen train partition",
+      "rows": 359,
+      "sha256": "722444349766898d7f870508743defd9a6f110b3514184cc1cdc9fb52907ed4b"
+    },
+    "initial_split/validation.csv": {
+      "bytes": 49678,
+      "purpose": "Original frozen validation partition",
+      "rows": 77,
+      "sha256": "61426cec1dade91cb4810150d4d24a00e55abb75cd10ec6155da6a7719130ad4"
+    },
+    "metadata/cv_folds.json": {
+      "bytes": 180065,
+      "sha256": "c3e961b2fbedafe9f131b9cd9741a9142a5768127a41dcd0d7187a06b619ea8a"
+    },
+    "metadata/independent_test_manifest.json": {
+      "bytes": 1131,
+      "sha256": "ba1eee4cb73affe8880cf39d73589fdeed2a174a3f3824e76fadc457bae91bd3"
+    },
+    "metadata/independent_test_policy.json": {
+      "bytes": 1805,
+      "sha256": "bfba7cd421844020ee6a2be2d1b8c8fa934db7cb83c7d8a9ad13e5c591e4cba8"
+    },
+    "metadata/independent_test_selection.json": {
+      "bytes": 14761,
+      "sha256": "57c540ce3c7ac923dc368d8a7a210eaf5e2648f72b79f05f95c6b97a782f6885"
+    },
+    "metadata/initial_dataset_manifest.json": {
+      "bytes": 145658,
+      "sha256": "18db6bba71ca514397eeac2df8897523db976a55992b05bdd75831eab461a5aa"
+    },
+    "metadata/initial_split.json": {
+      "bytes": 38877,
+      "sha256": "08243b81fbdfde02d7cccad595ce7b88b12a3b7c52c03c38ba7b0aeaac6a9ce7"
+    },
+    "metadata/latest_dataset_manifest.json": {
+      "bytes": 199676,
+      "sha256": "5efa98ebe5e04f85193ecc7140b852fa01fae551cec1989014f83dcadd60af91"
+    },
+    "metadata/refit_training_ids.json": {
+      "bytes": 75038,
+      "sha256": "816389ffbf689e1523df66b07effff3970264c34848f9476c3db4da3331615fa"
+    },
+    "processed/bonbanh_clean_719.csv": {
+      "bytes": 465832,
+      "purpose": "Latest snapshot for coverage and all-sample diagnostics",
+      "rows": 719,
+      "sha256": "b822526633b2f25a97bc29ce2fa2e53ef2060c8a141cf8f253e1af1730ce42fa"
+    },
+    "processed/excluded_304.csv": {
+      "bytes": 194469,
+      "purpose": "Excluded raw observations, including repeated listings",
+      "rows": 304,
+      "sha256": "9a19fae3384199a2fa764c45a2b025b938103244946269ac79b5d6fe430a35d3"
+    },
+    "raw/bonbanh_20261110_232123_763260_59e0ae.csv": {
+      "bytes": 13494,
+      "purpose": "Unmodified frozen raw source snapshot",
+      "rows": 9,
+      "sha256": "6870b2b6823fd4e1e11de9bb26ae5c2c1c14871a54ea2f4992ac04ad3ba4d8ec"
+    },
+    "raw/bonbanh_20261112_010517_775899_ede5eb.csv": {
+      "bytes": 32162,
+      "purpose": "Unmodified frozen raw source snapshot",
+      "rows": 20,
+      "sha256": "e33d864ee44973d783d6af58eb05aeea119a42dfebae00a7ed35d6b7d2b3b0f5"
+    },
+    "raw/bonbanh_20261112_011153_645081_f4dfba.csv": {
+      "bytes": 276538,
+      "purpose": "Unmodified frozen raw source snapshot",
+      "rows": 170,
+      "sha256": "06fae6502a42f44fd833d54b516d79c44ead00cc27b5aa3cf6aab6699de39c75"
+    },
+    "raw/bonbanh_20261112_014050_107560_45ee9f.csv": {
+      "bytes": 1326322,
+      "purpose": "Unmodified frozen raw source snapshot",
+      "rows": 824,
+      "sha256": "5b33be90dcf74c4c6d2d95874cfdedf1f312469b4b4c5715e1dc1f4de9058112"
+    },
+    "refit/development_436.csv": {
+      "bytes": 283092,
+      "purpose": "Original Train + Validation, used for CV/refit",
+      "rows": 436,
+      "sha256": "5ac061d9012393514cb635e60ce923f4f05c64b2592f56bca90c9cbfcac0b5c4"
+    },
+    "refit/independent_test_100.csv": {
+      "bytes": 65933,
+      "purpose": "Frozen Test used for report section 3.2",
+      "rows": 100,
+      "sha256": "bbb31b80023775af8e14d2b7235f3c55562fd4e13ec96c29ffa563418ccb5c4e"
+    }
+  },
+  "holdout_id": "holdout_20261112T015107_ae2f3637",
+  "original_run": "20261111T191159_77defbee",
+  "package": "Group23_Datasets_ProgressReport",
+  "refit_run": "refit_20261112T014726_ec981a7e",
+  "schema_version": 1,
+  "scope": "Bonbanh datasets matching current progress report",
+  "source_dataset_ids": [
+    "used-cars-v1-12e09571ff2a2684",
+    "used-cars-v1-d803ce41bc150544"
+  ]
+}

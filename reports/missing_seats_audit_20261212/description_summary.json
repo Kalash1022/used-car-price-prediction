@@ -1,0 +1,22 @@
+{
+  "candidates_matched_raw": 6194,
+  "counts": {
+    "chotot_carseats_missing": 4630,
+    "chotot_carseats_other": 1025,
+    "chotot_carseats_remaining": 0,
+    "description_mentions_4_to_9": 23,
+    "description_mentions_any": 62,
+    "description_mentions_outside_4_to_9": 42,
+    "description_multiple_distinct_mentions": 7,
+    "nonempty_description": 6194,
+    "title_description_both_with_different_sets": 1
+  },
+  "limitations": [
+    "Regex detects literal digit+seat words only; not all mentions.",
+    "Description can mention a different vehicle, price or irrelevant context; no seat assigned.",
+    "Raw descriptions were not exported; linked pages can change and may contain personal data.",
+    "Cannot establish vehicle or test independence through textual mentions."
+  ],
+  "output_sha256": "230dc8cc1bcef031c6f66ea80d840db03f9761f8d57ff501a4ab43ff2e45e569",
+  "raw_sha256": "27ad5e5a76c609d3ace8ecfa5eba7a3deff1283739daf602c470cb97e4d1fe1c"
+}

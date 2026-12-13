@@ -1,0 +1,7 @@
+*.aux
+*.log
+*.out
+*.toc
+preview/
+extracted.txt
+.history/

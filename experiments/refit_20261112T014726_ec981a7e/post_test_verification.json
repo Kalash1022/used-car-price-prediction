@@ -1,0 +1,17 @@
+{
+  "development_restore_verified": {
+    "excluded_original_test_samples": 77,
+    "fit_samples_verified": 436,
+    "models_verified": 3,
+    "run_id": "refit_20261112T014726_ec981a7e",
+    "test_evaluated_by_verification": false
+  },
+  "frozen_result_sha256": "f02eb5771e43ad9e8e60c287908b4b278020f3d3a0f1e2a25122c06f16429d0c",
+  "holdout_id": "holdout_20261112T015107_ae2f3637",
+  "model_unchanged_after_test": true,
+  "original_run_test_evaluations": 1,
+  "post_test_predictions_reconstruct_frozen_metrics": true,
+  "run_id": "refit_20261112T014726_ec981a7e",
+  "source_hash_matches": true,
+  "test_replay_uses_cache_without_scoring": true
+}

@@ -1,0 +1,11 @@
+{
+  "best": {
+    "depth": 80,
+    "mae_million_vnd": 93.92497745121449,
+    "trees": 98
+  },
+  "best_depth_at_current_trees": 80,
+  "best_mae_million": 93.9412226775576,
+  "completed_trees": 100,
+  "status": "complete"
+}

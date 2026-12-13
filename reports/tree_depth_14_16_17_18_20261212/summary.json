@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "depth_mae.png": "3591ec9f58912c9d891d0bb9fd06cb78916a664ec4e05d48a9da796de0475734",
+    "metrics.json": "213215473370d8c7fa762c58d2869e3af1f0a36bb91bea10619c29b064ea00f8",
+    "models/depth_14.json": "b4726e66578d4eae163b2925dc9a3b25d4e4446a262f80ec52e5af53c27e8f77",
+    "models/depth_16.json": "ac8d0f9695ceb963b050050d6aa58fdd12017c328c7bdcef67bac5ecc66365da",
+    "models/depth_17.json": "3fc700cde36420b06b798c181b1334595e7a1e8aeac02af03871e120e9937d28",
+    "models/depth_18.json": "e659b017915102553ab0f422c1d306f3486a8908dd4de691235e2a16ab7ac7b5",
+    "preprocessing.json": "26917e2eea636395505faf80d824249e3c166f76933ec55323117cba272f6b0f",
+    "sample_predictions.csv": "4b447711c157481d5b0efdb0d5c065f959b8afcd93a8c0ab5360fda0ff0321f1",
+    "validation_predictions.csv": "4e3b9a26b26fbb5af366ba3ce49b78453fc616a4f8ef4dbfb6c2ef675db6d545"
+  },
+  "comparison_engine_sha256": "d02c98b671df51c5aa2b2a966bc087af423920a4409f5c3bbc781312f36723cb",
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "depths": [
+    14,
+    16,
+    17,
+    18
+  ],
+  "numpy_version": "2.4.6",
+  "preprocessing_fit": "Train only; reproduced source bundle",
+  "script_sha256": "d02c98b671df51c5aa2b2a966bc087af423920a4409f5c3bbc781312f36723cb",
+  "selected_depth_by_validation_mae": 18,
+  "selection_caveat": "Validation has prior exposure and was used to select depths; evaluate the fixed final model on fresh independent data.",
+  "source_model_sha256": "97a9c8c7e2ce0aa0c9add6bcc7fc2fd013398ad911d7ed0898412a4f29bf25ff",
+  "source_run": "20261211T154918_44c9e632",
+  "source_split_sha256": "7409498c1dde61885ab010d7fc826ca19f286a6394f5338d580ac5abe1d499c7",
+  "test_previously_exposed_as_development": true,
+  "test_samples_reserved": 2371,
+  "train_samples": 32564,
+  "usage_id": "usage-2c892337d07702bd",
+  "uses_test_targets_or_predictions": false,
+  "validation_samples": 4496,
+  "wrapper_script_sha256": "6be92bc425bda2258e19d765f49f148d07c18e1ece3be25e32b474da077af7ea"
+}

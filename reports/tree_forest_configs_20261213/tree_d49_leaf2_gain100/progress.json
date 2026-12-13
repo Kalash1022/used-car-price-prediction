@@ -1,0 +1,9 @@
+{
+  "completed_trees": 0,
+  "config": "tree_d49_leaf2_gain100",
+  "mae_million": 107.43634762219186,
+  "selected": "decision_tree",
+  "status": "complete",
+  "train_samples": 32564,
+  "validation_samples": 4496
+}

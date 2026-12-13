@@ -1,0 +1,131 @@
+{
+  "best_trees_on_validation": 10,
+  "caveat": "Repeated Validation; no independent generalization claim.",
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "feature_fraction": 0.5,
+  "max_trees": 10,
+  "metrics_by_trees": {
+    "1": {
+      "mae_million_vnd": 138.37024518721086,
+      "mae_vnd": 138370245.18721086,
+      "mse_vnd2": 8.087666717352668e+17,
+      "n_samples": 4496,
+      "nonpositive_predictions": 0,
+      "r2": 0.5804818135289787,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 899.314556612572,
+      "rmse_vnd": 899314556.612572
+    },
+    "10": {
+      "mae_million_vnd": 103.2980558898733,
+      "mae_vnd": 103298055.8898733,
+      "mse_vnd2": 4.859435415573898e+17,
+      "n_samples": 4496,
+      "nonpositive_predictions": 0,
+      "r2": 0.7479345274650591,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 697.096508065698,
+      "rmse_vnd": 697096508.065698
+    },
+    "2": {
+      "mae_million_vnd": 121.27857618206211,
+      "mae_vnd": 121278576.1820621,
+      "mse_vnd2": 6.95028269765175e+17,
+      "n_samples": 4496,
+      "nonpositive_predictions": 0,
+      "r2": 0.639479457465305,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 833.6835549326705,
+      "rmse_vnd": 833683554.9326705
+    },
+    "3": {
+      "mae_million_vnd": 117.4274114371691,
+      "mae_vnd": 117427411.4371691,
+      "mse_vnd2": 6.25656728391445e+17,
+      "n_samples": 4496,
+      "nonpositive_predictions": 0,
+      "r2": 0.6754634121049847,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 790.9846574943442,
+      "rmse_vnd": 790984657.4943442
+    },
+    "4": {
+      "mae_million_vnd": 113.66399124288766,
+      "mae_vnd": 113663991.24288766,
+      "mse_vnd2": 5.427358147632829e+17,
+      "n_samples": 4496,
+      "nonpositive_predictions": 0,
+      "r2": 0.7184756089740387,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 736.7060572326543,
+      "rmse_vnd": 736706057.2326543
+    },
+    "5": {
+      "mae_million_vnd": 109.47994733039637,
+      "mae_vnd": 109479947.33039637,
+      "mse_vnd2": 5.831018349676385e+17,
+      "n_samples": 4496,
+      "nonpositive_predictions": 0,
+      "r2": 0.6975372095777701,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 763.6110495321807,
+      "rmse_vnd": 763611049.5321807
+    },
+    "6": {
+      "mae_million_vnd": 105.79365276713229,
+      "mae_vnd": 105793652.76713228,
+      "mse_vnd2": 5.261331004761839e+17,
+      "n_samples": 4496,
+      "nonpositive_predictions": 0,
+      "r2": 0.727087660918855,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 725.3503294796135,
+      "rmse_vnd": 725350329.4796135
+    },
+    "7": {
+      "mae_million_vnd": 106.00813080627836,
+      "mae_vnd": 106008130.80627836,
+      "mse_vnd2": 4.964141958887838e+17,
+      "n_samples": 4496,
+      "nonpositive_predictions": 0,
+      "r2": 0.7425032577678957,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 704.5666724226912,
+      "rmse_vnd": 704566672.4226912
+    },
+    "8": {
+      "mae_million_vnd": 103.75640040276306,
+      "mae_vnd": 103756400.40276307,
+      "mse_vnd2": 4.6625510030627494e+17,
+      "n_samples": 4496,
+      "nonpositive_predictions": 0,
+      "r2": 0.7581471876262242,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 682.8287488867724,
+      "rmse_vnd": 682828748.8867724
+    },
+    "9": {
+      "mae_million_vnd": 103.58452048537856,
+      "mae_vnd": 103584520.48537856,
+      "mse_vnd2": 4.8121203029286835e+17,
+      "n_samples": 4496,
+      "nonpositive_predictions": 0,
+      "r2": 0.7503888262069945,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 693.6944790704828,
+      "rmse_vnd": 693694479.0704827
+    }
+  },
+  "min_samples_leaf": 2,
+  "script_sha256": "ea9b88d94ad0f2b8d22b07e0b70b2b9e30acc10fb123c5e58c533a7f0cdb753a",
+  "seed": 42,
+  "source_run": "20261211T154918_44c9e632",
+  "source_sha256": "a33ecbfc3ba5eec46b2d68e0f5aeae8d7c37b309b179093b31bcfbd0841a41c0",
+  "split_id": "group-3a65f6f44dbb8282",
+  "test_scored": false,
+  "train_samples": 32564,
+  "tree_depth": 32,
+  "usage_id": "usage-7ce4eaa468a8b9bc",
+  "validation_samples": 4496
+}

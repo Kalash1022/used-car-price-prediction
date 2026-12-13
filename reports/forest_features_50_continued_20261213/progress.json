@@ -1,0 +1,16 @@
+{
+  "best_trees": 21,
+  "elapsed_seconds": 433.81857740000123,
+  "last_relative_changes": [
+    0.001381918877550631,
+    0.003807822035796497,
+    0.004658098387736093
+  ],
+  "latest_validation_mae_million": 98.70810928217186,
+  "plateau": true,
+  "status": "complete",
+  "stop_reason": "validation_mae_plateau",
+  "train_samples": 32564,
+  "trees_completed": 21,
+  "validation_samples": 4496
+}

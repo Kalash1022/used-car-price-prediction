@@ -1,0 +1,158 @@
+{
+  "caveat": "Validation has been used repeatedly for development; independent Test was not scored.",
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "results": {
+    "linear_regression": {
+      "converged": false,
+      "final_loss": 397911.4097922684,
+      "initial_loss": 1121505.494799989,
+      "iterations": 10000,
+      "model_sha256": "735c778e21f390520a0cf273e11d53b337dc2645adf228d2ad311cafe6634ba9",
+      "params": {
+        "learning_rate": 0.03,
+        "max_iterations": 10000,
+        "ridge": 0.0,
+        "tolerance": 1e-06
+      },
+      "seconds": 114.44918450000114,
+      "train": {
+        "mae_million_vnd": 276.1069637556246,
+        "mae_vnd": 276106963.7556246,
+        "mse_vnd2": 3.979114097922685e+17,
+        "n_samples": 32564,
+        "nonpositive_predictions": 2348,
+        "r2": 0.6451988762986556,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 630.8021954561259,
+        "rmse_vnd": 630802195.4561259
+      },
+      "validation": {
+        "mae_million_vnd": 276.0672198072979,
+        "mae_vnd": 276067219.8072979,
+        "mse_vnd2": 1.1288219314946346e+18,
+        "n_samples": 4496,
+        "nonpositive_predictions": 299,
+        "r2": 0.4144648313298015,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1062.4603199624137,
+        "rmse_vnd": 1062460319.9624138
+      },
+      "validation_by_price": {
+        "1b_or_above": {
+          "mae_million_vnd": 666.0085147093203,
+          "mae_vnd": 666008514.7093203,
+          "mse_vnd2": 5.687253685196168e+18,
+          "n_samples": 836,
+          "nonpositive_predictions": 0,
+          "r2": 0.21903651370132893,
+          "r2_undefined_reason": null,
+          "rmse_million_vnd": 2384.7963613684433,
+          "rmse_vnd": 2384796361.3684435
+        },
+        "500m_to_under_1b": {
+          "mae_million_vnd": 176.78224939599787,
+          "mae_vnd": 176782249.39599785,
+          "mse_vnd2": 9.481321588564122e+16,
+          "n_samples": 1426,
+          "nonpositive_predictions": 1,
+          "r2": -4.324333323980731,
+          "r2_undefined_reason": null,
+          "rmse_million_vnd": 307.9175472194484,
+          "rmse_vnd": 307917547.2194484
+        },
+        "under_500m": {
+          "mae_million_vnd": 193.51997059889283,
+          "mae_vnd": 193519970.59889284,
+          "mse_vnd2": 8.300612234689218e+16,
+          "n_samples": 2234,
+          "nonpositive_predictions": 298,
+          "r2": -4.28820965671303,
+          "r2_undefined_reason": null,
+          "rmse_million_vnd": 288.10783110997204,
+          "rmse_vnd": 288107831.10997206
+        }
+      }
+    },
+    "ridge_regression": {
+      "converged": false,
+      "final_loss": 537598.4978645461,
+      "initial_loss": 1121505.494799989,
+      "iterations": 10000,
+      "model_sha256": "81b1ecc5b7da12dd8f69b9efc5cc6997bb792d41fb7f124fa162f8fb6d01f1d1",
+      "params": {
+        "learning_rate": 0.03,
+        "max_iterations": 10000,
+        "ridge": 0.01,
+        "tolerance": 1e-06
+      },
+      "seconds": 119.2679507000139,
+      "train": {
+        "mae_million_vnd": 333.07301297350404,
+        "mae_vnd": 333073012.973504,
+        "mse_vnd2": 4.8610793937196416e+17,
+        "n_samples": 32564,
+        "nonpositive_predictions": 2470,
+        "r2": 0.5665576837332773,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 697.2144142026641,
+        "rmse_vnd": 697214414.2026641
+      },
+      "validation": {
+        "mae_million_vnd": 330.36174355496104,
+        "mae_vnd": 330361743.554961,
+        "mse_vnd2": 1.191517775063419e+18,
+        "n_samples": 4496,
+        "nonpositive_predictions": 307,
+        "r2": 0.3819436512262565,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1091.5666608427628,
+        "rmse_vnd": 1091566660.8427627
+      },
+      "validation_by_price": {
+        "1b_or_above": {
+          "mae_million_vnd": 772.75780659065,
+          "mae_vnd": 772757806.5906501,
+          "mse_vnd2": 5.936489999900142e+18,
+          "n_samples": 836,
+          "nonpositive_predictions": 0,
+          "r2": 0.18481182951850372,
+          "r2_undefined_reason": null,
+          "rmse_million_vnd": 2436.4913297404,
+          "rmse_vnd": 2436491329.7404
+        },
+        "500m_to_under_1b": {
+          "mae_million_vnd": 217.32921217324218,
+          "mae_vnd": 217329212.17324218,
+          "mse_vnd2": 1.0356052722409088e+17,
+          "n_samples": 1426,
+          "nonpositive_predictions": 0,
+          "r2": -4.815547558404725,
+          "r2_undefined_reason": null,
+          "rmse_million_vnd": 321.8082149729725,
+          "rmse_vnd": 321808214.9729725
+        },
+        "under_500m": {
+          "mae_million_vnd": 236.9603474280565,
+          "mae_vnd": 236960347.4280565,
+          "mse_vnd2": 1.103316763415665e+17,
+          "n_samples": 2234,
+          "nonpositive_predictions": 307,
+          "r2": -6.029084358771442,
+          "r2_undefined_reason": null,
+          "rmse_million_vnd": 332.16212358058897,
+          "rmse_vnd": 332162123.580589
+        }
+      }
+    }
+  },
+  "run_id": "20261212T173105_83d4d31d",
+  "selected_model": "linear_regression",
+  "source_run": "20261211T154918_44c9e632",
+  "split_id": "group-3a65f6f44dbb8282",
+  "target": "asking price in VND, scaled to millions",
+  "test_evaluated": false,
+  "train_samples": 32564,
+  "usage_id": "usage-9813f944f5966b23",
+  "validation_samples": 4496
+}

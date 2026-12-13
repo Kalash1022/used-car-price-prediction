@@ -1,0 +1,30 @@
+{
+  "best_depth": 45,
+  "completed": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "consecutive_without_100k_improvement": 0,
+  "engine_sha256": "d02c98b671df51c5aa2b2a966bc087af423920a4409f5c3bbc781312f36723cb",
+  "limit": 45,
+  "min_improvement_vnd": 100000,
+  "patience": 3,
+  "reference_metrics_sha256": "9d036cd46af55159540d7d5e56408b913c66e4949ec6c673aabc8de20fa30c38",
+  "start": 31,
+  "stop_reason": "depth_limit_45",
+  "usage_id": "usage-2c892337d07702bd",
+  "wrapper_sha256": "783f5223f6e2536f7badfbcb86f81e0e889c533e5f96eb9bde6f778855e6775d"
+}

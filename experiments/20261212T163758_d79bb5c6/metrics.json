@@ -1,0 +1,20 @@
+{
+  "validation": {
+    "knn": {
+      "overall": {
+        "mae_million_vnd": 120.61317141740807,
+        "mae_vnd": 120613171.41740806,
+        "mean_signed_error_million_vnd": -7.957530669928827,
+        "median_ae_million_vnd": 41.333333333333314,
+        "mse_vnd2": 5.471596557058563e+17,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.716180902979932,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 739.7024102339104,
+        "rmse_vnd": 739702410.2339104,
+        "within_20_percent": 3478
+      }
+    }
+  }
+}

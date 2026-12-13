@@ -1,0 +1,106 @@
+﻿field,normalized_key,suggested_label_for_review,variants,total_rows,note
+location,daklak,Đăk Lăk,"{""Đăk Lăk"": 612, ""Đắk Lắk"": 509}",1121,candidate only; inspect context before mapping
+model,santafe,SantaFe,"{""SantaFe"": 428, ""Santa Fe"": 424}",852,candidate only; inspect context before mapping
+model,cclass,C class,"{""C class"": 490, ""C Class"": 279}",769,candidate only; inspect context before mapping
+model,cx5,CX5,"{""CX5"": 308, ""CX 5"": 206, ""CX-5"": 143}",657,candidate only; inspect context before mapping
+model,crv,CRV,"{""CRV"": 274, ""CR V"": 193, ""CR-V"": 114}",581,candidate only; inspect context before mapping
+trim,15at,1.5 AT,"{""1.5 AT"": 470, ""1.5at"": 1}",471,candidate only; inspect context before mapping
+model,sclass,S class,"{""S class"": 387, ""S Class"": 80}",467,candidate only; inspect context before mapping
+model,eclass,E class,"{""E class"": 280, ""E Class"": 131}",411,candidate only; inspect context before mapping
+model,vf3,VF3,"{""VF3"": 347, ""VF 3"": 33}",380,candidate only; inspect context before mapping
+model,corollaaltis,Corolla Altis,"{""Corolla Altis"": 205, ""Corolla altis"": 147}",352,candidate only; inspect context before mapping
+location,bariavungtau,Bà Rịa - Vũng Tàu,"{""Bà Rịa - Vũng Tàu"": 198, ""Bà Rịa Vũng Tàu"": 137}",335,candidate only; inspect context before mapping
+trim,20at,2.0 AT,"{""2.0 AT"": 308, ""2.0AT"": 3}",311,candidate only; inspect context before mapping
+model,cx8,CX8,"{""CX8"": 135, ""CX 8"": 116, ""CX-8"": 55}",306,candidate only; inspect context before mapping
+trim,4matic,4Matic,"{""4Matic"": 248, ""4MATIC+"": 1}",249,candidate only; inspect context before mapping
+model,luxa20,Lux A 2.0,"{""Lux A 2.0"": 110, ""Lux A2.0"": 108, ""LUX A2.0"": 30}",248,candidate only; inspect context before mapping
+trim,18v,1.8V,"{""1.8V"": 172, ""1.8 V"": 55}",227,candidate only; inspect context before mapping
+model,xl7,XL 7,"{""XL 7"": 131, ""XL7"": 74}",205,candidate only; inspect context before mapping
+model,luxsa20,Lux SA 2.0,"{""Lux SA 2.0"": 114, ""Lux SA2.0"": 69, ""LUX SA2.0"": 19}",202,candidate only; inspect context before mapping
+trim,16at,1.6 AT,"{""1.6 AT"": 191, ""1.6AT"": 4}",195,candidate only; inspect context before mapping
+trim,15g,1.5G,"{""1.5G"": 119, ""1.5 G"": 18}",137,candidate only; inspect context before mapping
+model,bt50,BT50,"{""BT50"": 66, ""BT 50"": 50, ""BT-50"": 16}",132,candidate only; inspect context before mapping
+brand,mini,Mini,"{""Mini"": 112, ""MINI"": 14}",126,candidate only; inspect context before mapping
+trim,15mt,1.5 MT,"{""1.5 MT"": 117, ""1.5MT"": 9}",126,candidate only; inspect context before mapping
+trim,27v4x2at,2.7V 4x2 AT,"{""2.7V 4x2 AT"": 73, ""2.7 V 4X2 AT"": 34, ""2.7V 4X2 AT"": 8}",115,candidate only; inspect context before mapping
+model,hrv,HRV,"{""HRV"": 61, ""HR-V"": 44}",105,candidate only; inspect context before mapping
+trim,24at,2.4 AT,"{""2.4 AT"": 99, ""2.4AT"": 1}",100,candidate only; inspect context before mapping
+model,mg5,MG5,"{""MG5"": 64, ""MG 5"": 16}",80,candidate only; inspect context before mapping
+trim,15e,1.5E,"{""1.5E"": 76, ""1.5 E"": 2}",78,candidate only; inspect context before mapping
+model,brv,BR-V,"{""BR-V"": 45, ""BR V"": 24}",69,candidate only; inspect context before mapping
+trim,250,250,"{""250"": 64, ""250+"": 3}",67,candidate only; inspect context before mapping
+location,daknong,Đắk Nông,"{""Đắk Nông"": 42, ""Đăk Nông"": 22}",64,candidate only; inspect context before mapping
+trim,tieuchuan,Tiêu chuẩn,"{""Tiêu chuẩn"": 44, ""Tiêu Chuẩn"": 14, ""tiêu chuẩn"": 5}",63,candidate only; inspect context before mapping
+trim,14atdacbiet,1.4 AT Đặc Biệt,"{""1.4 AT Đặc Biệt"": 58, ""1.4 AT Đặc biệt"": 4}",62,candidate only; inspect context before mapping
+model,xtrail,X trail,"{""X trail"": 34, ""X Trail"": 27}",61,candidate only; inspect context before mapping
+trim,12mt,1.2 MT,"{""1.2 MT"": 56, ""1.2MT"": 2, ""1.2 mt"": 1}",59,candidate only; inspect context before mapping
+model,cx30,CX 30,"{""CX 30"": 33, ""CX-30"": 24}",57,candidate only; inspect context before mapping
+model,dmax,Dmax,"{""Dmax"": 44, ""D-Max"": 13}",57,candidate only; inspect context before mapping
+trim,18g,1.8 G,"{""1.8 G"": 28, ""1.8G"": 28}",56,candidate only; inspect context before mapping
+model,cx3,CX3,"{""CX3"": 29, ""CX 3"": 18, ""CX-3"": 7}",54,candidate only; inspect context before mapping
+trim,27v4x4at,2.7V 4x4 AT,"{""2.7V 4x4 AT"": 42, ""2.7 V 4X4 AT"": 12}",54,candidate only; inspect context before mapping
+trim,xdrive40imsport,xDrive40i M Sport,"{""xDrive40i M Sport"": 37, ""xDrive40i Msport"": 16}",53,candidate only; inspect context before mapping
+trim,15l,1.5 L,"{""1.5 L"": 41, ""1.5L"": 6}",47,candidate only; inspect context before mapping
+model,gclass,G class,"{""G class"": 42, ""G Class"": 4}",46,candidate only; inspect context before mapping
+model,mux,Mu X,"{""Mu X"": 22, ""MU-X"": 19, ""mu-X"": 4}",45,candidate only; inspect context before mapping
+trim,ultimate,Ultimate,"{""Ultimate"": 44, ""ultimate"": 1}",45,candidate only; inspect context before mapping
+trim,15ecvt,1.5E CVT,"{""1.5E CVT"": 25, ""1.5 E CVT"": 19}",44,candidate only; inspect context before mapping
+trim,s,S,"{""S"": 40, ""s"": 3}",43,candidate only; inspect context before mapping
+model,vclass,V class,"{""V class"": 26, ""V Class"": 14}",40,candidate only; inspect context before mapping
+model,vfe34,VF e34,"{""VF e34"": 22, ""VFe34"": 18}",40,candidate only; inspect context before mapping
+model,claclass,CLA Class,"{""CLA Class"": 19, ""CLA class"": 17}",36,candidate only; inspect context before mapping
+model,lx570,LX 570,"{""LX 570"": 35, ""LX570"": 1}",36,candidate only; inspect context before mapping
+trim,12cvt,1.2 CVT,"{""1.2 CVT"": 34, ""1.2CVT"": 1}",35,candidate only; inspect context before mapping
+trim,12gat,1.2G AT,"{""1.2G AT"": 22, ""1.2 G AT"": 13}",35,candidate only; inspect context before mapping
+brand,rollsroyce,Rolls Royce,"{""Rolls Royce"": 27, ""Rolls-Royce"": 5}",32,candidate only; inspect context before mapping
+model,hilander,Hi lander,"{""Hi lander"": 31, ""Hi Lander"": 1}",32,candidate only; inspect context before mapping
+trim,11mt,1.1 MT,"{""1.1 MT"": 24, ""1.1MT"": 2}",26,candidate only; inspect context before mapping
+trim,15gcvt,1.5 G CVT,"{""1.5 G CVT"": 19, ""1.5G CVT"": 6}",25,candidate only; inspect context before mapping
+trim,10at,1.0 AT,"{""1.0 AT"": 22, ""1.0 at"": 1}",23,candidate only; inspect context before mapping
+brand,lynkco,Lynk & Co,"{""Lynk & Co"": 17, ""Lynk&Co"": 4}",21,candidate only; inspect context before mapping
+trim,18hv,1.8 HV,"{""1.8 HV"": 13, ""1.8HV"": 7}",20,candidate only; inspect context before mapping
+trim,xdrive20imsport,xDrive20i M Sport,"{""xDrive20i M Sport"": 13, ""xDrive20i Msport"": 7}",20,candidate only; inspect context before mapping
+model,glaclass,GLA Class,"{""GLA Class"": 10, ""GLA class"": 9}",19,candidate only; inspect context before mapping
+trim,10tgdidacbiet,1.0 T-GDi Đặc Biệt,"{""1.0 T-GDi Đặc Biệt"": 17, ""1.0 T-GDi Đặc biệt"": 2}",19,candidate only; inspect context before mapping
+trim,12gmt,1.2G MT,"{""1.2G MT"": 17, ""1.2 G MT"": 1}",18,candidate only; inspect context before mapping
+trim,20atcrdi,2.0 AT CRDi,"{""2.0 AT CRDi"": 17, ""2.0 AT CRDI"": 1}",18,candidate only; inspect context before mapping
+trim,nangcao,Nâng cao,"{""Nâng cao"": 14, ""Nâng Cao"": 4}",18,candidate only; inspect context before mapping
+trim,15atdacbiet,1.5 AT Đặc biệt,"{""1.5 AT Đặc biệt"": 14, ""1.5 AT đặc biệt"": 3}",17,candidate only; inspect context before mapping
+trim,s20at,S 2.0 AT,"{""S 2.0 AT"": 13, ""S 2.0AT"": 4}",17,candidate only; inspect context before mapping
+trim,18hev,1.8HEV,"{""1.8HEV"": 14, ""1.8 HEV"": 2}",16,candidate only; inspect context before mapping
+trim,el25at2wd,EL 2.5 AT 2WD,"{""EL 2.5 AT 2WD"": 13, ""EL 2.5AT 2WD"": 3}",16,candidate only; inspect context before mapping
+trim,28v4x4at,2.8V 4x4 AT,"{""2.8V 4x4 AT"": 12, ""2.8V 4X4 AT"": 3}",15,candidate only; inspect context before mapping
+trim,15lpremium,1.5L Premium,"{""1.5L Premium"": 9, ""1.5L PREMIUM"": 5}",14,candidate only; inspect context before mapping
+trim,4x2atmivecpremium,4x2 AT Mivec Premium,"{""4x2 AT Mivec Premium"": 11, ""4X2 AT MIVEC PREMIUM"": 3}",14,candidate only; inspect context before mapping
+trim,gtline,GT-Line,"{""GT-Line"": 9, ""GT-LINE"": 3, ""GT Line"": 1, ""GT-line"": 1}",14,candidate only; inspect context before mapping
+model,aclass,A class,"{""A class"": 10, ""A Class"": 3}",13,candidate only; inspect context before mapping
+trim,350fsport,350 F-Sport,"{""350 F-Sport"": 8, ""350 F Sport"": 5}",13,candidate only; inspect context before mapping
+model,grandlivina,Grand Livina,"{""Grand Livina"": 7, ""Grand livina"": 5}",12,candidate only; inspect context before mapping
+trim,rdynamicse,R-Dynamic SE,"{""R-Dynamic SE"": 11, ""r-dynamic se"": 1}",12,candidate only; inspect context before mapping
+trim,s10atecoboost,S 1.0 AT Ecoboost,"{""S 1.0 AT Ecoboost"": 6, ""S 1.0AT Ecoboost"": 6}",12,candidate only; inspect context before mapping
+model,f150,F150,"{""F150"": 5, ""F 150"": 4, ""F-150"": 2}",11,candidate only; inspect context before mapping
+trim,250fsport,250 F Sport,"{""250 F Sport"": 10, ""250 F-Sport"": 1}",11,candidate only; inspect context before mapping
+trim,sdrive20imsport,sDrive20i M Sport,"{""sDrive20i M Sport"": 6, ""sDrive20i Msport"": 4}",10,candidate only; inspect context before mapping
+trim,xline,X-Line,"{""X-Line"": 9, ""X-LINE"": 1}",10,candidate only; inspect context before mapping
+brand,baic,Baic,"{""Baic"": 8, ""BAIC"": 1}",9,candidate only; inspect context before mapping
+trim,15atcaocap,1.5 AT cao cấp,"{""1.5 AT cao cấp"": 6, ""1.5 AT Cao cấp"": 3}",9,candidate only; inspect context before mapping
+trim,4maticcoupe,4Matic Coupe,"{""4Matic Coupe"": 5, ""4MATIC Coupe"": 4}",9,candidate only; inspect context before mapping
+trim,40v8,4.0 v8,"{""4.0 v8"": 7, ""4.0 V8"": 1}",8,candidate only; inspect context before mapping
+model,fjcruiser,Fj cruiser,"{""Fj cruiser"": 4, ""Fj Cruiser"": 3}",7,candidate only; inspect context before mapping
+model,vfmpv7,VF MPV 7,"{""VF MPV 7"": 6, ""VF MPV7"": 1}",7,candidate only; inspect context before mapping
+trim,20t,2.0T,"{""2.0T"": 6, ""2.0 T"": 1}",7,candidate only; inspect context before mapping
+trim,turbo,Turbo,"{""Turbo"": 6, ""turbo"": 1}",7,candidate only; inspect context before mapping
+model,cx9,CX 9,"{""CX 9"": 3, ""CX9"": 2, ""CX-9"": 1}",6,candidate only; inspect context before mapping
+model,rclass,R Class,"{""R Class"": 4, ""R class"": 2}",6,candidate only; inspect context before mapping
+trim,sline,S-line,"{""S-line"": 5, ""S-Line"": 1}",6,candidate only; inspect context before mapping
+model,clsclass,CLS class,"{""CLS class"": 4, ""CLS Class"": 1}",5,candidate only; inspect context before mapping
+trim,30tfsi,3.0 TFSI,"{""3.0 TFSI"": 4, ""30 TFSI"": 1}",5,candidate only; inspect context before mapping
+trim,evoque,evoque,"{""evoque"": 3, ""Evoque"": 2}",5,candidate only; inspect context before mapping
+trim,lt,LT,"{""LT"": 4, ""lt"": 1}",5,candidate only; inspect context before mapping
+trim,inscription,Inscription,"{""Inscription"": 3, ""inscription"": 1}",4,candidate only; inspect context before mapping
+trim,vspec25mt,V-spec 2.5 MT,"{""V-spec 2.5 MT"": 3, ""V-Spec 2.5 MT"": 1}",4,candidate only; inspect context before mapping
+trim,xdrive30imsport,xDrive30i M Sport,"{""xDrive30i M Sport"": 2, ""xDrive30i Msport"": 1}",3,candidate only; inspect context before mapping
+model,grandcherokee,Grand Cherokee,"{""Grand Cherokee"": 1, ""Grand cherokee"": 1}",2,candidate only; inspect context before mapping
+trim,22t,2.2 T,"{""2.2 T"": 1, ""2.2T"": 1}",2,candidate only; inspect context before mapping
+trim,25iseyesight,2.5i-S EyeSight,"{""2.5i-S EyeSight"": 1, ""2.5i-S Eyesight"": 1}",2,candidate only; inspect context before mapping
+trim,autobiography30,AutoBiography 3.0,"{""AutoBiography 3.0"": 1, ""Autobiography 3.0"": 1}",2,candidate only; inspect context before mapping

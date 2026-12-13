@@ -1,0 +1,29 @@
+{
+  "artifacts": {
+    "depth_mae.png": "3b2fbdb0b5b8c319459c1c7bf211a69a0893d1b934d5c83f9db2602bca0197a9",
+    "metrics.json": "fa658b06aecfd4bdf531c9ea6fcf97eb4b4cc6f4f7084e7cb3b845bd6af0a711",
+    "models/depth_34.json": "eab9da8f51f4a58414b7e7d0e4f3236578589df277281962d7dd0d9eb0d14799",
+    "preprocessing.json": "26917e2eea636395505faf80d824249e3c166f76933ec55323117cba272f6b0f",
+    "sample_predictions.csv": "5da1f1d73151d0c03cf2115e41240e13df510b6242b83538c806cee34aaaa890",
+    "validation_predictions.csv": "6d65d2511249714faf3c0c23392ca59378a5768471a128d42c62463ee251131c"
+  },
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "depths": [
+    34
+  ],
+  "numpy_version": "2.4.6",
+  "preprocessing_fit": "Train only; reproduced source bundle",
+  "script_sha256": "d02c98b671df51c5aa2b2a966bc087af423920a4409f5c3bbc781312f36723cb",
+  "selected_depth_by_validation_mae": 34,
+  "selection_caveat": "Validation has prior exposure and was used to select depths; evaluate the fixed final model on fresh independent data.",
+  "source_model_sha256": "97a9c8c7e2ce0aa0c9add6bcc7fc2fd013398ad911d7ed0898412a4f29bf25ff",
+  "source_run": "20261211T154918_44c9e632",
+  "source_split_sha256": "7409498c1dde61885ab010d7fc826ca19f286a6394f5338d580ac5abe1d499c7",
+  "test_previously_exposed_as_development": true,
+  "test_samples_reserved": 2371,
+  "train_samples": 32564,
+  "usage_id": "usage-2c892337d07702bd",
+  "uses_test_targets_or_predictions": false,
+  "validation_samples": 4496
+}

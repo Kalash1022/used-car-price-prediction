@@ -1,0 +1,16 @@
+{
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "params": {
+    "max_features": 0.5,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2
+  },
+  "script_sha256": "10120873c0dfc50c0e0c09b41818244531a5239dab72ca6daa9f4ff7f746ea1c",
+  "seed": 42,
+  "source100_sha256": "8a0b7a2e9ab5f758ee6dc5ee4ea82c3cdd7745c4601b30de436355459230ca95",
+  "source80_sha256": "18f433b81e32b9e8b9ecf34b9c96178bc042af82b4f7eb71f01a7e14e2170766",
+  "source_sha256": "a33ecbfc3ba5eec46b2d68e0f5aeae8d7c37b309b179093b31bcfbd0841a41c0",
+  "split_id": "group-3a65f6f44dbb8282"
+}

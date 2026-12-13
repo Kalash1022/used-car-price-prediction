@@ -1,0 +1,183 @@
+{
+  "kind": "decision_tree",
+  "state": {
+    "n_features": 359,
+    "params": {
+      "max_depth": 4,
+      "max_features": null,
+      "min_samples_leaf": 2,
+      "min_samples_split": 2,
+      "seed": 42
+    },
+    "root": {
+      "feature": 6,
+      "gain": 9871824600.459488,
+      "left": {
+        "feature": 24,
+        "gain": 1914436922.6266174,
+        "left": {
+          "feature": 0,
+          "gain": 1255042412.2454414,
+          "left": {
+            "feature": 27,
+            "gain": 1041743441.2736721,
+            "left": {
+              "n_samples": 15451,
+              "value": 719.8879715663064
+            },
+            "n_samples": 16781,
+            "right": {
+              "n_samples": 1330,
+              "value": 1642.2155388451129
+            },
+            "threshold": 0.5,
+            "value": 792.9882435692152
+          },
+          "n_samples": 30099,
+          "right": {
+            "feature": 0,
+            "gain": 205861086.6726091,
+            "left": {
+              "n_samples": 9003,
+              "value": 467.9329719460179
+            },
+            "n_samples": 13318,
+            "right": {
+              "n_samples": 4315,
+              "value": 202.27514817311703
+            },
+            "threshold": 0.98604790663622,
+            "value": 381.8604753564349
+          },
+          "threshold": -0.10912242573952302,
+          "value": 611.0752359258448
+        },
+        "n_samples": 30641,
+        "right": {
+          "feature": 0,
+          "gain": 368402935.2389618,
+          "left": {
+            "feature": 8,
+            "gain": 290166006.4610317,
+            "left": {
+              "n_samples": 350,
+              "value": 2753.382857142857
+            },
+            "n_samples": 386,
+            "right": {
+              "n_samples": 36,
+              "value": 5734.861111111111
+            },
+            "threshold": -0.18521412632319914,
+            "value": 3031.4481865284974
+          },
+          "n_samples": 542,
+          "right": {
+            "feature": 0,
+            "gain": 41829035.52844785,
+            "left": {
+              "n_samples": 86,
+              "value": 1677.639534883721
+            },
+            "n_samples": 156,
+            "right": {
+              "n_samples": 70,
+              "value": 636.5142857142857
+            },
+            "threshold": 1.2598404897301558,
+            "value": 1210.4679487179487
+          },
+          "threshold": 0.255934351719058,
+          "value": 2507.3284132841327
+        },
+        "threshold": 0.5,
+        "value": 644.6175231269215
+      },
+      "n_samples": 32564,
+      "right": {
+        "feature": 0,
+        "gain": 4032369313.10028,
+        "left": {
+          "feature": 6,
+          "gain": 2019624187.2341127,
+          "left": {
+            "feature": 284,
+            "gain": 798994279.4838929,
+            "left": {
+              "n_samples": 854,
+              "value": 4639.618266978922
+            },
+            "n_samples": 968,
+            "right": {
+              "n_samples": 114,
+              "value": 1821.0526315789473
+            },
+            "threshold": 0.5,
+            "value": 4307.679752066116
+          },
+          "n_samples": 973,
+          "right": {
+            "feature": 277,
+            "gain": 244410854.7,
+            "left": {
+              "n_samples": 3,
+              "value": 30166.0
+            },
+            "n_samples": 5,
+            "right": {
+              "n_samples": 2,
+              "value": 15894.5
+            },
+            "threshold": 0.5,
+            "value": 24457.4
+          },
+          "threshold": 8.220378007018233,
+          "value": 4411.224049331963
+        },
+        "n_samples": 1923,
+        "right": {
+          "feature": 6,
+          "gain": 760126734.2012405,
+          "left": {
+            "feature": 0,
+            "gain": 200413621.57486045,
+            "left": {
+              "n_samples": 519,
+              "value": 1488.0
+            },
+            "n_samples": 796,
+            "right": {
+              "n_samples": 277,
+              "value": 434.59205776173286
+            },
+            "threshold": 1.1685762953655106,
+            "value": 1121.4246231155778
+          },
+          "n_samples": 950,
+          "right": {
+            "feature": 6,
+            "gain": 224531721.58267134,
+            "left": {
+              "n_samples": 134,
+              "value": 3082.0373134328356
+            },
+            "n_samples": 154,
+            "right": {
+              "n_samples": 20,
+              "value": 6674.0
+            },
+            "threshold": 8.127207838946738,
+            "value": 3548.525974025974
+          },
+          "threshold": 6.729655317874304,
+          "value": 1514.8705263157894
+        },
+        "threshold": 0.07340596298976748,
+        "value": 2980.368174726989
+      },
+      "threshold": 1.5121259058705507,
+      "value": 782.5504706464809
+    },
+    "schema_version": 1
+  }
+}

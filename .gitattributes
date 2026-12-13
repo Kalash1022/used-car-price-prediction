@@ -1,2 +1,14 @@
 # Preserve exact bytes for source snapshots, dataset hashes, and SQLite files.
 data/** -text
+reports/** -text
+experiments/** -text
+saved_models/** -text
+scripts/** -text
+
+# GitHub rejects Git blobs over 100 MiB; retain these artifacts through Git LFS.
+/reports/forest_21_compare_20261213/forest_d49_f50_leaf2/forest_checkpoint.json filter=lfs diff=lfs merge=lfs -text
+/reports/forest_21_compare_20261213/forest_d49_f50_leaf2/model.json filter=lfs diff=lfs merge=lfs -text
+/reports/forest_21_compare_20261213/forest_d32_f75_leaf2/forest_checkpoint.json filter=lfs diff=lfs merge=lfs -text
+/reports/forest_21_compare_20261213/forest_d32_f75_leaf2/model.json filter=lfs diff=lfs merge=lfs -text
+/reports/forest_features_50_continued_20261213/forest_best.json filter=lfs diff=lfs merge=lfs -text
+/saved_models/20261212T183349_c9005e15/bundle.json filter=lfs diff=lfs merge=lfs -text

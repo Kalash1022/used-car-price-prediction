@@ -1,0 +1,67 @@
+{
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "artifact_and_archived_source_hashes": "passed",
+  "view_hashes": "passed",
+  "rows": {
+    "train": 32564,
+    "validation": 6867,
+    "accepted": 39431,
+    "quarantine": 1564
+  },
+  "identity": {
+    "train_validation_id_overlap": 0,
+    "train_validation_group_overlap": 0,
+    "old_test_group_overlap": 0,
+    "accepted_quarantine_observation_overlap": 0
+  },
+  "scope_and_values_issues": {},
+  "median_train_km": 62000.0,
+  "full_mileage_view_and_preprocessor": {
+    "train": {
+      "rows": 32564,
+      "missing_filled": 4297
+    },
+    "validation": {
+      "rows": 6867,
+      "missing_filled": 879
+    }
+  },
+  "missing_and_source_counts": {
+    "engine:known": 18127,
+    "engine:missing": 19700,
+    "engine:not_applicable": 1604,
+    "missing:body_type": 3597,
+    "missing:mileage": 5176,
+    "missing:origin": 5890,
+    "missing:seller_type": 19037,
+    "missing:trim": 17895,
+    "source:bonbanh": 18118,
+    "source:chotot": 16318,
+    "source:oto": 4995
+  },
+  "quality_flags": {
+    "description_ambiguous_engine_capacity_l": 2,
+    "description_ambiguous_fuel": 96,
+    "description_ambiguous_mileage": 28,
+    "description_ambiguous_seats": 57,
+    "description_ambiguous_transmission": 19,
+    "description_ambiguous_year": 4,
+    "description_conflict_engine_capacity_l": 27,
+    "description_conflict_fuel": 272,
+    "description_conflict_mileage": 1398,
+    "description_conflict_transmission": 176,
+    "description_filled_engine_capacity_l": 715,
+    "description_filled_mileage": 540,
+    "description_filled_seats": 201,
+    "description_filled_transmission": 1,
+    "description_suspicious_engine_capacity_l": 2,
+    "engine_capacity_inferred_reference": 25,
+    "mileage_high_review": 90,
+    "mileage_not_used_unverified_or_conflicting": 5173,
+    "mileage_zero_unverified": 3775,
+    "older_vehicle_low_mileage": 4687,
+    "price_corrected_from_description": 1,
+    "price_low_review": 412
+  },
+  "not_checked": "No manual source verification, no model training or Test evaluation; group ID does not detect all reposts."
+}

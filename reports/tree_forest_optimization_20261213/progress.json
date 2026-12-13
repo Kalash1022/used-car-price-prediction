@@ -1,0 +1,12 @@
+{
+  "completed": [
+    "tree_depth49_leaf5",
+    "forest_3_depth32_leaf2_sqrt",
+    "forest_5_depth32_leaf2_sqrt",
+    "forest_10_depth32_leaf2_sqrt",
+    "forest_20_depth32_leaf2_sqrt"
+  ],
+  "status": "complete",
+  "train_samples": 32564,
+  "validation_samples": 4496
+}

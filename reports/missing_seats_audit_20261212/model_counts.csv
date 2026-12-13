@@ -1,0 +1,441 @@
+﻿brand,model,count
+Ford,Ranger,225
+Toyota,Vios,185
+Mazda,3,182
+Toyota,Innova,170
+Mazda,CX 5,162
+Hyundai,Grand i10,154
+Toyota,Fortuner,150
+Kia,Morning,144
+Toyota,Camry,122
+Hyundai,Accent,112
+Mitsubishi,Xpander,111
+VinFast,VF3,108
+Honda,City,96
+Ford,Everest,92
+Mercedes Benz,C Class,91
+Honda,Civic,88
+Hyundai,Santa Fe,87
+VinFast,Fadil,82
+Honda,CR V,74
+Hyundai,Tucson,72
+Kia,Cerato,71
+VinFast,Lux A2.0,66
+Toyota,Corolla Altis,63
+Mercedes Benz,E Class,63
+Toyota,Veloz Cross,62
+Ford,EcoSport,60
+Honda,HR-V,60
+Mitsubishi,Triton,57
+MG,MG5,54
+Mitsubishi,Attrage,54
+Kia,Carnival,54
+Ford,Transit,51
+Chevrolet,Cruze,49
+Mercedes Benz,GLC,48
+Mazda,CX 8,47
+Land Rover,Range Rover,46
+Kia,Sedona,43
+Ford,Dòng khác,42
+Mazda,2,42
+VinFast,VF8,41
+Mercedes Benz,S Class,40
+Nissan,Navara,40
+Toyota,Corolla Cross,37
+Kia,K3,36
+Chevrolet,Spark,35
+Lexus,RX,34
+Hyundai,Kona,33
+Kia,Sonet,32
+Peugeot,2008,32
+VinFast,VF5 Plus,31
+Toyota,Yaris,31
+Mazda,BT 50,30
+Mitsubishi,Outlander,30
+Chevrolet,Colorado,29
+MG,MG4,29
+MG,MGZS,29
+Hyundai,Elantra,29
+Peugeot,3008,29
+Hãng khác,Dòng khác,29
+Toyota,Raize,29
+Kia,Rio,28
+Mazda,6,28
+Hyundai,Stargazer,28
+Ford,Focus,28
+Kia,Seltos,27
+Mitsubishi,Xpander Cross,27
+Chevrolet,Aveo,27
+Suzuki,XL 7,26
+Ford,Escape,26
+Ford,Territory,26
+Suzuki,Swift,25
+Honda,CR-V,23
+Hyundai,Creta,23
+Toyota,Wigo,23
+Kia,Soluto,22
+Kia,Sportage,22
+Honda,Accord,21
+Chevrolet,Captiva,21
+VinFast,Dòng khác,21
+Kia,Carens,21
+Mazda,CX-30,20
+Ford,Fiesta,20
+Mitsubishi,Xforce,20
+Porsche,Macan,19
+VinFast,VF6,18
+Toyota,Hilux,18
+Kia,Sorento,18
+Mercedes Benz,GLC Class,17
+Mercedes Benz,Dòng khác,17
+Toyota,Yaris Cross,17
+BMW,3 Series,17
+Daewoo,Lacetti,16
+Suzuki,Super Carry Van,16
+BMW,Dòng khác,15
+Mitsubishi,Jolie,15
+Toyota,Prado,15
+Toyota,Avanza Premio,14
+Toyota,Innova Cross,14
+Lexus,ES,14
+Isuzu,Dmax,14
+Hyundai,Custin,14
+Toyota,Land Cruiser,14
+VinFast,VF5,13
+VinFast,Limo Green,13
+Suzuki,Ertiga,13
+VinFast,VF7,13
+Daewoo,Matiz,12
+BMW,5 Series,12
+VinFast,VFe34,12
+Ford,Laser,12
+Ford,Explorer,12
+Mazda,CX-5,12
+Honda,Brio,12
+Toyota,Zace,12
+Ford,Mondeo,12
+Kia,K5,11
+Audi,Q7,11
+Mazda,Mazda 3,11
+Audi,Q5,11
+Toyota,Veloz,11
+Mitsubishi,Pajero,11
+Hyundai,Sonata,11
+Mazda,CX 3,11
+BMW,X6,11
+BMW,7 Series,10
+VinFast,Lux SA2.0,10
+Audi,Q3,10
+Kia,Forte,9
+Peugeot,5008,9
+Audi,A6,9
+BMW,X3,9
+MINI,Cooper S,9
+Mitsubishi,Pajero Sport,9
+Nissan,X Trail,9
+Toyota,Land Cruiser Prado,8
+Audi,A4,8
+Daewoo,Lanos,8
+Porsche,Panamera,8
+Suzuki,Dòng khác,8
+Peugeot,408,8
+Isuzu,Mu X,8
+BMW,X5,8
+Porsche,Cayenne,8
+Kia,Rondo,8
+Volkswagen,Dòng khác,8
+VinFast,LUX A2.0,8
+Audi,Q2,7
+Nissan,Almera,7
+Volkswagen,Viloran,7
+BMW,4 Series,7
+MG,HS,7
+Mercedes Benz,GLA Class,7
+Daewoo,Gentra,7
+Hyundai,Avante,7
+Dongfeng,Dòng khác,7
+Toyota,Dòng khác,7
+Toyota,Hiace,7
+Bentley,Flying Spur,6
+Nissan,Sunny,6
+Toyota,Sienna,6
+MG,MG 5,6
+Subaru,Forester,6
+Hyundai,Venue,6
+Peugeot,Peugeot 3008,6
+Suzuki,Celerio,6
+Chevrolet,Lacetti,6
+Volkswagen,Teramont,6
+Volvo,XC60,6
+Chevrolet,Trailblazer,5
+Chevrolet,Dòng khác,5
+VinFast,VF9,5
+Kia,Dòng khác,5
+Audi,TT,5
+Honda,BR-V,5
+Toyota,Corolla,5
+VinFast,VF 3,5
+Mercedes Benz,C200,5
+Acura,ILX,5
+Mitsubishi,Lancer,5
+Mercedes Benz,AMG,5
+Mazda,626,5
+Chevrolet,Matiz,5
+Daewoo,Nubira,4
+Mitsubishi,Destinator,4
+Hyundai,Getz,4
+Mercedes Benz,G Class,4
+Hyundai,i20,4
+Suzuki,Ciaz,4
+Mazda,323,4
+Omoda,C5,4
+Isuzu,Hi lander,4
+BYD,Dòng khác,4
+Mercedes Benz,GLK Class,4
+MG,RX5,4
+BYD,Sealion 6,4
+Mercedes Benz,V Class,4
+Hyundai,Solati,4
+VinFast,VF2,4
+Lexus,LX,4
+VinFast,MPV 7,4
+BYD,M6,4
+Lexus,GX,4
+Hyundai,i30,4
+BYD,Seal,4
+Kia,Optima,4
+Nissan,Terra,4
+MG,G50,4
+Chevrolet,Orlando,3
+Lexus,IS,3
+Ford,Tourneo,3
+Hyundai,Veloster,3
+Land Rover,Range Rover Sport,3
+Acura,MDX,3
+Mazda,Mazda 2,3
+Land Rover,Dòng khác,3
+Kia,Spectra,3
+Land Rover,Range Rover Evoque,3
+Mercedes Benz,CLA Class,3
+Mitsubishi,Zinger,3
+Ssangyong,XLV,3
+Aion,Y Plus,3
+Suzuki,Jimny,3
+Toyota,Rush,3
+Nissan,Tiida,3
+Fiat,Siena,3
+Mercedes Benz,Sprinter,3
+VinFast,Minio Green,3
+Chery,Omoda C5,3
+Suzuki,Vitara,3
+Gaz,Gazele,3
+Mazda,CX-3,3
+BMW,X1,3
+Mercedes Benz,GLC 300,3
+Toyota,Venza,3
+Mercedes Benz,S400,3
+Mercedes Benz,GLC 200,3
+Hyundai,Starex,3
+Isuzu,QKR,3
+Porsche,Taycan,3
+Hyundai,Universe,2
+Mercedes Benz,Maybach GLS 480,2
+Mitsubishi,Grandis,2
+Mercedes Benz,V250,2
+Alfa Romeo,Spider,2
+Suzuki,Fronx,2
+Mini,Cooper S,2
+Nissan,Maxima,2
+Honda,Odyssey,2
+MINI,JCW,2
+Toyota,Land Cruiser LC300,2
+Acura,EL,2
+Peugeot,208,2
+VinFast,EC VAN,2
+Peugeot,508,2
+Peugeot,Peugeot 5008,2
+Lexus,ES 250,2
+BMW,320i,2
+Acura,CL,2
+Jeep,Wrangler,2
+VinFast,VF8 Lux,2
+Nissan,Juke,2
+Peugeot,Peugeot 408,2
+Ford,Mustang Mach-E,2
+Toyota,Alphard,2
+Chery,Jaecoo J7,2
+Audi,Q8,2
+VinFast,LUX SA2.0,2
+Isuzu,Dòng khác,2
+Smart,Forfour,2
+Maserati,Levante,2
+Volkswagen,Tiguan,2
+Porsche,Cayman,2
+Hyundai,Palisade,2
+Daewoo,Magnus,2
+Audi,A8L,2
+Daewoo,Dòng khác,2
+Mazda,Mazda 6,2
+Mercedes Benz,GLE Class,2
+Baic,Beijing X7,2
+Lexus,RX 350,2
+Geely,Coolray,2
+Lexus,LX570,2
+Chrysler,300C,2
+BMW,i8,2
+Mitsubishi,Dòng khác,2
+MG,NewMG5,2
+Toyota,Crown,2
+Mercedes Benz,GLS 450,2
+Toyota,Corona,2
+BMW,X7,2
+Peugeot,Dòng khác,2
+Hyundai,Dòng khác,2
+Nissan,Kicks,2
+Volkswagen,Polo,2
+Kia,Pride,2
+BMW,Z4,2
+Toyota,Avalon,1
+Haval,H6,1
+VinFast,Herio Green,1
+Aston Martin,DBX,1
+Hãng khác,(missing),1
+Mercedes Benz,GT Coupe,1
+MG,350C,1
+Kia,Cerato Koup,1
+Bentley,Continental,1
+Chevrolet,Camaro,1
+Mercedes Benz,AMG SL,1
+Toyota,Previa,1
+Chrysler,200,1
+Jaguar,XE,1
+Mini,Cooper,1
+Lexus,GS,1
+Mercedes Benz,GL Class,1
+Lexus,RX 300,1
+Peugeot,RCZ,1
+Kia,K3000S,1
+Volkswagen,Golf,1
+Chevrolet,Vivant,1
+Toyota,86,1
+Honda,Legend,1
+Geely,Monjaro,1
+Mercedes Benz,GLE 450,1
+Peugeot,Traveller,1
+Acura,Intergra,1
+Audi,A7,1
+Mazda,Dòng khác,1
+BMW,1 Series,1
+Asia,Dòng khác,1
+Skoda,Slavia,1
+SYM,V5,1
+Mercedes Benz,C43,1
+Ford,F 150,1
+Isuzu,NQR,1
+Mercedes Benz,GLS Class,1
+Nissan,Bluebird,1
+Isuzu,Hi Lander,1
+BMW,116i,1
+Aion,Dòng khác,1
+Volvo,S90,1
+Lexus,LX 570,1
+Kia,CD5,1
+Volkswagen,Tiguan Allspace,1
+Ford,Aspire,1
+Infiniti,QX60,1
+Audi,A1,1
+Haima,8S,1
+Ssangyong,Tivoli,1
+Peugeot,Peugeot 208,1
+Subaru,Outback,1
+Hyundai,Eon,1
+Geely,EX5 EM-i,1
+VinFast,3,1
+Rover,Dòng khác,1
+Chery,QQ3,1
+Skoda,Dòng khác,1
+Nissan,Patrol,1
+Nissan,Cefiro,1
+Ssangyong,Musso,1
+Mercedes Benz,Vito,1
+Mazda,CX-8,1
+Suzuki,XL7,1
+Volkswagen,Teramont X,1
+Aion,ES,1
+Kia,Soul,1
+Mercedes Benz,MB,1
+Luxgen,M7,1
+Mercedes Benz,S450,1
+Mercedes Benz,GLA 45,1
+Jaguar,F PACE,1
+Honda,Dòng khác,1
+Volkswagen,Teramont President,1
+Cadillac,Escalade,1
+Toyota,Cressida,1
+Jaguar,XF,1
+Toyota,4 Runner,1
+Toyota,Highlander,1
+Mercedes Benz,CLS Class,1
+Jaguar,F-Pace,1
+Toyota,Granvia,1
+Isuzu,Pick up,1
+Honda,FIT,1
+Suzuki,Blind Van,1
+Acura,ZDX,1
+Mercedes Benz,S500,1
+Toyota,Townace,1
+Fiat,Dòng khác,1
+Mercedes Benz,GLB,1
+Hyundai,Equus,1
+Mercedes Benz,G 580,1
+Volkswagen,T-Cross,1
+Lexus,RX 500h,1
+Peugeot,Peugeot 2008,1
+Mercedes Benz,ML Class,1
+Mercedes Benz,SLR Mclaren,1
+Mercedes Benz,EQS,1
+Volkswagen,Scirocco,1
+Subaru,Tribeca,1
+Jeep,A2,1
+Daewoo,GentraX,1
+Hyundai,Genesis,1
+Mercedes Benz,C250,1
+Mercedes Benz,E300,1
+Zotye,T600,1
+Ford,Windstar,1
+Volvo,V90 Cross Country,1
+Volkswagen,Touareg,1
+Acura,CDX,1
+MG,ZT,1
+MINI,One,1
+Chevrolet,Tahoe,1
+Mitsubishi,Mirage,1
+Mitsubishi,Montero,1
+Volvo,EC40,1
+Land Rover,Freelander,1
+Mazda,Premacy,1
+BMW,430i,1
+Porsche,718,1
+GAC,M8,1
+Isuzu,Forward,1
+Nissan,Livina,1
+Isuzu,Trooper,1
+Geely,EX5,1
+Renault,Fluence,1
+Volvo,XC40,1
+Zotye,T700,1
+Nissan,Pathfinder,1
+MG,ZS,1
+Mercedes Benz,C300,1
+Audi,E-tron GT,1
+UAZ,Dòng khác,1
+Veam,VT200,1
+Porsche,911,1
+Jaguar,XJ series,1
+Lexus,GX 550,1
+Acura,Legend,1
+Lexus,NX,1
+Mercedes Benz,190,1
+Toyota,RAV4,1
+Lexus,LS,1
+Honda,Stream,1

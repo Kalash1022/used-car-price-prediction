@@ -1,0 +1,8 @@
+{
+  "best_mae_million": 93.92577691684983,
+  "best_trees": 98,
+  "completed_trees": 100,
+  "latest_mae_million": 93.94204913388326,
+  "status": "complete",
+  "workers": 2
+}

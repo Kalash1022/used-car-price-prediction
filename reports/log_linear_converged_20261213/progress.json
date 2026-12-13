@@ -1,0 +1,96 @@
+{
+  "history": [
+    {
+      "extra_equivalent_updates": 0,
+      "gradient_norm": 1.4871363933560335,
+      "loss": 0.7885854764432216
+    },
+    {
+      "extra_equivalent_updates": 1,
+      "gradient_norm": 1.3863954836778565,
+      "loss": 0.7244904154444202
+    },
+    {
+      "extra_equivalent_updates": 2,
+      "gradient_norm": 1.2932644733394152,
+      "loss": 0.6687682985201449
+    },
+    {
+      "extra_equivalent_updates": 4,
+      "gradient_norm": 1.127270449555205,
+      "loss": 0.5780043465557808
+    },
+    {
+      "extra_equivalent_updates": 8,
+      "gradient_norm": 0.8626704908901842,
+      "loss": 0.45611635632862196
+    },
+    {
+      "extra_equivalent_updates": 16,
+      "gradient_norm": 0.5252369198678059,
+      "loss": 0.3404231515680801
+    },
+    {
+      "extra_equivalent_updates": 32,
+      "gradient_norm": 0.25181546433938456,
+      "loss": 0.2737860536962424
+    },
+    {
+      "extra_equivalent_updates": 64,
+      "gradient_norm": 0.14484597219090528,
+      "loss": 0.24077967116021992
+    },
+    {
+      "extra_equivalent_updates": 128,
+      "gradient_norm": 0.09294206754598383,
+      "loss": 0.21500979406248527
+    },
+    {
+      "extra_equivalent_updates": 256,
+      "gradient_norm": 0.056037202688528714,
+      "loss": 0.19519392491508347
+    },
+    {
+      "extra_equivalent_updates": 512,
+      "gradient_norm": 0.033446211140049496,
+      "loss": 0.1809212587554778
+    },
+    {
+      "extra_equivalent_updates": 1024,
+      "gradient_norm": 0.0170985076231845,
+      "loss": 0.17173847422325028
+    },
+    {
+      "extra_equivalent_updates": 2048,
+      "gradient_norm": 0.005920933765453988,
+      "loss": 0.16814253865167691
+    },
+    {
+      "extra_equivalent_updates": 4096,
+      "gradient_norm": 0.0010420595641236164,
+      "loss": 0.16756973086203103
+    },
+    {
+      "extra_equivalent_updates": 8192,
+      "gradient_norm": 0.00012819200431372156,
+      "loss": 0.16754626531711805
+    },
+    {
+      "extra_equivalent_updates": 16384,
+      "gradient_norm": 2.6863263813598473e-05,
+      "loss": 0.1675450992271605
+    },
+    {
+      "extra_equivalent_updates": 32768,
+      "gradient_norm": 1.3444227783396626e-06,
+      "loss": 0.16754504015204086
+    },
+    {
+      "extra_equivalent_updates": 65536,
+      "gradient_norm": 3.367467930914035e-09,
+      "loss": 0.16754504000370196
+    }
+  ],
+  "model": "log_ridge_0.01",
+  "status": "running"
+}
