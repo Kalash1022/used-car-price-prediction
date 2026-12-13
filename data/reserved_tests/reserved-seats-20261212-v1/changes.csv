@@ -1,0 +1,34 @@
+﻿source,listing_id,field,before,after,rule
+chotot,135853741,seats,,5,listing_title_claim_unverified
+chotot,135113143,origin,đang cập nhật,,origin_unknown_to_missing
+chotot,135113143,seats,,5,listing_title_claim_unverified
+chotot,135113143,mileage,0,,unverified_or_conflicting
+chotot,135974479,origin,đang cập nhật,,origin_unknown_to_missing
+chotot,135974479,seats,,5,listing_title_claim_unverified
+chotot,135779326,seats,,7,listing_title_claim_unverified
+chotot,133624859,seats,,4,listing_title_claim_unverified
+chotot,135625699,seats,,4,listing_title_claim_unverified
+chotot,135833112,seats,,5,listing_title_claim_unverified
+chotot,133569416,model,CR V,CRV,brand_model_exact_alias
+chotot,133569416,seats,,7,listing_title_claim_unverified
+chotot,136195902,seats,,5,listing_title_claim_unverified
+chotot,135038840,seats,,8,listing_title_claim_unverified
+chotot,135038840,mileage,0,,unverified_or_conflicting
+chotot,135740038,model,Santa Fe,SantaFe,brand_model_exact_alias
+chotot,135740038,seats,,7,listing_title_claim_unverified
+chotot,136097683,seats,,5,listing_title_claim_unverified
+chotot,135070724,seats,,5,listing_title_claim_unverified
+chotot,135547386,seats,,8,listing_title_claim_unverified
+chotot,135879801,seats,,5,listing_title_claim_unverified
+chotot,134700685,seats,,5,listing_title_claim_unverified
+chotot,135102396,origin,đang cập nhật,,origin_unknown_to_missing
+chotot,135102396,seats,,5,listing_title_claim_unverified
+chotot,135559212,seats,,5,listing_title_claim_unverified
+chotot,135559212,mileage,0,,unverified_or_conflicting
+chotot,135706973,origin,đang cập nhật,,origin_unknown_to_missing
+chotot,135706973,seats,,5,listing_title_claim_unverified
+chotot,135938616,seats,,5,listing_title_claim_unverified
+chotot,134650417,origin,đang cập nhật,,origin_unknown_to_missing
+chotot,134650417,seats,,5,listing_title_claim_unverified
+chotot,134814509,seats,,7,listing_title_claim_unverified
+chotot,134814509,mileage,71000,,unverified_or_conflicting

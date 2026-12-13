@@ -8,6 +8,20 @@ from car_price_ml.data import SAFE_ID, prepare_data
 from car_price_ml.quality import write_quality
 
 
+def max_features_argument(value):
+    if value.lower() in ("none", "all"):
+        return None
+    if value.lower() == "sqrt":
+        return "sqrt"
+    try:
+        result = int(value) if value.isdigit() else float(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("Use all, sqrt, a positive integer or a fraction in (0, 1]") from exc
+    if (isinstance(result, int) and result >= 1) or (isinstance(result, float) and 0 < result <= 1):
+        return result
+    raise argparse.ArgumentTypeError("Use all, sqrt, a positive integer or a fraction in (0, 1]")
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -69,8 +83,22 @@ def main(argv=None):
     train.add_argument("--min-group-size", type=int, default=20)
     train.add_argument("--tree-max-depth", type=int, default=8)
     train.add_argument("--tree-min-samples-leaf", type=int, default=2)
+    train.add_argument("--tree-min-samples-split", type=int, default=2)
+    train.add_argument("--tree-min-impurity-decrease", type=float, default=0.0)
+    train.add_argument("--tree-max-features", type=max_features_argument, default=None,
+                       help="Features considered at each tree split: all, sqrt, integer or fraction")
+    train.add_argument("--include-forest", action="store_true", help="Also fit a NumPy random forest; can be slow")
+    train.add_argument("--forest-n-estimators", type=int, default=20)
+    train.add_argument("--forest-max-depth", type=int, default=10)
+    train.add_argument("--forest-min-samples-leaf", type=int, default=2)
+    train.add_argument("--forest-min-samples-split", type=int, default=2)
+    train.add_argument("--forest-min-impurity-decrease", type=float, default=0.0)
+    train.add_argument("--forest-max-features", type=max_features_argument, default="sqrt",
+                       help="Features considered at each forest split: all, sqrt, integer or fraction")
     train.add_argument("--include-knn", action="store_true", help="Also fit and evaluate exact KNN (can use substantial time and storage)")
     train.add_argument("--knn-neighbors", type=int, default=5, help="Number of neighbors for KNN; default 5")
+    train.add_argument("--knn-weights", choices=("uniform", "distance", "distance_squared"), default="uniform",
+                       help="Neighbor weighting for KNN; default uniform")
     train.add_argument("--allow-small-data", action="store_true", help="Pipeline smoke run with <500 samples; reports label this explicitly")
     train.add_argument("--no-plots", action="store_true")
     train.add_argument("--usage-id", help="Required after a usage ledger exists; block historical Test groups before fitting")
@@ -123,7 +151,7 @@ def main(argv=None):
     predict.add_argument("--input", type=Path, required=True)
     predict.add_argument("--output-dir", type=Path, default=Path("."))
     predict.add_argument("--observed-at", help="Offset-aware valuation timestamp; overrides valuation_time in JSON")
-    predict.add_argument("--model", choices=("global_median", "grouped_median", "linear_regression", "ridge_regression", "decision_tree", "knn"))
+    predict.add_argument("--model", choices=("global_median", "grouped_median", "linear_regression", "ridge_regression", "decision_tree", "random_forest", "knn"))
     args = parser.parse_args(argv)
     try:
         if args.command == "prepare-development":
@@ -214,7 +242,15 @@ def main(argv=None):
                                   plots=not args.no_plots, tree_max_depth=args.tree_max_depth,
                                   tree_min_samples_leaf=args.tree_min_samples_leaf, usage_id=args.usage_id,
                                   review_id=args.review_id, split_id=args.split_id, include_knn=args.include_knn,
-                                  knn_neighbors=args.knn_neighbors)
+                                  knn_neighbors=args.knn_neighbors, tree_min_samples_split=args.tree_min_samples_split,
+                                  tree_max_features=args.tree_max_features, include_forest=args.include_forest,
+                                  forest_n_estimators=args.forest_n_estimators, forest_max_depth=args.forest_max_depth,
+                                  forest_min_samples_leaf=args.forest_min_samples_leaf,
+                                  forest_min_samples_split=args.forest_min_samples_split,
+                                  forest_max_features=args.forest_max_features,
+                                  tree_min_impurity_decrease=args.tree_min_impurity_decrease,
+                                  forest_min_impurity_decrease=args.forest_min_impurity_decrease,
+                                  knn_weights=args.knn_weights)
             print(json.dumps({"run_id": result["run_id"], "dataset_id": result["dataset_id"],
                               "partition_sizes": result["partition_sizes"], "selected_model": result["selected_model"],
                               "linear_converged": result["linear_converged"], "linear_iterations": result["linear_iterations"],

@@ -2,13 +2,13 @@
 
 Dự án dự đoán **giá rao bán xe đã qua sử dụng, 4–9 chỗ** tại Việt Nam: thu thập dữ liệu → kiểm tra chất lượng → tiền xử lý → huấn luyện → đánh giá → dự đoán.
 
-**Thuật toán ML cốt lõi tự cài bằng Python và NumPy**, gồm hai baseline trung vị, Linear Regression bằng Batch Gradient Descent, Decision Tree và KNN hồi quy tùy chọn. Không dùng Scikit-learn, TensorFlow, PyTorch, XGBoost, LightGBM hoặc CatBoost để thay thế thuật toán. Matplotlib dùng vẽ biểu đồ; Requests và Beautiful Soup dùng cho crawler.
+**Thuật toán ML cốt lõi tự cài bằng Python và NumPy**, gồm hai baseline trung vị, Linear Regression bằng Batch Gradient Descent, Decision Tree, Random Forest và KNN hồi quy tùy chọn. Không dùng Scikit-learn, TensorFlow, PyTorch, XGBoost, LightGBM hoặc CatBoost để thay thế thuật toán. Matplotlib dùng vẽ biểu đồ; Requests và Beautiful Soup dùng cho crawler.
 
 Crawler tự xây dựng, không dùng Scrapy; có spider Bonbanh, Chợ Tốt Xe và JSON-LD mẫu. Tuổi xe được tính theo thời điểm quan sát/định giá, múi giờ UTC+7.
 
 ## 1. Chạy trên Google Colab
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kalash1022/used-car-price-prediction/blob/main/notebooks/Car_Crawler_Visual.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kalash1022/used-car-price-prediction/blob/forest-tree-optimization-20261213/notebooks/Car_Crawler_Visual.ipynb)
 
 Notebook chính: [Car_Crawler_Visual.ipynb](notebooks/Car_Crawler_Visual.ipynb). Mã Python được mở thành từng ô để đọc/sửa, chia theo chương: thuật toán, pipeline ML, spider, engine và demo. Model cùng metadata đã được nhúng sẵn.
 
@@ -28,7 +28,7 @@ Yêu cầu **Git và Python 3.11+**; khuyến nghị Python 3.11. Chạy trong t
 ### Windows PowerShell
 
 ```powershell
-git clone https://github.com/Kalash1022/used-car-price-prediction.git
+git clone --branch forest-tree-optimization-20261213 https://github.com/Kalash1022/used-car-price-prediction.git
 cd used-car-price-prediction
 python -m venv .venv
 & '.\.venv\Scripts\python.exe' -m pip install --upgrade pip
@@ -40,7 +40,7 @@ Không cần activate môi trường; các lệnh bên dưới gọi trực ti�
 ### Linux / macOS
 
 ```bash
-git clone https://github.com/Kalash1022/used-car-price-prediction.git
+git clone --branch forest-tree-optimization-20261213 https://github.com/Kalash1022/used-car-price-prediction.git
 cd used-car-price-prediction
 python3 -m venv .venv
 source .venv/bin/activate
@@ -97,7 +97,7 @@ Pipeline `Preprocessor` tính trung vị kilomet từ dữ liệu fit, thay giá
 & '.\.venv\Scripts\python.exe' -m scripts.export_mileage_median_20261211
 ```
 
-Kết quả nằm trong `data/derived/used-cars-v1-d35c47b5b4f3a7ac-mileage-median/`. Hai CSV chỉ là bảng đối chiếu: `mileage` là dữ liệu gốc, `mileage_for_model` là giá trị hiển thị sau điền và `mileage_missing` ghi nhận thiếu ban đầu. Không dùng hai bảng này làm đầu vào huấn luyện: pipeline cần tự fit trên đúng tập Train của lần chạy. Dataset phải tồn tại trong `data/ml/`; thư mục `data/` không có sẵn sau khi clone Git. Lệnh không ghi đè kết quả đã tồn tại; có thể chọn thư mục khác bằng `--output`.
+Kết quả nằm trong `data/derived/used-cars-v1-d35c47b5b4f3a7ac-mileage-median/`. Hai CSV chỉ là bảng đối chiếu: `mileage` là dữ liệu gốc, `mileage_for_model` là giá trị hiển thị sau điền và `mileage_missing` ghi nhận thiếu ban đầu. Không dùng hai bảng này làm đầu vào huấn luyện: pipeline cần tự fit trên đúng tập Train của lần chạy. Dataset phải tồn tại trong `data/ml/`. Lệnh không ghi đè kết quả đã tồn tại; có thể chọn thư mục khác bằng `--output`.
 
 ### Tập Test hồi cứu và quy tắc model mới
 
@@ -166,7 +166,11 @@ Trong run mới, `--model linear_regression` chọn hồi quy không Ridge; `--m
 
 Với dataset development đủ điều kiện theo quy tắc trên, thêm `--include-knn --knn-neighbors 5` vào lệnh `train`. KNN tìm 5 mẫu Train gần nhất theo khoảng cách Euclid trên đặc trưng đã tiền xử lý, rồi lấy trung bình giá. Dùng `--model knn` khi dự đoán từ **run có lưu KNN**. File mẫu `examples/cv_knn.json` cho phép chỉ định các cấu hình KNN trong lệnh `cross-validate --config examples/cv_knn.json`.
 
-KNN lưu ma trận đặc trưng và nhãn Train trong bundle; file model có thể lớn và tính khoảng cách trên tập lớn có thể chậm. Điểm KNN trên Train có thể bao gồm chính mẫu đang xét làm hàng xóm, vì vậy cần dùng Validation để so sánh. Run cũ không tự có KNN; xem thêm [ML_TRAINING.md](docs/ML_TRAINING.md).
+KNN lưu ma trận đặc trưng và nhãn Train trong bundle; file model có thể lớn và tính khoảng cách trên tập lớn có thể chậm. Điểm KNN trên Train có thể bao gồm chính mẫu đang xét làm hàng xóm, vì vậy cần dùng Validation để so sánh. Có thể chọn `--knn-weights distance` hoặc `distance_squared` cho trọng số theo khoảng cách; mặc định là `uniform`. Run cũ không tự có KNN; xem thêm [ML_TRAINING.md](docs/ML_TRAINING.md).
+
+### Cây quyết định và rừng ngẫu nhiên
+
+Thêm `--include-forest` vào lệnh `train` để huấn luyện Random Forest cùng các mô hình mặc định. Điều chỉnh rừng bằng `--forest-n-estimators`, `--forest-max-depth`, `--forest-min-samples-leaf`, `--forest-min-samples-split`, `--forest-max-features`, `--forest-min-impurity-decrease`. Các tùy chọn tương ứng của cây gồm `--tree-max-depth`, `--tree-min-samples-leaf`, `--tree-min-samples-split`, `--tree-max-features`, `--tree-min-impurity-decrease`. Dự đoán từ run có forest bằng `--model random_forest`; ví dụ cấu hình CV ở `examples/cv_trees.json`. Bộ dữ liệu hiện tại cần vượt kiểm tra usage ledger và Test dự phòng; xem [ML_TRAINING.md](docs/ML_TRAINING.md). Các lượt huấn luyện và đánh giá Validation gần đây được tổng hợp trong [báo cáo](reports/optimization_100_20261213.md).
 
 Lệnh train in `RUN_ID`. Đánh giá mặc định trên Validation, dự đoán bằng model vừa huấn luyện:
 
@@ -187,7 +191,7 @@ Khi dataset và artifact của run còn trên máy:
 
 Xuất `train.csv`, `validation.csv`, `test.csv` và `export_manifest.json` vào `data/splits/<split_id>/`. Giữ đúng danh sách ID đã chia; không chia lại. CSV UTF-8 BOM mở được tiếng Việt trong Excel.
 
-Model refit mẫu chỉ kèm metadata cần cho inference; clone/khôi phục demo **không mang theo dataset 513 mẫu hay các tập CSV lịch sử**. Cần dữ liệu cục bộ tương ứng để tái tạo các thực nghiệm đó.
+Model refit mẫu chỉ kèm metadata cần cho inference. Nhánh này có snapshot dữ liệu trong `data/`; `experiments/`, `saved_models/` và các artifact thực nghiệm lớn trong `reports/` vẫn cần được chuẩn bị riêng để khôi phục những run tương ứng.
 
 ## 6. Cấu trúc dự án
 
@@ -200,7 +204,7 @@ notebooks/                   # Notebook chia sẻ, có source/model nhúng
 scripts/                     # Khôi phục demo, xuất Colab/CSV và báo cáo
 tests/                       # Kiểm thử crawler và ML; fixture tổng hợp
 docs/                        # Hướng dẫn, thực nghiệm và điểm tiếp tục
-data/                        # Sinh khi chạy; không commit
+data/                        # Snapshot dữ liệu được chia sẻ trên nhánh này
   checkpoints/crawler.sqlite3
   raw/                       # CSV nguồn và responses HTML/JSON
   processed/                 # CSV crawler chuẩn hóa
@@ -211,7 +215,7 @@ experiments/<run_id>/        # Config, split, metrics, dự đoán, biểu đồ
 saved_models/<run_id>/       # bundle.json: model và preprocessing
 ```
 
-`.venv/`, raw/dataset, SQLite, log, model và lịch sử thực nghiệm được gitignore. Notebook mang theo một snapshot source/model phục vụ demo; cần export lại khi source/model thay đổi:
+`.venv/`, model và lịch sử thực nghiệm được gitignore. Các tệp `data/` đã có trên nhánh được theo dõi; dữ liệu mới trong `data/` vẫn bị gitignore và cần được chủ động thêm. Snapshot `data/` chiếm khoảng 3 GiB sau checkout; bao gồm cả Test dự trữ, cần giữ riêng khỏi quá trình chọn mô hình. Notebook mang theo một snapshot source/model phục vụ demo; cần export lại khi source/model thay đổi:
 
 ```powershell
 & '.\.venv\Scripts\python.exe' -m scripts.export_visual_colab --run-id refit_20261112T014726_ec981a7e
@@ -231,7 +235,7 @@ saved_models/<run_id>/       # bundle.json: model và preprocessing
 - Sao chép 575 quan sát Chợ Tốt từ `D:\DATA`, tương ứng 343 tin riêng biệt, trong đó 305 tin xe cũ; đối chiếu hash 1237 file. Giữ nguyên dữ liệu nguồn.
 - Sửa cách đọc nhãn số chỗ `carseats`. Bổ sung 23 tin còn thiếu: 6 từ mô tả gốc, 17 theo thông số hãng/nhà phân phối có URL; 28 tin chưa rõ cấu hình giữ thiếu. Không giải mã enum số thành số chỗ. Tham chiếu theo dòng xe chưa thay thế xác minh đăng ký/VIN.
 - Dataset chuẩn mới: 991 tin đạt phạm vi (719 Bonbanh + 272 Chợ Tốt). Sau khi giữ riêng 177 Test lịch sử và 84 tin cần rà soát, còn 730 tin: **Train 511 / Validation 109 / Test 110**. Test mới chỉ gồm Chợ Tốt chưa chấm; đây là holdout nguồn offline.
-- Run lịch sử `20261123T135027_24cfd1c2`: từng chọn **Random Forest** bằng MAE Validation 415,38 triệu VND; Test MAE 285,86 triệu, RMSE 480,67 triệu, R² 0,2344. Thuật toán này đã được bỏ khỏi pipeline hiện tại; số liệu được giữ để truy vết và run này cần chọn model còn hỗ trợ khi dự đoán. Không so trực tiếp với Test 100 cũ để kết luận cải thiện.
+- Run lịch sử `20261123T135027_24cfd1c2`: từng chọn **Random Forest** bằng MAE Validation 415,38 triệu VND; Test MAE 285,86 triệu, RMSE 480,67 triệu, R² 0,2344. Forest đã được khôi phục trong pipeline; chưa kiểm tra lại khả năng tải run lịch sử. Không so trực tiếp với Test 100 cũ để kết luận cải thiện.
 - CSV theo mục đích tại `data/partitions/group-35b06d21daeb4ade/`: `train.csv`, `validation.csv`, `test.csv`, `historical_evaluation.csv`, `quarantine.csv`, `excluded.csv`, kèm manifest/hash. Báo cáo và biểu đồ cục bộ tại `reports/chotot_20261123/`. Có CSV riêng 23 tin đã bổ sung và 28 tin cần tra tiếp.
 
 Các bước nhập/bổ sung/tạo dữ liệu cho snapshot hiện tại:

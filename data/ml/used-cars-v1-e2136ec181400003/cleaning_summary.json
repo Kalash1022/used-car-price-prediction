@@ -1,0 +1,44 @@
+{
+  "accepted": {
+    "train": 32564,
+    "validation": 6867
+  },
+  "artifact_sha256": {
+    "changes.csv": "dc2c76baf0e9c0a5a5062d531f7f1b7d555b270fc1d899e5572c05f6741dae20",
+    "excluded.csv": "a6f036686edd87328323e720e0d44beecfc284f9da50d5b9bdb18dfcdcc44cd2",
+    "observations.csv": "5aa34985b520d15bc1308f9157c66db9939f829e06c062f66ac0f2800ebdf87d",
+    "quarantine.csv": "00e4a4efa561d82f4bb1a02c73bd373363ffa49e493a68712f0a95e9adf4368a",
+    "train.csv": "607b19b833dd6bf3ef4ab6afa8dd7bd093d86773ba2c2322156d94017cf311ec",
+    "validation.csv": "ca03e021be999aacc9d7d265b28ada9d52626e3e5aeaf0505460a03a7177ba1f"
+  },
+  "changed_observations": 8203,
+  "dataset_id": "used-cars-v1-e2136ec181400003",
+  "duplicate_candidate_observations": 370,
+  "duplicate_candidate_pairs": 268,
+  "field_change_events": {
+    "brand": 37,
+    "location": 1158,
+    "model": 1676,
+    "origin": 5777
+  },
+  "input": {
+    "train": 33762,
+    "validation": 7233
+  },
+  "parent_dataset_id": "used-cars-v1-dec485021d010071",
+  "parent_split_id": "group-a8b86ddc17b8a764",
+  "quarantine": {
+    "train": 1198,
+    "validation": 366
+  },
+  "quarantine_reasons": {
+    "cross_split_duplicate_candidate_unverified": 370,
+    "description_conflict_seats": 427,
+    "description_conflict_year": 178,
+    "price_ambiguous_description": 31,
+    "price_conflict_description": 583,
+    "price_damaged_vehicle": 1,
+    "price_out_of_range_low": 1
+  },
+  "test_included": false
+}

@@ -1,0 +1,21 @@
+{
+  "artifacts": {
+    "test.csv": "b55af0b9282046e4db1e7670e4905f45b68e3b4592ba8882d630bdb507318cde",
+    "train.csv": "f63ccd09b528341f6b16cfcc7eaf6fc37f1192a8f8fe9af417b8ade2f10bf0e5",
+    "validation.csv": "e42ae3825a525bc2d2b3508e558ee9165feb036cb936a7254513a840b2bcaa9f"
+  },
+  "cross_partition_candidate_pairs_grouped": 2255,
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "limitation": "Retrospective: all samples have prior development exposure. Not an independent or fresh Test.",
+  "seed": 42,
+  "sizes": {
+    "test": 2371,
+    "train": 32564,
+    "validation": 4496
+  },
+  "skipped_candidate_buckets": {},
+  "source_data_manifest_sha256": "dd8996a4926e96c04caa7e83d39217b5ec56f25a239bcccd1ce28a45fedb797f",
+  "source_test_groups_excluded": 6970,
+  "split_id": "group-3a65f6f44dbb8282"
+}

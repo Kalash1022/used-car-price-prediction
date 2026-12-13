@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "purpose": "Conservative model-year engine specifications; inference, not VIN verification",
+  "retrieved_on": "2026-12-11",
+  "references": {
+    "vios2019": {
+      "url": "https://oto.com.vn/thong-so-ky-thuat/toyota-vios-2019-the-he-moi-vua-mo-ban-tai-viet-nam-articleid-55uwk74",
+      "snapshot": "vios_2019_reference.html",
+      "sha256": "7066e0d5f36cbc2a707424bb0331d4b8bd429e54300567f64f02a34f46b057fe",
+      "note": "Vietnam-market 2019 Vios 1.5G CVT, 1.5E CVT and 1.5E MT, 1496 cc; automotive publication, not manufacturer"
+    },
+    "vios2023": {
+      "url": "https://www.toyota.com.vn/PDFs/D23A1354D2A252B2AE1C1AAFF926C3F0.pdf",
+      "snapshot": "toyota_vios_2023.pdf",
+      "sha256": "f9aed678fd5387760a3c976a803337d073b13e0e560ed79e67ea691279bf9b90",
+      "note": "Toyota Vietnam 2023 catalogue, Vios 1.5G-CVT, 1.5E-CVT and 1.5E-MT, 1496 cc"
+    },
+    "vios2024": {
+      "url": "https://www.toyota.com.vn/PDFs/7998F56DE52DEC3E2F464597F5EDF92D.pdf",
+      "snapshot": "toyota_vios_2024.pdf",
+      "sha256": "457c6d17fd2a29df46ec931f6e5440e334e362ef253a5d245e3b04f521dd5098",
+      "note": "Toyota Vietnam January 2024 catalogue, Vios 1.5G-CVT, 1.5E-CVT and 1.5E-MT, 1496 cc"
+    },
+    "innova2020": {
+      "url": "https://danang.toyota.com.vn/toyota-innova-va-toyota-yaris-2020-tang-tien-nghi-gia-hop-ly",
+      "snapshot": "toyota_innova_2020.html",
+      "sha256": "86526e32c79d293636f632dd08b7fde7fe5046c7f638372c46b9f6eee3ad5585",
+      "note": "Toyota Da Nang 2020 Innova 2.0E MT, gasoline, 1998 cc and 8 seats"
+    },
+    "cross2023": {
+      "url": "https://www.toyota.com.vn/tin-tuc/thong-tin-bo-tro/toyota-corolla-cross-36361",
+      "snapshot": "toyota_cross_2023.html",
+      "sha256": "4a04055d42fbcc37b3e87417cedc7e1862e93f21fd5b97ca01f07da913718e50",
+      "note": "Toyota Vietnam Corolla Cross 2023 specification table; 1.8V and 1.8G gasoline, 1798 cc"
+    }
+  },
+  "rules": [
+    {"id": "vios2019-g-cvt", "reference": "vios2019", "brand": "Toyota", "model": "Vios", "year": 2019, "trim": "1.5 G CVT", "fuel": "gasoline", "transmission": "automatic", "origin": "trong nước", "engine_cc": 1496},
+    {"id": "vios2019-e-cvt", "reference": "vios2019", "brand": "Toyota", "model": "Vios", "year": 2019, "trim": "1.5 E CVT", "fuel": "gasoline", "transmission": "automatic", "origin": "trong nước", "engine_cc": 1496},
+    {"id": "vios2023-g-cvt", "reference": "vios2023", "brand": "Toyota", "model": "Vios", "year": 2023, "trim": "1.5 G CVT", "fuel": "gasoline", "transmission": "automatic", "origin": "trong nước", "engine_cc": 1496},
+    {"id": "vios2024-g-cvt", "reference": "vios2024", "brand": "Toyota", "model": "Vios", "year": 2024, "trim": "1.5 G CVT", "fuel": "gasoline", "transmission": "automatic", "origin": "trong nước", "engine_cc": 1496},
+    {"id": "vios2024-e-cvt", "reference": "vios2024", "brand": "Toyota", "model": "Vios", "year": 2024, "trim": "1.5 E CVT", "fuel": "gasoline", "transmission": "automatic", "origin": "trong nước", "engine_cc": 1496},
+    {"id": "innova2020-e-mt", "reference": "innova2020", "brand": "Toyota", "model": "Innova", "year": 2020, "trim": "2.0E", "fuel": "gasoline", "transmission": "manual", "origin": "trong nước", "engine_cc": 1998},
+    {"id": "cross2023-v", "reference": "cross2023", "brand": "Toyota", "model": "Corolla Cross", "year": 2023, "trim": "1.8 V", "fuel": "gasoline", "transmission": "automatic", "origin": "imported", "engine_cc": 1798},
+    {"id": "cross2023-g", "reference": "cross2023", "brand": "Toyota", "model": "Corolla Cross", "year": 2023, "trim": "1.8 G", "fuel": "gasoline", "transmission": "automatic", "origin": "imported", "engine_cc": 1798}
+  ]
+}

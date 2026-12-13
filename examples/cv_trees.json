@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "candidates": [
+    {"name": "grouped_median", "model": "grouped_median", "params": {"min_group_size": 20}},
+    {"name": "tree_depth_10_leaf_2", "model": "decision_tree", "params": {"max_depth": 10, "min_samples_leaf": 2}},
+    {"name": "tree_depth_20_leaf_5", "model": "decision_tree", "params": {"max_depth": 20, "min_samples_leaf": 5}},
+    {"name": "forest_20_depth_10", "model": "random_forest", "params": {"n_estimators": 20, "max_depth": 10, "min_samples_leaf": 2, "max_features": "sqrt"}}
+  ]
+}

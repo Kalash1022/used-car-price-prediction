@@ -1,0 +1,30 @@
+{
+  "artifacts": {
+    "test.csv": {
+      "groups": 6970,
+      "rows": 6970,
+      "sha256": "a9c995afa588590dcdd32c0a9f9082fc16f92e71d7147fbcf47ab00ce31f49a7"
+    },
+    "train.csv": {
+      "groups": 33762,
+      "rows": 33762,
+      "sha256": "cad926e03bc656e61a35444829e3435ee1e18d64586d9a00fce419ef8b970a5b"
+    },
+    "validation.csv": {
+      "groups": 7233,
+      "rows": 7233,
+      "sha256": "80892f16a724265f6d49f9139381d2e17df77616cc5a7622be5251a1f835ca03"
+    }
+  },
+  "dataset_fingerprint": "dec485021d01007171b07509f8405c41023f0819bfb5fc597482af0234212bf4",
+  "dataset_id": "used-cars-v1-dec485021d010071",
+  "encoding": "utf-8-sig",
+  "source_csv_sha256": "485b0433398608e27fc359651f8da994c47dbae585f75ea5dc76bf8b9a85f9f5",
+  "split_file_sha256": "48f4e1e1b99273bcdf1693a3bfcea078a355dff970ae2f0e769f3d566d1acf95",
+  "split_id": "group-a8b86ddc17b8a764",
+  "verified": {
+    "disjoint_group_ids": true,
+    "disjoint_observation_ids": true,
+    "exact_coverage": true
+  }
+}

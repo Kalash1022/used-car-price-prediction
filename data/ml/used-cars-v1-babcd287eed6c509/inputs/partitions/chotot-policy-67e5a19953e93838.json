@@ -1,0 +1,936 @@
+{
+  "candidate_pairs": [
+    {
+      "groups": [
+        "04289e741656c3996253f7080dcc3a9fe40c43c8b28f1d5eed2f17f56766c6ff",
+        "db47cc985cfbb74a936a422f3f304f382e95f2c2452eef8e48636436b5276b13"
+      ],
+      "listings": [
+        "bonbanh:6918663",
+        "bonbanh:7065698"
+      ],
+      "reasons": [
+        "same_source_uploader_and_exact_vehicle_attributes"
+      ]
+    },
+    {
+      "groups": [
+        "08c234e6eeceabe341c6b1a373c2f222321df82a1270c2ba6c51f2fe43d7f330",
+        "8671293bf2c2b509b1de5affdf89d715a8f613d05132ecf4db272b2ee7e3ddad"
+      ],
+      "listings": [
+        "chotot:136004066",
+        "chotot:136006348"
+      ],
+      "reasons": [
+        "same_source_uploader_and_exact_vehicle_attributes"
+      ]
+    },
+    {
+      "groups": [
+        "15bed0fe356f847b1371f990d40c97fdd18e21cea982ea5ec52493cf040cf903",
+        "785a7a4720e8d48eb48beee80404ae0d71da1083ae7de6e93d167e75afc3c490"
+      ],
+      "listings": [
+        "bonbanh:7055651",
+        "chotot:135532587"
+      ],
+      "reasons": [
+        "cross_source_exact_vehicle_attributes_and_positive_mileage"
+      ]
+    },
+    {
+      "groups": [
+        "4b20bb77aec660fa569891c2319319add4bd7322ba745a6dfb09b9c95ef4733a",
+        "bfd114d11e4c04bfb112f73cebe4b044699c38232e734a3593df5b5b3998a7ef"
+      ],
+      "listings": [
+        "bonbanh:6976254",
+        "chotot:135497232"
+      ],
+      "reasons": [
+        "cross_source_exact_vehicle_attributes_and_positive_mileage"
+      ]
+    },
+    {
+      "groups": [
+        "5e75c2b360bbe079ae4dd91b93e0ec80252adb3dfda0adc0a150b73f73988c0d",
+        "a2eca5b8bd1eb01b8b447d2ae83f57bc8cb7aae8a08a09d2b793972a0cd3fe60"
+      ],
+      "listings": [
+        "bonbanh:6829639",
+        "chotot:132734984"
+      ],
+      "reasons": [
+        "cross_source_exact_vehicle_attributes_and_positive_mileage"
+      ]
+    },
+    {
+      "groups": [
+        "7f9742127271791890c7859298a5fd5fa65dbffaab7c281fb4e2f6baa74e6884",
+        "ea4eaa98ba3e5c656b1143f46c78b270e3ac3146fa7f6e06186ef9b63bd3f619"
+      ],
+      "listings": [
+        "bonbanh:7064784",
+        "chotot:135648026"
+      ],
+      "reasons": [
+        "cross_source_exact_vehicle_attributes_and_positive_mileage"
+      ]
+    },
+    {
+      "groups": [
+        "a4bbb07b8cee15138ca545601f23c67cdceef090c1ae1f4bd6f3ae5502a9fc1e",
+        "b68c4b748b4fb4ce45ad5d45a6e5a54e595ebdbe2fa1c187ef61083be97585dc"
+      ],
+      "listings": [
+        "bonbanh:7066310",
+        "bonbanh:7067177"
+      ],
+      "reasons": [
+        "same_source_uploader_and_exact_vehicle_attributes"
+      ]
+    },
+    {
+      "groups": [
+        "c57f952922b807e7759ebe0cf8f9715d82968fa4ae90bf3f7303b48d2ed5ba47",
+        "ebe7a9a35db3b2849bc7cc9a1197a4a790b51f681c9ed0db00724514617a3a63"
+      ],
+      "listings": [
+        "bonbanh:7027733",
+        "bonbanh:7028153"
+      ],
+      "reasons": [
+        "same_source_uploader_and_exact_vehicle_attributes"
+      ]
+    },
+    {
+      "groups": [
+        "f25e647924f1f45231ed8ce5b5a8a0c35920311f11f752aba3f5f048c558ca33",
+        "f311192274e37e85d1100c16b071232a3551a10f19431321956f3df4c70dde9d"
+      ],
+      "listings": [
+        "bonbanh:7074738",
+        "chotot:136003110"
+      ],
+      "reasons": [
+        "cross_source_exact_vehicle_attributes_and_positive_mileage"
+      ]
+    }
+  ],
+  "policy": {
+    "automatic_vehicle_merges": false,
+    "candidate_rules": [
+      "shared_source_photo_asset",
+      "same_uploader_and_exact_vehicle_attributes",
+      "cross_source_exact_vehicle_attributes_and_positive_mileage"
+    ],
+    "decisions_use_price_or_prediction_errors": false,
+    "known_duplicate_listing_ids": [
+      "7066310",
+      "7027733",
+      "7028153"
+    ],
+    "manual_conflicts": {
+      "135200353": "source_model_mg4_but_title_mg5",
+      "135957968": "source_year_2025_but_title_2026",
+      "135991447": "source_gasoline_but_title_diesel"
+    },
+    "parent_dataset_id": "used-cars-v1-516ac1b464ab4de2",
+    "parent_fingerprint": "516ac1b464ab4de2c1114be02e732a9a2aea2af82866d7ecba9da7eb175d49eb",
+    "protected_test_group_count": 177,
+    "quarantine_low_mileage_flags": true,
+    "quarantine_title_miles": true,
+    "quarantine_unknown_model": true,
+    "removed_group_ids": [
+      "00c33c935ab37d54069759e5965b1631ee8af6d0130357b3ee3d1a8fc0167a25",
+      "0114b29f2987216d5624e605a65e3d6c3e6a786cfec1fcd8c27b3594238c5d24",
+      "04289e741656c3996253f7080dcc3a9fe40c43c8b28f1d5eed2f17f56766c6ff",
+      "044276f44b7daf9b2978b404c9f7e703be8826933911e9bfa59ff8088657ff6d",
+      "046a022a80ac3a0157524c8913a028509031f7070b5c8355248b14d292fe9a4f",
+      "04cc3aed4f1294e376bd63e1a57a328fc4c894f0d7933e747988313850121992",
+      "05e50c2456399a401faf7deffe3c54a5d4c8ee9a72832002bdd31ba77ef2e642",
+      "07b229d36b89b34a7506d4cb46d3208487b7acb9992b21137f186669044909b1",
+      "07c2d81527894ce953a6dc84e11a8d27a3b3ad83404030fd77d7aa231fccf718",
+      "08c234e6eeceabe341c6b1a373c2f222321df82a1270c2ba6c51f2fe43d7f330",
+      "08c9501fec85aeff48e27c821b45e9f494d9de7b6c9c9e1ef41a4a3b3844d698",
+      "0d0e97644427f65966f24ec2b21e4cca5e56a0790f5f4bdf47b0ce04aa2df38f",
+      "0f0a3451755cda88e4dd97a454dffdb2b8c6485526fd3769c2d92af5941530a5",
+      "0fba554a0784c862ced3ced0c7af945933d70f179c9596ce466f7077f213194e",
+      "115ed30fd4a54d2eb661177bf8e1075462e11c5eaa035c48ea379463ac37cd60",
+      "12229719a199f9de03721f0cee1223d52a82004038b89ed309ef4aa3c0bbf8d0",
+      "12cdd3380fede945c668278a662a6d84669fe3c16eea555cf4d86f9cb020d178",
+      "136240f6636af848a7413155805507f8d2791688b63fbc339d8f004dcc3bcee2",
+      "13763afb4566324d8e7d59e714404d2001f14f757a41e481eb235768ad298ec0",
+      "14fd97ad5d22acbe46259d75223d8bc676232a3d6d3e1361b1ec564c23d27172",
+      "15bed0fe356f847b1371f990d40c97fdd18e21cea982ea5ec52493cf040cf903",
+      "17b1aeb9419cb38b26b49ef6777b3074f8577b8f41092fa1ddda7b7224d72abb",
+      "19c5866f04203d7043a6ba52c05e21dfab5590c5fe467bfb2abdc0eecb66b793",
+      "19cc0c54a64062019470d6290ab28fc67f01fd2bd0e3f8c65bd22c3d4eb428e3",
+      "1b64de196ac908ad2eed25ee48d1741f70282ca2bc362857f553867ee16ee827",
+      "1e0227caa0ae1b5d08861ffe29957c6f789215b3ccdbaf5d5be81670eff57099",
+      "1fa6b977644671aca766cc6761034e96c859cbf7780cc91741a1fa2d35638d94",
+      "21c4281b35317651286191d791a585de365128a60b16d87178a85ba80f72a4a3",
+      "22bcb1d5d9e1b668da6721d0a98675c0e61ba5f7fd860b79519603d6d6db13c6",
+      "23529c294975070d1903c00432890e074fed211c6bdc3b53f41ab85dd02683e5",
+      "235612ed238a2a446987efa0b3c1ed88225eb7bf7e455b7c45603615608ec12a",
+      "2939eac8f7abd285761393c18956eb149da430832b20175ff8fe9715affe5839",
+      "29699e51d4bc48ff7f37379886a6ef3843a2c883d94797280a2b765a34adc41b",
+      "29bc3967d522b04793b9f9b77d3d45b65abc1b0f018dc5712125776ea316b82c",
+      "2a7f86e4d2eeb4febced39fc0e16782ab4e244ed84a87570cc3bc1c3f059cc6d",
+      "2acdf4c144012c4e1192b15bc479395806298ad62f83312599f44c01a5a64eaf",
+      "2b202aa71c7eb49f4fa202684fa7d195c3a386192a750ab59cff3359e973bfd3",
+      "2c01f247549531e4104fc666ca9c822c6a73b9611579b1bf2b3bc2a5a819fafa",
+      "2d26e2895d7771d29a450fdc87e26301750cbcb69dff08dd8f3c4681763763ee",
+      "2e96d423a67bfc443b500ca635ba0866803de272100e465a111c68aa93418f92",
+      "31778e4765218f70d9dfab9d49dae48c7bc65cfd36152a7a7ae8669be7de8953",
+      "31ca94a21c7625e793564db1bf2097ae35942150f202cc8823930fc6602f7c15",
+      "32ea7782acaecbf331b62f67e3c61e3834a3eed6e8b2a8e25a5418cca0e638e9",
+      "33753b4b48c718579249246e39412ddb67e5441acc8cdbbdc1ab10c8319aca52",
+      "345bdf72bfc41fa89584bc6e827561242bccec0eb2ea707fae1c1ea21a7a3fe9",
+      "34a13d911dc93aef1294528f17dd779da4f4299a25c1d74377b7f1b9f809d480",
+      "3648a0aba0bfc0889e0d030e8e4ab6f944bca1a453b2bbb3e2cec973a6366d3f",
+      "36dccc220fa0587d019b3a191f196bd6c877aaeff30d8a492e61add3cff467ec",
+      "396dd3fca798e26f4c2c44d94e9a941a16883279c29b844dd82ec7b7ac8a367f",
+      "3aad723184817e5441210b95383b97b21f8f7941a1220d9ed5717460b52938b0",
+      "3ab78a665cf8c9d1a1c421f5af3d5d90d427a9f7ace9209c5b34e3f667958738",
+      "3b2ce92279b5401bb0fb75a1b82c77fe2d8dbc66250fc067df61da7da3ddb302",
+      "3c1defbf69062fad290a8201f1a7011e4e2154ad03339e7f517a2191a6545e9e",
+      "3c48b4de878e3f8156cec664f012bca9baa4ac34797f43212074f84c1421806c",
+      "3d633470f968e305d0e27db0f2a390409766699f3ada273260c8eeb276a4c799",
+      "3f0459065d743ba956fb4c5bb1c27b7d1d556623df6a3584980ce3f0298adeea",
+      "40ed9aa1d40ce7fec216c33826dfb6e0155120d8addab23e1c30717a308d9ca5",
+      "4330961d25b6daf860d4f761dea215c57501d33c6418e558b82dd908f794a492",
+      "43b7c57759000646bf6e3029f718a1fd4b5797595f009dfb97c5bc272d951fff",
+      "44acc9304e1a58b8a3637da818794cf39b81e4ea6ec21160de4810569b1f2f7f",
+      "45513c95b0ceb427f409f0616ca0d36d1be58a6f38a0737c7527a8c2fa6b88fd",
+      "45a3c8410374d7256c8dc2f713f3fea0541be10269bd47c1ac8bd94241d837ec",
+      "4685b61f92cbb3a0db2b059a013040f3ac252d5cb118e4ac62a08c1b561cec6f",
+      "4b20bb77aec660fa569891c2319319add4bd7322ba745a6dfb09b9c95ef4733a",
+      "4b79edf67a28e8da977d280b555f7157932a653d2519347e60f703c60f96ede9",
+      "4ce27ebe1f85fa4a0c42e012d71cc3de85cf91e23257722c03a1d3f544b337b0",
+      "4e89ae1918be9cb098062214064f5c9ff51e78664eba80143ae2dc5352453e79",
+      "4ee7db270991e1b3d9a0d9ddc76671e24092cebeb558131d2900983859068373",
+      "4ef9d983efbf95fb7e2697fa1424f0b43b01bab9374266100bfb28c179a24d29",
+      "5096089184e0414f6d77054bf20ae4f93f0a9be980102208fe38408edab7e99e",
+      "509ae657f13407e6930d15b27d27cfcb7cf972f13e6545c17a8fc9b1e71a288c",
+      "5336a8794bccf0078a1de446a12be8692be2a1dabedd92cf75a6f40766c9b5b5",
+      "5443aa5b86329029c571db28f4d06225add991cf8203cb049dfc04267ce86d3b",
+      "5507640d7cfa3d7ef80655924e2aa8ecc4307b881392e06e49e94acdacd23ca2",
+      "5524139762f2c3e9507a2efbd21bdb79ee835e062ac99600028f4520f2bf738e",
+      "583b4bc35f7a197d6236b316dfec651d7eb657225acd55911b9f14c7d3de9122",
+      "58b50fec120787a909699fc96ca314279924a01097e5d81becdabcd35c9a85dd",
+      "5a97920628b0d538d4b6411a0fa3e09b5358de14d1519622e35b638ad01db6d4",
+      "5ae8a2db76985a2a7114e35d55df139d3ba714e9df19f87561b942ac26bd69f7",
+      "5c35199d17346de8e5f1db65219af6a31fd3e44971f3abaff2a1cd4505c4aea2",
+      "5c3dbb5e117d67382b5761fd1a284d95083d7078c91d086d3bfcc2ef2ae35197",
+      "5cb0f56cfb42dfd16157748139213c4c07b64ad937d40dc4623cc90a1cb84dd9",
+      "5d422e746bd678282a7aeb3e44d12800efa01e6d95c2ee1cb46dc439ae584b4d",
+      "5d8ca78e9897645a18d99c2183aaf4d5cbcc67347ac24185940febc3efca3cf3",
+      "5e75c2b360bbe079ae4dd91b93e0ec80252adb3dfda0adc0a150b73f73988c0d",
+      "5f518bc4cb71d0915097512005b25ed352c7e6fc1b1cb734a25fa2bb92b2a86d",
+      "60ab985f0862a86d518964619bd4db8ec32002b69c848b9e46ba00a83f3659c3",
+      "60b14e57cedd416b6ab2fa56a5f47089bdd61bbcdf18400381850537d332043f",
+      "618e9ad1a5da4b8c6650fa9febe1e1bd821c89cfb4ae1bc101c4653f177d36ab",
+      "64e0dbbc1007b1cf6817d8dc2d9094c3c7e56411279c05b7215351d0db66bebd",
+      "64fb6b5ea37b010d0e4880ccf53e8ca7b692f99f4897f8aa88266050215f013c",
+      "652d4786c97fdf3433a908c99aa4eec186229eb177696f6089b5b4e1141ac4e0",
+      "6556d207b44dac2c8c014e52e5ce0921b5429eea0f54a6e320085509b5058c21",
+      "66a7e949fa21cf5ee21133215191a987f3e3941beab73272aef6a4be23b06801",
+      "67c831b8e905aabcd97141456e81f90afe85a85bec5f036b9604b0d7b69e46a2",
+      "68b9d195979cae475f75b47a7da10546a0ac1fe3be548ccaf7be536af02ec585",
+      "6924f14e9880c9a42d2ab632f9f0d94223ba80b5bea8140ef010228dade1f982",
+      "6f54a314ac2c84d8b94190d563325b40100359c362a4edc5ac888bcdaacc7fee",
+      "6f6609959e2f81286e8cf1440b334036272ce6e880dc0d667b6351d2b24a4ddf",
+      "6f738639744616cd8672e271184d7c9777e2afaad51b2c81e4160dac34c6b14e",
+      "712c411001ee72a0b6005790e9a7058209293dc2d60aad9e7287fdd610b6a5f6",
+      "71340ea8af40dff61c14693bfa8281fe69f069545c6e51fe32112a3dc793bad5",
+      "74630834175d7a96d599bfa7b0f2e5c3bb6c6609ffbe7c20d30eef594f66e0db",
+      "785a7a4720e8d48eb48beee80404ae0d71da1083ae7de6e93d167e75afc3c490",
+      "7870628229be590298fa0fccb7b79c4b19ae90419771e07b1c195584e60f7de6",
+      "795467559317b276571b3d1be07cd509cec975e930d32b840a28942f47696e2d",
+      "7a2912e7f562721c8979d03cf62da198ccc3385f125944f26f9fb5d6d9a2d16c",
+      "7be1808f1c7a5764b38c1e5b989752dbc4bf61175db6fd35ea08d2c4c44c38d0",
+      "7d2217275d80db2343c415210c74355b29809868ed81d9994ea267bf596a0d35",
+      "7ded34c065dcf568334e00e3655bcae8008e71c2385302398f0d27f5e8d7b1ef",
+      "7e449699ff410d021d01b182638106927ff4a7f9a3602342b3a22f2e4e33913b",
+      "7eb101eab602f67af87215941a4ffbb2b9fad973c5f41eb2a376f86e678df48e",
+      "7ecc9c0f0321ea3cbeca16c8dee36dcf40ed0ea7b6862bb3425c8b25e3a8460f",
+      "7f9742127271791890c7859298a5fd5fa65dbffaab7c281fb4e2f6baa74e6884",
+      "804f179106a845f699cad6ba0c6d57fd988a1ed45b579b64037e0c40d96a958d",
+      "82400552b903b0c19dfe7bdaa61cbcd2fcde9ba1b5676f3c6e7c83321b348ed9",
+      "82eae5af20c448ef3281333e627e0e9b01c3f8a8215c81c521f0a25751d65a23",
+      "82f0e0e012c11be8d83cfaa0f865b4bd4f22af5d72d08acee82e035571af33be",
+      "831c902a78606a051bcac803104e79c9c1dbb3481c59d92d1f0ffa3040c5b2d7",
+      "863f7a194258f7a4704ea8616c980d8cec632fdf027f9ba04e279ae166e9fa5b",
+      "8671293bf2c2b509b1de5affdf89d715a8f613d05132ecf4db272b2ee7e3ddad",
+      "86a3950f6399403ed7a566f887558ca1c56946087125106ab12f6064a4b022bf",
+      "87bc1545cfed76d321342538cb13867d5b7863bbc58242402641acd425ff5e3f",
+      "884fce663bda754ee3821e25e7ba91a00b5b299eb35ef34a0050d3781b48f1dc",
+      "889334d3c443aeeb5e56c79d4cb6ac710185e243279bed6f62af6d57df9f7aaf",
+      "893568044fcd829d1c9b789dca7fbbdb2fef614dd7bdaf7cb93a62afb5dab1fa",
+      "89889d312c60bd939223bd51b7d3f448dc697fc8a4c57b27552dcc52fd148bb6",
+      "8b3fd535745dc6a0642ae28918a3642a5b5591e281d595f64fa111eb58f84799",
+      "8b855901ab45d752bafc0bf253f356c3f2a3cc4fd553313b1de7b6db915492fb",
+      "8bcf842b38e31018d12c944f1f7f5316c6d34393c2674a50fa07267034390dab",
+      "9050a60ad95024515b1c392273800819b40ba0ea85c61ecc14b349f85d06f3b7",
+      "911d35748b06416790e5adc0c0094bfdea9c9f42984fcee65be4e3e2959b5a2c",
+      "933d6d40571e34edb80fa1e61c0a9199334ca594a855596bbb0554f12217b891",
+      "93ec32a94fa4e6d64a2f0dd3b6950295880ef3577ab89a69047a01e7f88b79af",
+      "94af5716515f403688a6e954b8949ac41bcbd694c737b409615dce87ab31af8a",
+      "95356e0c3d90a9ca1111219c80eb625d66363e21689b28906287caeba052d87b",
+      "954a362498d9e88d5f7844ef0d49730085af91af20a6cacf7168c7b22d22a32e",
+      "97571e52c167f06463480f04c79705c40d8ff3cdd09f26c8966c36fede3b265c",
+      "98344f6ab1f85df370c050ceb61333970048c8b0101b440f718be441e8d9c5b8",
+      "9858d5da1d2b9d6a850a247da75905aefb2545f02ca64c88ad39cd2c4909c407",
+      "9894fd4c1eabb385086707b3bdfc8cfcdfbb54a310b7a83f3d749d772268c058",
+      "99bbc75612bfb9fc0aea2ef30ffc90056dc39a1c19ee7e4a122e16a90d77319a",
+      "99e5443613f318b78a824deaa2f970d256f249c2f873fa9c15d9e521fd7cfdc9",
+      "9b0b8f44083a3091f64670749b0bd19c239bacd7353f862ccb9d3bfa5ea983c9",
+      "9c85896f0d66278b648f176438e212d930e285d4e9bdf96329982e142a625419",
+      "9c898f47ce42795e5a8700a2fd0c5cb191f9b9030aae69a614e941624e83bab3",
+      "9da7fbeb52e02f39920e6d568ce8717948f47c88357b71e743a8a03b94157c94",
+      "9e3ced53397e4a927c297a740b55bc0727b18703e5d2080ec5deee18df522b84",
+      "9fd983bedfb2cbf5a73cba09443b4c7074f633e45c912ad2d566f1c05042ba84",
+      "a257e3e4e1b8c99edd887cec935717eff0ac57e7d4cecbad3b7f1ea4313407bf",
+      "a2eca5b8bd1eb01b8b447d2ae83f57bc8cb7aae8a08a09d2b793972a0cd3fe60",
+      "a3230b99eccb7de1bf087cdb31c5e91393f451eb2b0a90309c0dfba6ab818ad1",
+      "a403d064e41b0863de51d72089c7952a15c0eb60af74d20c6bb2bebb923c7b3c",
+      "a4bbb07b8cee15138ca545601f23c67cdceef090c1ae1f4bd6f3ae5502a9fc1e",
+      "a62a084b1d1528d084e5c9db62ae0eaeabab9002608e6829dd4dea4e88dd8109",
+      "a6e18f26fad42fee3888902d8bf76d5901b7dc65632063f6c5a51b107455ef90",
+      "a6f0853b84c5acc22349227ef6def2aeb85c4c0c77b3b51f037306fcf8412988",
+      "a7ae8f712f7d1693dca62a457092f39565899dd35966c6f50a4ac92b8540e7a6",
+      "a836ca2f20aeb750cc11ebeb8c6fedf47d2f72d68db0c07c282b31dbb0e95740",
+      "a97b598256a83a776a7e951bcb80e2ee20394fe5cc766feb4257938f794e4fb7",
+      "aaa456a29045fea87a22f65d3ae92fba3af24b59433329b13cb8aee1c8313d5f",
+      "ac430d3357445cf6bfa7a75e2812be4493c41de77699627ac82717fb530df43b",
+      "ac95076610584ca988ecd3e1b5d469a6ba4ff67434c9ac099827935daccb09d9",
+      "ade5120a0474bb808be4bad1cebb0ab4e757af9e4cd325d685327e1194ed874e",
+      "afd30128ad990b3bd1bab23daf002b656651aee540ffabd1a34ddfb6bf68c953",
+      "b005079f44c7e589d5e909a5eb3ba583b60bdf0113c084d6d13489c6c15a0398",
+      "b1b647fbcbda6920974c673694bdd893c2be7a89b41719a8db26df8de21cce6b",
+      "b1d23b09a4ed608a2df0e9613549c7b706091c4afdec10d7529086fffaff7745",
+      "b1d8cbc8b8615fcc7f13b0e8c67298f89322d8826e3a93b173d710469419cf3e",
+      "b2096f6646bea086845c43a2a6bcb91eebaf30b38cbccc273b7742788f454865",
+      "b41d4118339baee18b3c9557965fde9df6fa68cb65f4e8953e101322c7bc370f",
+      "b48305a56142c7bf886a6e29d74d356112e5df5c67f1dd68ee9db6d95523d5a9",
+      "b4ebe8b367f8c993cffee70a836f6775afffa22cf4857b9e3ae41035ccd06ee6",
+      "b68c4b748b4fb4ce45ad5d45a6e5a54e595ebdbe2fa1c187ef61083be97585dc",
+      "b70e4f0f06c7140b606ed0faa5c8d3f9b4b9dc84f943e65b8a5e75390695d9bc",
+      "b7f271e0ac5f53f9f6684c1d6eea1e9fda6055b397228bd8a96ec6972c688ce5",
+      "b8fda5b6d9b2f8660b79e430b43f695b0378e9c860c9b1e79f4cd462ceefe692",
+      "ba367cd5181c80bfa4d8eff785203d56d309bef4ff889bc60033e777c66e1769",
+      "bc34d537a656912035344bf53b5b0eb8ba63d7310a1e88e0ddd28c930366d228",
+      "bc8d6098f2b93f4afaa39417ef59784826fd36f3bca6db07d975ab18e07120d5",
+      "bd8eb83168f45c86c41fcea57d9359d570cd613fbae5fecda9ceea4bfc182de6",
+      "be0940e45c0fa1977cb32c08d2df11edf766b0e30ce57ef0d9eb557779c3727d",
+      "be64723109ae4ea2b018ae7ce82c2399b10f3f21c9dc4823f83fbc3f12ee3290",
+      "bed4fa82ac4ae182c07b21a944c812492417efbf06befbfd4363b0e41eb18b18",
+      "bfd114d11e4c04bfb112f73cebe4b044699c38232e734a3593df5b5b3998a7ef",
+      "c262dc24ac65fe189e577bc7b39874cf70aece4db4e4dcb7fd69ae542f816ad2",
+      "c2bba49ddcb9c637977a8347adfd2ce977ee4f8fae21b88a4a1f052dcd588532",
+      "c3cfb65892bb49bebcf44a21c129c4d12758e619d7818c45cfacf4ba22e1378c",
+      "c5368fa4459e2fc2c52ba2d2eb879881b368618e2eb039685613c2ff6e0682f2",
+      "c57f952922b807e7759ebe0cf8f9715d82968fa4ae90bf3f7303b48d2ed5ba47",
+      "c6c853a90e894f9706e8752f9fd1471b2fa0f084f8099763860f40c8122b207d",
+      "ca14c8b747040ff7a8859f409a083ee7a9249e036916f1524c8ce507e797e85d",
+      "ca6a8cbc7a48e11c913302979cd32a93104b68fc0463c64957cb4c08c5915426",
+      "ca9643b954cd60dc7610718c7f6d10f5038dea3e2e977689b2fcfaee881a12e7",
+      "cbd7a2b3f4214516864b19c2bf783c201e2f06467b12561a32954159950fccdc",
+      "ce1a651c3187577ad503e7ce2cd8038f4dad65b4b113cfb11c422af97300d88f",
+      "cf9e65835d7960bd13d6c38e376b8915efd00488405f47c1829147ea158808ff",
+      "d21e8822c14a23dd606c7833a53f28e9a9908b66d23f3cdc959dbbec6b1225bd",
+      "d2242cfa593559eb5f6a8ee7789b339e46c856fc16a0cb000badb1d9b239db52",
+      "d338af7ab2cef27c38a2da40b49e84c876b8216e1bf46f502665089b31b58204",
+      "d37f19f8f606f498ac6ba026f7e5c1a0199672e3352afc6b1db62c01bc173361",
+      "d3a00f03b17dd4c9a526706de548e41036ab1ae203fc06c1941131d8d6fa29e2",
+      "d4830d099074ed493831dbcbf114a807418929b6f03216df713fe5f1bcfa9c0e",
+      "d4af217abd0a78e73a4c5b5fd1f2406e3a3e751a5fbbc8b6c724e93d5da91bec",
+      "d73bb3d047c512392f19949c50560a6ccda14242fd9c0c4f8c09e90789496bbb",
+      "d8c4f418d65c133ba0258dfbd9d6d5c33f3837a21ea551c8fbdcaf93793212f9",
+      "d9d9f941653f2371fcc834db8e7c959c38d7a9eade0732ed37986a58574ebaa2",
+      "db47cc985cfbb74a936a422f3f304f382e95f2c2452eef8e48636436b5276b13",
+      "dc4fe4421528f04530ef36cd102d9fbaabf386182e92032fe57116a42b0592e9",
+      "dded4109308c34f5c1b95f0f4ee7e742b118b857eeabdee53644ccecd4e0751b",
+      "de5ba6aaafd620c02be25cda391c6d3bb02790e4cb19843ed5fd36423296ef78",
+      "deddc60c9d5c922a248d97c8e43321147753c90b6a2648334973b613c1cc4d55",
+      "def35291e94dfd95696a16c2115334f0e3a22e3a50f9f0f1630f029af1fec152",
+      "e04fe0a7c9f2ab2f164067a6896fa6453ad875633e652cf652b351cd3ff6b094",
+      "e076bfd270d264590a8e607bff5b55332d185743904a2bc7f21b59c1126ccc5d",
+      "e0c8a9e9537db3bb95beb29e75effa72d5ce18764e6abf75d5945abc96ad44b2",
+      "e0cd4945b5c869e2b9d108299e013a9d21784a16b4ae5ba3aecd70df4ca386fa",
+      "e10f96f67e9c9472ca5d7e0bac5d66c9e8bc5a2541e2fd1e7fab0291a9ec456e",
+      "e144b1a85bd14b8886db6ee98538fb455a0bf38aeb9f5d20b00437848ec30656",
+      "e3709b6b12e2afab8c4ac4deb0c36706324816c548888aefbd876670d88469ae",
+      "e3967b1af0610b1eaf8f0b41ec717592c51e13dbc12c627c0d49cd8c51725a5c",
+      "e3b421a059fa5b9c0c692807728b59f026a229d07257427bb7516775fbed42bb",
+      "e41a3e31b608cf4695c972a5ca867acdd16efb3eda2d2598c8bfb67174a8a1d6",
+      "e4369066db5317f83fd1a7eb3c60f8e9c459678d92825537d87eba4af654513d",
+      "e4c3f8eaaf0958f8131a85ce74793b83361cfe6cb3b5a0dd183e4ebb2b45374c",
+      "ea4eaa98ba3e5c656b1143f46c78b270e3ac3146fa7f6e06186ef9b63bd3f619",
+      "eb2171896c4c36ba13f93757dc7b2df1f4652c5049ee1f1ce96e0f2d1006949f",
+      "eb66f4d30700717f3bdcf30e269820ce24349dc73ee1fdd5dab1fd02872059b6",
+      "ebe7a9a35db3b2849bc7cc9a1197a4a790b51f681c9ed0db00724514617a3a63",
+      "ebfbfe25da1799a95ed8f88ee9d124e1e6a2097009ccf9e1120407288508ed2e",
+      "ed3af1a93c2e3919deb76895cb32819273e2299f7e9685994d2862a58c0e9f53",
+      "ed8d2fac4a408b79dfa79f2b060550e4b44eec336a74420ccd77813ed03e6fd0",
+      "ee359b7da99592ac603548b575ab320d250eac70b15c420707a81f9005877e33",
+      "ee35aad52f99ee6a3006d61fe1a6239ea7cd3ff5c35f969a7d656ba9fc7b2786",
+      "f02a8766abcd74b38918c96c55294c4a4c92eea256847e20489026738d544c55",
+      "f05cd9384baae98911aa73a5b3023f3ae7df09df814f7823e7ce7e5e76f1866d",
+      "f121e8190c401f5fe5e14885f23966cfdce242b6bccc4b488c1081f11d118a0b",
+      "f25e647924f1f45231ed8ce5b5a8a0c35920311f11f752aba3f5f048c558ca33",
+      "f311192274e37e85d1100c16b071232a3551a10f19431321956f3df4c70dde9d",
+      "f44c6b54ca5304294c418bcb2e9737f7a84a0e6d7165294b9c723d254e9f130e",
+      "f50a1969fb0188a4823f7f78431e75ff2e12bda70f5b30bc4b75b69835bcfbb1",
+      "f5c5dea3a2c71e32e158fbe5e9c0adc286cc08ec5c191b51d2e46d8b95ce943d",
+      "f623822d7968d3b6ec7cff8e581a322149f5932bd1f29c00ef055b63a37dd4b3",
+      "f6532c821bde76fa8bf2b49986bc62d616fd3610c09130e03d6175abd4906b60",
+      "f6a4f8470dce94dd836a4339dddd55f7dcff9b64249c6e267ecb28ac496da7cd",
+      "f6c85710eec9ae3bf8a694e284f9fcf105bdb50c943eba28f820210e9b7091ab",
+      "f7df3bebcde800655c9c83d143b2c6838475901e41119526de4de5662d4d8752",
+      "f855be01563e727f1cddb725e0858d57d105f060e2b6fb222b6ed6e4be836467",
+      "f94d4170439455c89ee2b7d4c7e4709c68cc633b11e8de9848db85f1a06830b8",
+      "f951b2c71a0a48aab16faea587fc42bb7f5ce317b6e23635737abcc004115561",
+      "f9d815d5ae0bdad0d709a7db20797385a2015821d361b9ce4e642adb5d4fe74e",
+      "fa742bbdfb430f8d7b31d64ff9905fe8c34a892433dd2ea54bd74c04fb927174",
+      "faaade9a5db8a8fbf534ccb85f2126b0a1b57b1109e59675e7eb62b60cd2be71",
+      "fc871eb8fe7c29129476c01fc59cabd4491aacd3dc17a1a9999de93deeccf3b3",
+      "fcb422cc11a11cdbc90d8b364164197768b41387f5e3b9ec32071dc45d130feb",
+      "fd39aae8fa11c13b948f95d54d16f470268910821620e1ad09d00657ae297511",
+      "fe232529d43c0ba2b051c97bfd43d63fc46af58059991dfe5a55f4e97a324e85",
+      "fe4baca7809bb0ed70ca863ce75667357949f5ec3385e25d905ec75c2179b8b7",
+      "fec2c7b91e2ab763aca292aa63b071189c3ab60ce2e8a48cae2e17ccccd4ee25",
+      "ff80a6b1a59043f9ec2246a493950dbb1e29b3923217afba1c886d4abf688cab",
+      "ffd8f720bcc52d3d67b573a8db069784c0fce22aa522d03ed7055d3581375341"
+    ],
+    "split_policy": {
+      "previously_previewed_price_ids": [
+        "128822552",
+        "131395400"
+      ],
+      "ratios": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "seed": 42,
+      "test_source": "chotot",
+      "test_type": "offline_source_holdout_not_precollection_temporal_test"
+    },
+    "usage_id": "usage-2258f27cc67b6b06",
+    "version": 1
+  },
+  "quarantine": [
+    {
+      "group_id": "b1d8cbc8b8615fcc7f13b0e8c67298f89322d8826e3a93b173d710469419cf3e",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "e076bfd270d264590a8e607bff5b55332d185743904a2bc7f21b59c1126ccc5d",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "e10f96f67e9c9472ca5d7e0bac5d66c9e8bc5a2541e2fd1e7fab0291a9ec456e",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "6556d207b44dac2c8c014e52e5ce0921b5429eea0f54a6e320085509b5058c21",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "d4830d099074ed493831dbcbf114a807418929b6f03216df713fe5f1bcfa9c0e",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "82f0e0e012c11be8d83cfaa0f865b4bd4f22af5d72d08acee82e035571af33be",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "7870628229be590298fa0fccb7b79c4b19ae90419771e07b1c195584e60f7de6",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "044276f44b7daf9b2978b404c9f7e703be8826933911e9bfa59ff8088657ff6d",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "fe4baca7809bb0ed70ca863ce75667357949f5ec3385e25d905ec75c2179b8b7",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "19c5866f04203d7043a6ba52c05e21dfab5590c5fe467bfb2abdc0eecb66b793",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "4e89ae1918be9cb098062214064f5c9ff51e78664eba80143ae2dc5352453e79",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "d4af217abd0a78e73a4c5b5fd1f2406e3a3e751a5fbbc8b6c724e93d5da91bec",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "5e75c2b360bbe079ae4dd91b93e0ec80252adb3dfda0adc0a150b73f73988c0d",
+      "reasons": [
+        "unresolved_duplicate_candidate"
+      ]
+    },
+    {
+      "group_id": "235612ed238a2a446987efa0b3c1ed88225eb7bf7e455b7c45603615608ec12a",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "a3230b99eccb7de1bf087cdb31c5e91393f451eb2b0a90309c0dfba6ab818ad1",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "5524139762f2c3e9507a2efbd21bdb79ee835e062ac99600028f4520f2bf738e",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "a6f0853b84c5acc22349227ef6def2aeb85c4c0c77b3b51f037306fcf8412988",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "b41d4118339baee18b3c9557965fde9df6fa68cb65f4e8953e101322c7bc370f",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "bfd114d11e4c04bfb112f73cebe4b044699c38232e734a3593df5b5b3998a7ef",
+      "reasons": [
+        "unresolved_duplicate_candidate"
+      ]
+    },
+    {
+      "group_id": "ee35aad52f99ee6a3006d61fe1a6239ea7cd3ff5c35f969a7d656ba9fc7b2786",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "be0940e45c0fa1977cb32c08d2df11edf766b0e30ce57ef0d9eb557779c3727d",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "deddc60c9d5c922a248d97c8e43321147753c90b6a2648334973b613c1cc4d55",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "5c3dbb5e117d67382b5761fd1a284d95083d7078c91d086d3bfcc2ef2ae35197",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "c57f952922b807e7759ebe0cf8f9715d82968fa4ae90bf3f7303b48d2ed5ba47",
+      "reasons": [
+        "previous_unresolved_duplicate_candidate",
+        "unresolved_duplicate_candidate"
+      ]
+    },
+    {
+      "group_id": "ebe7a9a35db3b2849bc7cc9a1197a4a790b51f681c9ed0db00724514617a3a63",
+      "reasons": [
+        "previous_unresolved_duplicate_candidate",
+        "unresolved_duplicate_candidate"
+      ]
+    },
+    {
+      "group_id": "7ecc9c0f0321ea3cbeca16c8dee36dcf40ed0ea7b6862bb3425c8b25e3a8460f",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "f5c5dea3a2c71e32e158fbe5e9c0adc286cc08ec5c191b51d2e46d8b95ce943d",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "2a7f86e4d2eeb4febced39fc0e16782ab4e244ed84a87570cc3bc1c3f059cc6d",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "cf9e65835d7960bd13d6c38e376b8915efd00488405f47c1829147ea158808ff",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "82eae5af20c448ef3281333e627e0e9b01c3f8a8215c81c521f0a25751d65a23",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "45513c95b0ceb427f409f0616ca0d36d1be58a6f38a0737c7527a8c2fa6b88fd",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "de5ba6aaafd620c02be25cda391c6d3bb02790e4cb19843ed5fd36423296ef78",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "5d422e746bd678282a7aeb3e44d12800efa01e6d95c2ee1cb46dc439ae584b4d",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "f44c6b54ca5304294c418bcb2e9737f7a84a0e6d7165294b9c723d254e9f130e",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "831c902a78606a051bcac803104e79c9c1dbb3481c59d92d1f0ffa3040c5b2d7",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "dded4109308c34f5c1b95f0f4ee7e742b118b857eeabdee53644ccecd4e0751b",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "db47cc985cfbb74a936a422f3f304f382e95f2c2452eef8e48636436b5276b13",
+      "reasons": [
+        "unresolved_duplicate_candidate"
+      ]
+    },
+    {
+      "group_id": "b68c4b748b4fb4ce45ad5d45a6e5a54e595ebdbe2fa1c187ef61083be97585dc",
+      "reasons": [
+        "previous_unresolved_duplicate_candidate",
+        "unresolved_duplicate_candidate"
+      ]
+    },
+    {
+      "group_id": "1b64de196ac908ad2eed25ee48d1741f70282ca2bc362857f553867ee16ee827",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "86a3950f6399403ed7a566f887558ca1c56946087125106ab12f6064a4b022bf",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "afd30128ad990b3bd1bab23daf002b656651aee540ffabd1a34ddfb6bf68c953",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "f311192274e37e85d1100c16b071232a3551a10f19431321956f3df4c70dde9d",
+      "reasons": [
+        "unresolved_duplicate_candidate"
+      ]
+    },
+    {
+      "group_id": "f623822d7968d3b6ec7cff8e581a322149f5932bd1f29c00ef055b63a37dd4b3",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "fa742bbdfb430f8d7b31d64ff9905fe8c34a892433dd2ea54bd74c04fb927174",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "29699e51d4bc48ff7f37379886a6ef3843a2c883d94797280a2b765a34adc41b",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "884fce663bda754ee3821e25e7ba91a00b5b299eb35ef34a0050d3781b48f1dc",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "6f6609959e2f81286e8cf1440b334036272ce6e880dc0d667b6351d2b24a4ddf",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "e4369066db5317f83fd1a7eb3c60f8e9c459678d92825537d87eba4af654513d",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "32ea7782acaecbf331b62f67e3c61e3834a3eed6e8b2a8e25a5418cca0e638e9",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "b1d23b09a4ed608a2df0e9613549c7b706091c4afdec10d7529086fffaff7745",
+      "reasons": [
+        "unknown_model_family"
+      ]
+    },
+    {
+      "group_id": "a2eca5b8bd1eb01b8b447d2ae83f57bc8cb7aae8a08a09d2b793972a0cd3fe60",
+      "reasons": [
+        "unresolved_duplicate_candidate"
+      ]
+    },
+    {
+      "group_id": "87bc1545cfed76d321342538cb13867d5b7863bbc58242402641acd425ff5e3f",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "31778e4765218f70d9dfab9d49dae48c7bc65cfd36152a7a7ae8669be7de8953",
+      "reasons": [
+        "title_miles_but_mileage_unit_unconfirmed"
+      ]
+    },
+    {
+      "group_id": "d8c4f418d65c133ba0258dfbd9d6d5c33f3837a21ea551c8fbdcaf93793212f9",
+      "reasons": [
+        "unknown_model_family"
+      ]
+    },
+    {
+      "group_id": "58b50fec120787a909699fc96ca314279924a01097e5d81becdabcd35c9a85dd",
+      "reasons": [
+        "title_miles_but_mileage_unit_unconfirmed"
+      ]
+    },
+    {
+      "group_id": "4b20bb77aec660fa569891c2319319add4bd7322ba745a6dfb09b9c95ef4733a",
+      "reasons": [
+        "unresolved_duplicate_candidate",
+        "title_miles_but_mileage_unit_unconfirmed"
+      ]
+    },
+    {
+      "group_id": "15bed0fe356f847b1371f990d40c97fdd18e21cea982ea5ec52493cf040cf903",
+      "reasons": [
+        "unresolved_duplicate_candidate"
+      ]
+    },
+    {
+      "group_id": "c262dc24ac65fe189e577bc7b39874cf70aece4db4e4dcb7fd69ae542f816ad2",
+      "reasons": [
+        "unknown_model_family"
+      ]
+    },
+    {
+      "group_id": "ea4eaa98ba3e5c656b1143f46c78b270e3ac3146fa7f6e06186ef9b63bd3f619",
+      "reasons": [
+        "unresolved_duplicate_candidate"
+      ]
+    },
+    {
+      "group_id": "7ded34c065dcf568334e00e3655bcae8008e71c2385302398f0d27f5e8d7b1ef",
+      "reasons": [
+        "unknown_model_family"
+      ]
+    },
+    {
+      "group_id": "a7ae8f712f7d1693dca62a457092f39565899dd35966c6f50a4ac92b8540e7a6",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "5c35199d17346de8e5f1db65219af6a31fd3e44971f3abaff2a1cd4505c4aea2",
+      "reasons": [
+        "title_miles_but_mileage_unit_unconfirmed"
+      ]
+    },
+    {
+      "group_id": "712c411001ee72a0b6005790e9a7058209293dc2d60aad9e7287fdd610b6a5f6",
+      "reasons": [
+        "unknown_model_family"
+      ]
+    },
+    {
+      "group_id": "ebfbfe25da1799a95ed8f88ee9d124e1e6a2097009ccf9e1120407288508ed2e",
+      "reasons": [
+        "title_miles_but_mileage_unit_unconfirmed"
+      ]
+    },
+    {
+      "group_id": "1fa6b977644671aca766cc6761034e96c859cbf7780cc91741a1fa2d35638d94",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "3c1defbf69062fad290a8201f1a7011e4e2154ad03339e7f517a2191a6545e9e",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "a97b598256a83a776a7e951bcb80e2ee20394fe5cc766feb4257938f794e4fb7",
+      "reasons": [
+        "source_year_2025_but_title_2026"
+      ]
+    },
+    {
+      "group_id": "b4ebe8b367f8c993cffee70a836f6775afffa22cf4857b9e3ae41035ccd06ee6",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "98344f6ab1f85df370c050ceb61333970048c8b0101b440f718be441e8d9c5b8",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation",
+        "unknown_model_family"
+      ]
+    },
+    {
+      "group_id": "fd39aae8fa11c13b948f95d54d16f470268910821620e1ad09d00657ae297511",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "3d633470f968e305d0e27db0f2a390409766699f3ada273260c8eeb276a4c799",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "7e449699ff410d021d01b182638106927ff4a7f9a3602342b3a22f2e4e33913b",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "f25e647924f1f45231ed8ce5b5a8a0c35920311f11f752aba3f5f048c558ca33",
+      "reasons": [
+        "unresolved_duplicate_candidate"
+      ]
+    },
+    {
+      "group_id": "8671293bf2c2b509b1de5affdf89d715a8f613d05132ecf4db272b2ee7e3ddad",
+      "reasons": [
+        "unresolved_duplicate_candidate"
+      ]
+    },
+    {
+      "group_id": "e41a3e31b608cf4695c972a5ca867acdd16efb3eda2d2598c8bfb67174a8a1d6",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "b7f271e0ac5f53f9f6684c1d6eea1e9fda6055b397228bd8a96ec6972c688ce5",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "3b2ce92279b5401bb0fb75a1b82c77fe2d8dbc66250fc067df61da7da3ddb302",
+      "reasons": [
+        "unknown_model_family"
+      ]
+    },
+    {
+      "group_id": "74630834175d7a96d599bfa7b0f2e5c3bb6c6609ffbe7c20d30eef594f66e0db",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "f94d4170439455c89ee2b7d4c7e4709c68cc633b11e8de9848db85f1a06830b8",
+      "reasons": [
+        "unknown_model_family"
+      ]
+    },
+    {
+      "group_id": "08c234e6eeceabe341c6b1a373c2f222321df82a1270c2ba6c51f2fe43d7f330",
+      "reasons": [
+        "unresolved_duplicate_candidate"
+      ]
+    },
+    {
+      "group_id": "def35291e94dfd95696a16c2115334f0e3a22e3a50f9f0f1630f029af1fec152",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "f6c85710eec9ae3bf8a694e284f9fcf105bdb50c943eba28f820210e9b7091ab",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "9b0b8f44083a3091f64670749b0bd19c239bacd7353f862ccb9d3bfa5ea983c9",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    },
+    {
+      "group_id": "aaa456a29045fea87a22f65d3ae92fba3af24b59433329b13cb8aee1c8313d5f",
+      "reasons": [
+        "older_vehicle_low_mileage_needs_confirmation"
+      ]
+    }
+  ]
+}

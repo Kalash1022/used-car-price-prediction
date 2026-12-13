@@ -1,0 +1,62 @@
+{
+  "accepted": 47965,
+  "candidate_clusters": 34069,
+  "candidate_multi_listing_clusters": 7022,
+  "counts": {
+    "historical_test_group": 281,
+    "mileage_marked_missing": 6411,
+    "possible_historical_test_duplicate": 418
+  },
+  "csv_output": "data\\partitions\\group-f5b7a48bf7f826a4",
+  "dataset_id": "used-cars-v1-7fa7fb799a1e8a8d",
+  "excluded": 699,
+  "exports": {
+    "test.csv": {
+      "groups": 7077,
+      "rows": 7077,
+      "sha256": "1d71901292c2835412629c19fa00a85c5cdd50a32f87e056bd53e14422e06ab5"
+    },
+    "train.csv": {
+      "groups": 33655,
+      "rows": 33655,
+      "sha256": "e45d10cc2b91406bab546c04bade18ba0984a37dec77cde92e2aee94f780b42a"
+    },
+    "validation.csv": {
+      "groups": 7233,
+      "rows": 7233,
+      "sha256": "80892f16a724265f6d49f9139381d2e17df77616cc5a7622be5251a1f835ca03"
+    }
+  },
+  "largest_candidate_cluster": 20,
+  "partitions": {
+    "test": {
+      "rows": 7077,
+      "sources": {
+        "bonbanh": 3265,
+        "chotot": 2942,
+        "oto": 870
+      }
+    },
+    "train": {
+      "rows": 33655,
+      "sources": {
+        "bonbanh": 15170,
+        "chotot": 14080,
+        "oto": 4405
+      }
+    },
+    "validation": {
+      "rows": 7233,
+      "sources": {
+        "bonbanh": 3277,
+        "chotot": 3023,
+        "oto": 933
+      }
+    }
+  },
+  "seed": 42,
+  "source": "D:\\DATA\\data\\datasets\\used-cars-v1-cefc90b244c173b6\\observations.csv",
+  "source_rows": 48664,
+  "source_sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044",
+  "split_id": "group-f5b7a48bf7f826a4"
+}

@@ -1,0 +1,115 @@
+{
+  "accepted": 39431,
+  "artifacts": {
+    "changes.csv": "dc2c76baf0e9c0a5a5062d531f7f1b7d555b270fc1d899e5572c05f6741dae20",
+    "excluded.csv": "a6f036686edd87328323e720e0d44beecfc284f9da50d5b9bdb18dfcdcc44cd2",
+    "observations.csv": "5aa34985b520d15bc1308f9157c66db9939f829e06c062f66ac0f2800ebdf87d",
+    "quarantine.csv": "00e4a4efa561d82f4bb1a02c73bd373363ffa49e493a68712f0a95e9adf4368a",
+    "train.csv": "607b19b833dd6bf3ef4ab6afa8dd7bd093d86773ba2c2322156d94017cf311ec",
+    "validation.csv": "ca03e021be999aacc9d7d265b28ada9d52626e3e5aeaf0505460a03a7177ba1f"
+  },
+  "crawler_schema_version": 2,
+  "dataset_id": "used-cars-v1-e2136ec181400003",
+  "excluded": 1564,
+  "fingerprint": "e2136ec1814000032228eb1638fceb1d8b6b68dafd95b5c79146bef7d5687c65",
+  "git_commit": "ab057e102da011477b68154aa9a3d4c03e25ffa0",
+  "implementation_sha256": "9eee317b00df78e4f3d6466ee965b4eab09b01ba770b47954c79b85d839ca72c",
+  "input_observations": 40995,
+  "inputs": [
+    {
+      "archived_path": "inputs/parent/manifest.json",
+      "bytes": 2935,
+      "path": "parent/manifest.json",
+      "sha256": "ef12e49dfde18ac1b636cea6e2d1d6267ad5485b6cc1bc73534f9aeef4431550"
+    },
+    {
+      "archived_path": "inputs/split/export_manifest.json",
+      "bytes": 992,
+      "path": "split/export_manifest.json",
+      "sha256": "5a22bff91e699b41aafade393a0a6cabad24b81767117c1ac4d46759164c3112"
+    },
+    {
+      "archived_path": "inputs/split/train.csv",
+      "bytes": 23250915,
+      "path": "split/train.csv",
+      "sha256": "cad926e03bc656e61a35444829e3435ee1e18d64586d9a00fce419ef8b970a5b"
+    },
+    {
+      "archived_path": "inputs/split/validation.csv",
+      "bytes": 4986678,
+      "path": "split/validation.csv",
+      "sha256": "80892f16a724265f6d49f9139381d2e17df77616cc5a7622be5251a1f835ca03"
+    },
+    {
+      "archived_path": "inputs/audit/summary.json",
+      "bytes": 4471,
+      "path": "audit/summary.json",
+      "sha256": "99ee45139e9d9b82e866e9a64c243416710f15c983e4db376ca52240d7ee60be"
+    },
+    {
+      "archived_path": "inputs/audit/cross_split_duplicate_candidates.csv",
+      "bytes": 125908,
+      "path": "audit/cross_split_duplicate_candidates.csv",
+      "sha256": "224c5b0061a5f87569d9a264c41ddd99ca09d5edc970dcdff704c0094a1bf2b8"
+    },
+    {
+      "archived_path": "inputs/implementation/cleaning_rules.py",
+      "bytes": 1996,
+      "path": "implementation/cleaning_rules.py",
+      "sha256": "ba65fe915a2db42e6d75469e30467399cdda92d82920ec1ecac8d6699c1ce3a7"
+    },
+    {
+      "archived_path": "inputs/implementation/clean_development.py",
+      "bytes": 12455,
+      "path": "implementation/clean_development.py",
+      "sha256": "a27c5d8dd6567fabdd5ace2cb7516ef39280c438c335cfaa48c6e593b87e756a"
+    }
+  ],
+  "ml_schema_version": 1,
+  "pipeline_version": 2,
+  "policy": {
+    "category_rule_scope": "explicit_exact_aliases_and_unicode_NFC",
+    "category_rules": "inputs/implementation/cleaning_rules.py",
+    "condition": "used",
+    "cross_split_candidate_action": "quarantine_both_without_claiming_identity",
+    "existing_assignments_preserved": true,
+    "held_out_test_included": false,
+    "imputation": "not_performed",
+    "limitations": [
+      "No record or price evidence manually verified",
+      "Train and validation have prior model exposure",
+      "New independent time-based Test and current usage ledger required"
+    ],
+    "max_seats": 9,
+    "min_seats": 4,
+    "parent_dataset_id": "used-cars-v1-dec485021d010071",
+    "parent_fingerprint": "dec485021d01007171b07509f8405c41023f0819bfb5fc597482af0234212bf4",
+    "parent_split_id": "group-a8b86ddc17b8a764",
+    "quality_flags_quarantined": [
+      "description_conflict_seats",
+      "description_conflict_year",
+      "price_ambiguous_description",
+      "price_conflict_description",
+      "price_damaged_vehicle",
+      "price_out_of_range_low"
+    ],
+    "scope": "historical_train_and_validation_only",
+    "timezone": "UTC+07:00",
+    "unverified_mileage": "retain_parent_missing"
+  },
+  "snapshot_ids": [
+    "20261112_010517_775899_ede5eb",
+    "20261112_011153_645081_f4dfba",
+    "20261112_014050_107560_45ee9f",
+    "20261123_140434_436221_b2524f",
+    "20261123_141927_569256_e338c1",
+    "20261123_194410_641025_3c6aee",
+    "20261123_195539_270279_f04ffb",
+    "20261129_140122_110854_a340ab",
+    "20261130_122143_309738_1512ce",
+    "20261208_132008_515545_89df1c",
+    "20261208_132452_367884_ffd6f9",
+    "20261209_231849_512790_708f1b",
+    "20261210_143416_676621_ba4792_price_review"
+  ]
+}

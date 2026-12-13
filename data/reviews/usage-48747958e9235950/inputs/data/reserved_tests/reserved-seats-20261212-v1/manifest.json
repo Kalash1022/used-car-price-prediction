@@ -1,0 +1,36 @@
+{
+  "artifacts": {
+    "changes.csv": "031c3224bf1e0a83805cd92f73f59880dd59c24666eaecaabbd44a0520055d38",
+    "deferred.csv": "c24a53270abf3990da5e3b0ecdd95caac8726f1a0f15d52ee5c7b169117e9ed2",
+    "groups.json": "1105b3e275d1e5aee18d353ed7e6d1c35fbbb17d70e1598d4087921d4585fefd",
+    "policy.json": "5fa453b6ba6a2c73ac44da15d43040b97ba628903ce9054c4a9dbad6b96c0e0f",
+    "test_candidates.csv": "74501e0b00d6725a6e2466943e28a97957b9967ad5a3370e275edb655e8ea257"
+  },
+  "audit_queue_sha256": "b0c2afd7f71ec3495080c686f77c4f06a4d6985d863017fc574e82709b50c582",
+  "deferred_reason_counts": {
+    "description_ambiguous_seats": 6,
+    "description_ambiguous_year": 4,
+    "description_conflict_year": 50,
+    "possible_duplicate_with_seen_listing": 2299,
+    "possible_duplicate_within_candidate_pool": 1029,
+    "price_ambiguous_description": 6,
+    "price_conflict_description": 132,
+    "seat_evidence_missing": 6152,
+    "title_description_seat_claims_differ": 1,
+    "title_does_not_confirm_brand_model": 1068,
+    "title_seat_claim_outside_4_to_9": 5,
+    "title_year_disagrees_or_is_ambiguous": 285
+  },
+  "deferred_rows": 6172,
+  "description_hints_sha256": "230dc8cc1bcef031c6f66ea80d840db03f9761f8d57ff501a4ab43ff2e45e569",
+  "evaluated": false,
+  "group_count": 6194,
+  "groups_sha256": "1105b3e275d1e5aee18d353ed7e6d1c35fbbb17d70e1598d4087921d4585fefd",
+  "id": "reserved-seats-20261212-v1",
+  "kind": "reserved_test_candidates",
+  "provisional_test_rows": 22,
+  "schema_version": 1,
+  "script_sha256": "abb85e55bd86696a2f421135c4be729609e1fa32386cf247263b2966662aea36",
+  "source_dataset": "used-cars-v1-cefc90b244c173b6",
+  "source_excluded_sha256": "da8b488b73f0c45eaef6f19fc2ba6fa16b6c5962ba9a5441a133f187843797a8"
+}

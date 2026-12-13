@@ -1,0 +1,527 @@
+{
+  "artifacts": {
+    "candidates.json": "52c7ae670e8df50dd92fcc37ab6a58f38a4cd5c999c52729d6f560319ce67f26",
+    "fold_models/fold_00/forest_depth_10_leaf_1.json": "c1a36633acd3660a731a814af870e97e596219154ab101aa2370f4ba863849a5",
+    "fold_models/fold_00/forest_depth_10_leaf_2.json": "a0b17b1bf6bcdd80c7765c902b1bd7a1b9bc9128bc366c9fa7f28e8ae1484ef1",
+    "fold_models/fold_00/forest_depth_6_leaf_3.json": "e1ed6e906bb52234ae86dabccfbb3c25955660c04356c92c675e44d98c8830bd",
+    "fold_models/fold_00/global_median.json": "b36491125ffda377e5ddb6e4db6024c3635e0cbbb35cfd24f1abb61ecc5b80cc",
+    "fold_models/fold_00/grouped_median.json": "88cf1df5c806afca1963499a587da5b4d325b480854e03c68a4d4513686ce931",
+    "fold_models/fold_00/linear_ridge_0.json": "7a5f5bf8e043c31a191b4ffd3e5bdcd92b5f989f337352584556446a11c6a3fc",
+    "fold_models/fold_00/linear_ridge_0p01.json": "5bed4d05ae2abbcdc591c652206ee785ad616b15badf3dc887aa7b279a9e6d18",
+    "fold_models/fold_00/tree_depth_6_leaf_5.json": "0361f0e9e39511ddc7f7f0b8d41af8e5f70c95b92dd58cfb7ae7504cd982b75d",
+    "fold_models/fold_00/tree_depth_8_leaf_2.json": "678cafca9530f8bae874dc86877dedd795f8f906eeb7ebba003ea0d75742dc5f",
+    "fold_models/fold_01/forest_depth_10_leaf_1.json": "7d9e5e067477bee13981fc7967a145e5ff710f2083e9ff9a7665564bb188fe0e",
+    "fold_models/fold_01/forest_depth_10_leaf_2.json": "358b0900aa5ba981292ba966b763ac2c96f25ef76c2bbb8b8d9eebd2542af48c",
+    "fold_models/fold_01/forest_depth_6_leaf_3.json": "e863fc4d92ab15c6b125739e8ec453180ad762783e253b08922ef66e434c9227",
+    "fold_models/fold_01/global_median.json": "8840b518856d029ab048b0091abe814d199021292092168961abf21087550cfb",
+    "fold_models/fold_01/grouped_median.json": "48484eaa470a732c2bbb0c975414bfed1b7539ed96632c49c49faf8ca2390bf2",
+    "fold_models/fold_01/linear_ridge_0.json": "3f4163fe4f4533ebea41157a0050149c01302459f740fa025296a8488092ff1b",
+    "fold_models/fold_01/linear_ridge_0p01.json": "4f995115b386b3b1a19682061264cc0739bf0a9e1d18c949f14aa2ef87cf63b2",
+    "fold_models/fold_01/tree_depth_6_leaf_5.json": "fd55018f316d66537ac4b96aff37a44fc6df301a6efefb8bfe1860e29a10dbe5",
+    "fold_models/fold_01/tree_depth_8_leaf_2.json": "c1206c70d93d649a5d39ab9841b34265cf1ba7318e0bbc8ba26a5a1ef8c6af1f",
+    "fold_models/fold_02/forest_depth_10_leaf_1.json": "241694b2896e41d28e9b1f196988d3438e88bfd94f566e5ee62fbf4287bfd43d",
+    "fold_models/fold_02/forest_depth_10_leaf_2.json": "95e1524a11f91eb824779e5a03582a5ec821d23ad14f0a17d4d9ae9daf880c69",
+    "fold_models/fold_02/forest_depth_6_leaf_3.json": "03d39627c10dfd85f6770a9460cb23abb313e237c6e7e120d0e7dc7a023dfee5",
+    "fold_models/fold_02/global_median.json": "b5cf3b2ee3ac901fb537c27c7eeec0453b352330016755890a3559af06c51889",
+    "fold_models/fold_02/grouped_median.json": "355339a91a5de0dc66b6d0d013055162f9ac71b23f342f37fc7d688e3752f33d",
+    "fold_models/fold_02/linear_ridge_0.json": "4b8674136bbefe5e35c7fd6499894663fd280707dcd715617ebb1b66f47fe50b",
+    "fold_models/fold_02/linear_ridge_0p01.json": "7f10414f6112a50dc19db69b5eb4d8e1bd8bce711c20383b346e05a40d41227a",
+    "fold_models/fold_02/tree_depth_6_leaf_5.json": "8b206c14b45fe0e80cffdb27f3c7fd9dcff7cbdc82f19ceecd12fd29dab1d9a7",
+    "fold_models/fold_02/tree_depth_8_leaf_2.json": "6e1dd41585e400aae465b9b62e1e2f5c9b701ae5ece83cfac6291ee2db616965",
+    "fold_models/fold_03/forest_depth_10_leaf_1.json": "f40745df53537e67bd8b1f521ea93beb0206bd036c9dc06f06c9036695be02da",
+    "fold_models/fold_03/forest_depth_10_leaf_2.json": "c9ab914a5473610cbf649c8bc60316129ec6b8b956e67186e1be93e9678ffa12",
+    "fold_models/fold_03/forest_depth_6_leaf_3.json": "a818b3beabd8a1baa8d7abc96cb3950c6e7265c1eaabc89f02a8e930b7a3c135",
+    "fold_models/fold_03/global_median.json": "73c8bdf656740c38d33d6a23e13e579022d4b6d0a47238a7e707e56e6aeaa52d",
+    "fold_models/fold_03/grouped_median.json": "dca969cd72c27046fb4c2b9477fb21374d62e6ddcc6669472190c869862f2665",
+    "fold_models/fold_03/linear_ridge_0.json": "90d6e41ccc3d8b1d589ab28b51edb36d69690c43b438671d9b042ee3aeef5fd8",
+    "fold_models/fold_03/linear_ridge_0p01.json": "5607423454944548f49e2ee853f15965a4a1076f51f5276820bc7aa5e9ab6a29",
+    "fold_models/fold_03/tree_depth_6_leaf_5.json": "cb53fc50ebae3aa9dd436ace6bc988e39314309421f1a44563cc51de20e3363b",
+    "fold_models/fold_03/tree_depth_8_leaf_2.json": "dfa9cb5e5d670a5ce931f61d1c27fe16a5cfb114b46d590af37f8911790820da",
+    "fold_models/fold_04/forest_depth_10_leaf_1.json": "33a69cc711c560aea2fc487cc3f2f8377baa9bd8998c3e95eb303452486beb76",
+    "fold_models/fold_04/forest_depth_10_leaf_2.json": "ac7efee61fba8c0746fbc37063202957fd61d7d40966e519ce61c5bc99a6d207",
+    "fold_models/fold_04/forest_depth_6_leaf_3.json": "52482e2668b85e365daa7bedb03f086407b9fbdaa17b15975ae372f0ae783ef8",
+    "fold_models/fold_04/global_median.json": "b2610048c28fe2fcde682a448cc8032393c639e688645014392b3b449174c6b4",
+    "fold_models/fold_04/grouped_median.json": "f430e4433d81447816f3eda64e814bcceca223b8b8ddb3a30381da73301984c7",
+    "fold_models/fold_04/linear_ridge_0.json": "20c7bea2bac2528343ea26fafbe22daa0a9fe13cb5b64a559655359637ca0994",
+    "fold_models/fold_04/linear_ridge_0p01.json": "7a4b61792912e0b1475e186d69a9e05df87e118fffc77ce2d688bdc2c477a9e8",
+    "fold_models/fold_04/tree_depth_6_leaf_5.json": "8af7bf2b0fb7cdb46d1c55fe00ce5908e8e50b2c965311edd234ad6eed288564",
+    "fold_models/fold_04/tree_depth_8_leaf_2.json": "aa4206d2d4b90d4e7a9d0bf81be931a29f139e0d7ba899bb3750f7e3b31b1bde",
+    "folds.json": "c3e961b2fbedafe9f131b9cd9741a9142a5768127a41dcd0d7187a06b619ea8a",
+    "metrics.json": "10c4659c452a869a9cfeae60c6cedbfba7d653f2aa615bd4ae57fa4baa23b4ee",
+    "oof_predictions.csv": "3fe0538a89ee724a242e003db7a4c6e836ffc2bbedb8dd153c988612438a4853",
+    "report.md": "81d190fce61df7f0ecaea46df6a81d9aa1a58fcba404630e79422d7910d50bec"
+  },
+  "candidates": [
+    {
+      "model": "global_median",
+      "name": "global_median",
+      "params": {},
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "grouped_median",
+      "name": "grouped_median",
+      "params": {
+        "min_group_size": 20
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "linear_regression",
+      "name": "linear_ridge_0",
+      "params": {
+        "learning_rate": 0.03,
+        "max_iterations": 10000,
+        "ridge": 0.0,
+        "tolerance": 1e-06
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "linear_regression",
+      "name": "linear_ridge_0p01",
+      "params": {
+        "learning_rate": 0.03,
+        "max_iterations": 10000,
+        "ridge": 0.01,
+        "tolerance": 1e-06
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "decision_tree",
+      "name": "tree_depth_6_leaf_5",
+      "params": {
+        "max_depth": 6,
+        "max_features": null,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "decision_tree",
+      "name": "tree_depth_8_leaf_2",
+      "params": {
+        "max_depth": 8,
+        "max_features": null,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "random_forest",
+      "name": "forest_depth_6_leaf_3",
+      "params": {
+        "max_depth": 6,
+        "max_features": "sqrt",
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "n_estimators": 100
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "random_forest",
+      "name": "forest_depth_10_leaf_2",
+      "params": {
+        "max_depth": 10,
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "n_estimators": 100
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    },
+    {
+      "model": "random_forest",
+      "name": "forest_depth_10_leaf_1",
+      "params": {
+        "max_depth": 10,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 100
+      },
+      "preprocessing": {
+        "min_category_count": 5
+      }
+    }
+  ],
+  "config_fingerprint": "fdc5471f8f40299dd59fa5fc55707b3c41f1f92fd2c9946b3cacaa8eea1a9020",
+  "created_at": "2026-11-11T23:58:17.231264+00:00",
+  "cv_id": "cv_20261111T235751_fc76964f",
+  "dataset_fingerprint": "12e09571ff2a268483ba1145d46d5efbe9fd84771e3c4247ef06ec64a468c69b",
+  "dataset_id": "used-cars-v1-12e09571ff2a2684",
+  "dependencies": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6"
+  },
+  "development_groups": 436,
+  "development_samples": 436,
+  "excluded_test_evaluated_by_cv": false,
+  "excluded_test_groups": 77,
+  "excluded_test_samples": 77,
+  "fold_plan_fingerprint": "bd53385280c67d7f7221d9fb322b0428d2cca2b133e6cbeaf675a7916c496298",
+  "git_commit": "96ae4971d3f1db5c9f33c8b6322e2e90106a00bb",
+  "kind": "group_cross_validation",
+  "n_splits": 5,
+  "pooled_scores": {
+    "forest_depth_10_leaf_1": {
+      "mae_million_vnd": 496.5437542660836,
+      "mae_vnd": 496543754.2660836,
+      "mse_vnd2": 8.136138700528472e+17,
+      "n_samples": 436,
+      "nonpositive_predictions": 0,
+      "r2": 0.6521688990462238,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 902.0054711878678,
+      "rmse_vnd": 902005471.1878678
+    },
+    "forest_depth_10_leaf_2": {
+      "mae_million_vnd": 520.2469424329878,
+      "mae_vnd": 520246942.43298775,
+      "mse_vnd2": 8.879329596705962e+17,
+      "n_samples": 436,
+      "nonpositive_predictions": 0,
+      "r2": 0.6203964677798481,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 942.3019471860367,
+      "rmse_vnd": 942301947.1860367
+    },
+    "forest_depth_6_leaf_3": {
+      "mae_million_vnd": 606.0216220559049,
+      "mae_vnd": 606021622.0559049,
+      "mse_vnd2": 1.0601466026890898e+18,
+      "n_samples": 436,
+      "nonpositive_predictions": 0,
+      "r2": 0.5467727707717176,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 1029.6342081968187,
+      "rmse_vnd": 1029634208.1968187
+    },
+    "global_median": {
+      "mae_million_vnd": 851.0114678899083,
+      "mae_vnd": 851011467.8899083,
+      "mse_vnd2": 2.6917504931192653e+18,
+      "n_samples": 436,
+      "nonpositive_predictions": 0,
+      "r2": -0.15076029548725578,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 1640.655507143186,
+      "rmse_vnd": 1640655507.143186
+    },
+    "grouped_median": {
+      "mae_million_vnd": 785.190366972477,
+      "mae_vnd": 785190366.9724771,
+      "mse_vnd2": 2.417889336009174e+18,
+      "n_samples": 436,
+      "nonpositive_predictions": 0,
+      "r2": -0.033680890511169626,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 1554.9563775261265,
+      "rmse_vnd": 1554956377.5261266
+    },
+    "linear_ridge_0": {
+      "mae_million_vnd": 626.2999938716147,
+      "mae_vnd": 626299993.8716147,
+      "mse_vnd2": 1.0466323935953627e+18,
+      "n_samples": 436,
+      "nonpositive_predictions": 63,
+      "r2": 0.5525502807191394,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 1023.0505332559886,
+      "rmse_vnd": 1023050533.2559886
+    },
+    "linear_ridge_0p01": {
+      "mae_million_vnd": 625.7338849783062,
+      "mae_vnd": 625733884.9783062,
+      "mse_vnd2": 1.047486521833284e+18,
+      "n_samples": 436,
+      "nonpositive_predictions": 56,
+      "r2": 0.5521851291696303,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 1023.4678899864343,
+      "rmse_vnd": 1023467889.9864343
+    },
+    "tree_depth_6_leaf_5": {
+      "mae_million_vnd": 465.7098226984583,
+      "mae_vnd": 465709822.6984583,
+      "mse_vnd2": 8.339666601524212e+17,
+      "n_samples": 436,
+      "nonpositive_predictions": 0,
+      "r2": 0.6434678018201451,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 913.2177506774718,
+      "rmse_vnd": 913217750.6774719
+    },
+    "tree_depth_8_leaf_2": {
+      "mae_million_vnd": 413.0361791173487,
+      "mae_vnd": 413036179.1173487,
+      "mse_vnd2": 7.927493591718927e+17,
+      "n_samples": 436,
+      "nonpositive_predictions": 0,
+      "r2": 0.6610887639326386,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 890.364733787167,
+      "rmse_vnd": 890364733.787167
+    }
+  },
+  "python_version": "3.11.9",
+  "schema_version": 1,
+  "seconds": 26.134172400001262,
+  "seed": 42,
+  "selected_candidate": "tree_depth_8_leaf_2",
+  "selection_is_development_only": true,
+  "selection_metric": "pooled_oof_mae_vnd",
+  "small_dataset_run": false,
+  "source_model_sha256": "5c4d123708ef84385d4a9831dfbcbb3e4c7b67a6d4ee6135043b2b88d4cb7a85",
+  "source_run_id": "20261111T191159_77defbee",
+  "source_sha256": "2c23aa2dac9052528a05af5717f98d6adf38014dc7c2c3e1bb017661b0b2c81c",
+  "source_split_sha256": "08243b81fbdfde02d7cccad595ce7b88b12a3b7c52c03c38ba7b0aeaac6a9ce7",
+  "source_test_previously_evaluated": true,
+  "timings": [
+    {
+      "candidate": "global_median",
+      "fold": 0,
+      "seconds": 0.02438179999444401
+    },
+    {
+      "candidate": "grouped_median",
+      "fold": 0,
+      "seconds": 0.013900400001148228
+    },
+    {
+      "candidate": "linear_ridge_0",
+      "fold": 0,
+      "seconds": 0.3292557999957353
+    },
+    {
+      "candidate": "linear_ridge_0p01",
+      "fold": 0,
+      "seconds": 0.3265876000004937
+    },
+    {
+      "candidate": "tree_depth_6_leaf_5",
+      "fold": 0,
+      "seconds": 0.07992060000105994
+    },
+    {
+      "candidate": "tree_depth_8_leaf_2",
+      "fold": 0,
+      "seconds": 0.12282159999449505
+    },
+    {
+      "candidate": "forest_depth_6_leaf_3",
+      "fold": 0,
+      "seconds": 0.6979492000027676
+    },
+    {
+      "candidate": "forest_depth_10_leaf_2",
+      "fold": 0,
+      "seconds": 1.5650516000023345
+    },
+    {
+      "candidate": "forest_depth_10_leaf_1",
+      "fold": 0,
+      "seconds": 1.9409023999978672
+    },
+    {
+      "candidate": "global_median",
+      "fold": 1,
+      "seconds": 0.01676660000521224
+    },
+    {
+      "candidate": "grouped_median",
+      "fold": 1,
+      "seconds": 0.017341399994620588
+    },
+    {
+      "candidate": "linear_ridge_0",
+      "fold": 1,
+      "seconds": 0.33105069999874104
+    },
+    {
+      "candidate": "linear_ridge_0p01",
+      "fold": 1,
+      "seconds": 0.3300214999981108
+    },
+    {
+      "candidate": "tree_depth_6_leaf_5",
+      "fold": 1,
+      "seconds": 0.06280649999825982
+    },
+    {
+      "candidate": "tree_depth_8_leaf_2",
+      "fold": 1,
+      "seconds": 0.1093302999943262
+    },
+    {
+      "candidate": "forest_depth_6_leaf_3",
+      "fold": 1,
+      "seconds": 0.654517199996917
+    },
+    {
+      "candidate": "forest_depth_10_leaf_2",
+      "fold": 1,
+      "seconds": 1.6245100000014645
+    },
+    {
+      "candidate": "forest_depth_10_leaf_1",
+      "fold": 1,
+      "seconds": 2.115335700000287
+    },
+    {
+      "candidate": "global_median",
+      "fold": 2,
+      "seconds": 0.017694699999992736
+    },
+    {
+      "candidate": "grouped_median",
+      "fold": 2,
+      "seconds": 0.016395000006014016
+    },
+    {
+      "candidate": "linear_ridge_0",
+      "fold": 2,
+      "seconds": 0.3161127999992459
+    },
+    {
+      "candidate": "linear_ridge_0p01",
+      "fold": 2,
+      "seconds": 0.3058067999954801
+    },
+    {
+      "candidate": "tree_depth_6_leaf_5",
+      "fold": 2,
+      "seconds": 0.06907059999502962
+    },
+    {
+      "candidate": "tree_depth_8_leaf_2",
+      "fold": 2,
+      "seconds": 0.12825970000267262
+    },
+    {
+      "candidate": "forest_depth_6_leaf_3",
+      "fold": 2,
+      "seconds": 0.6616758000018308
+    },
+    {
+      "candidate": "forest_depth_10_leaf_2",
+      "fold": 2,
+      "seconds": 1.676157100002456
+    },
+    {
+      "candidate": "forest_depth_10_leaf_1",
+      "fold": 2,
+      "seconds": 2.075930500002869
+    },
+    {
+      "candidate": "global_median",
+      "fold": 3,
+      "seconds": 0.018695899998419918
+    },
+    {
+      "candidate": "grouped_median",
+      "fold": 3,
+      "seconds": 0.016794399998616427
+    },
+    {
+      "candidate": "linear_ridge_0",
+      "fold": 3,
+      "seconds": 0.3411872999931802
+    },
+    {
+      "candidate": "linear_ridge_0p01",
+      "fold": 3,
+      "seconds": 0.3287519000004977
+    },
+    {
+      "candidate": "tree_depth_6_leaf_5",
+      "fold": 3,
+      "seconds": 0.072171799998614
+    },
+    {
+      "candidate": "tree_depth_8_leaf_2",
+      "fold": 3,
+      "seconds": 0.11675079999986337
+    },
+    {
+      "candidate": "forest_depth_6_leaf_3",
+      "fold": 3,
+      "seconds": 0.6812126000004355
+    },
+    {
+      "candidate": "forest_depth_10_leaf_2",
+      "fold": 3,
+      "seconds": 1.6247646999981953
+    },
+    {
+      "candidate": "forest_depth_10_leaf_1",
+      "fold": 3,
+      "seconds": 1.9426221000030637
+    },
+    {
+      "candidate": "global_median",
+      "fold": 4,
+      "seconds": 0.01743529999657767
+    },
+    {
+      "candidate": "grouped_median",
+      "fold": 4,
+      "seconds": 0.01487710000219522
+    },
+    {
+      "candidate": "linear_ridge_0",
+      "fold": 4,
+      "seconds": 0.3295792999997502
+    },
+    {
+      "candidate": "linear_ridge_0p01",
+      "fold": 4,
+      "seconds": 0.336685900001612
+    },
+    {
+      "candidate": "tree_depth_6_leaf_5",
+      "fold": 4,
+      "seconds": 0.06973040000593755
+    },
+    {
+      "candidate": "tree_depth_8_leaf_2",
+      "fold": 4,
+      "seconds": 0.16314840000268305
+    },
+    {
+      "candidate": "forest_depth_6_leaf_3",
+      "fold": 4,
+      "seconds": 0.6894294000012451
+    },
+    {
+      "candidate": "forest_depth_10_leaf_2",
+      "fold": 4,
+      "seconds": 1.6099577999993926
+    },
+    {
+      "candidate": "forest_depth_10_leaf_1",
+      "fold": 4,
+      "seconds": 1.9714296000020113
+    }
+  ]
+}

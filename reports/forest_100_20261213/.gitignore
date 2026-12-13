@@ -1,0 +1,3 @@
+# Large derived feature matrices and tree artifacts stay local.
+*.npy
+trees/

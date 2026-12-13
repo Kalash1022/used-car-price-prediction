@@ -1,0 +1,58 @@
+{
+  "candidate_pairs": 9,
+  "checks": {
+    "decision_targets_used": false,
+    "historical_test_in_development": 0,
+    "partition_group_overlap": 0,
+    "test_chotot_only": true
+  },
+  "csv_folder": "partitions\\group-35b06d21daeb4ade",
+  "csv_sha256": {
+    "excluded.csv": "18caba870c81eddbd7a156fce2c9eab1096b406937b55d6e38d45bb76cc4a244",
+    "historical_evaluation.csv": "bfc5e91240f5f8be6517cd3090213311236f291b1bf554cf35b8230f7c3ba690",
+    "quarantine.csv": "ca3b4b0a67692dd23a282c379a7707ab30cc8ec0fee4c9a057af1412ac4e8886",
+    "test.csv": "e5e318453e92ab1f9051942f2847d827f1f667825f9b1e836a96c54524fdec7c",
+    "train.csv": "fe62c932aa08b80a6054d77b40f5e9f9ffa6c945fda4f8f0da2a29dea0d5db6e",
+    "validation.csv": "a94b055226fb446bb3cc7c0024610220029915c172928b59b98f1381cd994664"
+  },
+  "dataset_id": "used-cars-v1-babcd287eed6c509",
+  "eligible_after_quality": 730,
+  "excluded_raw_observations": 607,
+  "historical_evaluation": 177,
+  "parent_accepted": 991,
+  "parent_dataset_id": "used-cars-v1-516ac1b464ab4de2",
+  "partitions": {
+    "test": {
+      "by_source": {
+        "chotot": 110
+      },
+      "rows": 110
+    },
+    "train": {
+      "by_source": {
+        "bonbanh": 404,
+        "chotot": 107
+      },
+      "rows": 511
+    },
+    "validation": {
+      "by_source": {
+        "bonbanh": 91,
+        "chotot": 18
+      },
+      "rows": 109
+    }
+  },
+  "policy_path": "partitions\\chotot-policy-67e5a19953e93838.json",
+  "quarantine": 84,
+  "quarantine_reason_counts": {
+    "older_vehicle_low_mileage_needs_confirmation": 58,
+    "previous_unresolved_duplicate_candidate": 3,
+    "source_year_2025_but_title_2026": 1,
+    "title_miles_but_mileage_unit_unconfirmed": 5,
+    "unknown_model_family": 8,
+    "unresolved_duplicate_candidate": 14
+  },
+  "split_id": "group-35b06d21daeb4ade",
+  "usage_id": "usage-2258f27cc67b6b06"
+}

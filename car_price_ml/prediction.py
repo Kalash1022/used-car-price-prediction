@@ -42,8 +42,6 @@ def predict(run_id, raw, output_dir=Path("."), observed_at=None, model_name=None
     else:
         metadata, bundle, _ = load_run(run_id, output_dir)
     name = model_name or bundle["selected_model"]
-    if name == "random_forest":
-        raise ValueError("Run lịch sử chọn Random Forest đã bị bỏ; chọn --model decision_tree hoặc một model còn trong run")
     if name not in MODEL_NAMES or name not in bundle["models"]:
         raise ValueError("Requested model is not saved in this run")
     item = prediction_record(raw, observed_at)

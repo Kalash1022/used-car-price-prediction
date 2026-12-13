@@ -1,0 +1,1 @@
+{"datasets":19,"development_test_conflicts":[],"experiments":5,"groups":1327,"groups_by_role":{"development":436,"known_before_holdout":695,"seen_accepted":991,"seen_excluded":765,"test_exposed":287,"test_reserved":287,"train":600,"validation":169},"holdouts":1,"unidentified_excluded_rows_across_versions":0}

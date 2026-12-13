@@ -31,14 +31,17 @@ def feature_count(max_features, n_features):
 
 class DecisionTreeRegressor:
     def __init__(self, max_depth=8, min_samples_split=2, min_samples_leaf=2,
-                 max_features=None, seed=42):
+                 max_features=None, seed=42, min_impurity_decrease=0.0):
         if max_depth is not None and (not isinstance(max_depth, int) or isinstance(max_depth, bool) or max_depth < 0):
             raise ValueError("max_depth must be a nonnegative integer or None")
         for name, value, minimum in (("min_samples_split", min_samples_split, 2), ("min_samples_leaf", min_samples_leaf, 1)):
             if not isinstance(value, int) or isinstance(value, bool) or value < minimum:
                 raise ValueError(f"{name} must be an integer >= {minimum}")
+        if isinstance(min_impurity_decrease, bool) or not isinstance(min_impurity_decrease, (int, float)) or not math.isfinite(min_impurity_decrease) or min_impurity_decrease < 0:
+            raise ValueError("min_impurity_decrease must be finite and nonnegative")
         self.params = {"max_depth": max_depth, "min_samples_split": min_samples_split,
-                       "min_samples_leaf": min_samples_leaf, "max_features": max_features, "seed": seed}
+                       "min_samples_leaf": min_samples_leaf, "max_features": max_features, "seed": seed,
+                       "min_impurity_decrease": float(min_impurity_decrease)}
         self.root = None
 
     def fit(self, X, y):
@@ -84,7 +87,7 @@ class DecisionTreeRegressor:
                         threshold = low
                     best_error = error
                     best = (int(feature), threshold, indices[order[:position + 1]], indices[order[position + 1:]])
-            if best is not None:
+            if best is not None and (parent_error - best_error) / len(indices) >= self.params["min_impurity_decrease"]:
                 feature, threshold, left, right = best
                 node.update(feature=feature, threshold=threshold, gain=parent_error - best_error,
                             left=build(left, depth + 1), right=build(right, depth + 1))

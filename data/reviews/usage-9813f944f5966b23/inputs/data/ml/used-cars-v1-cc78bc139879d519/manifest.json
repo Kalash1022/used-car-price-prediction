@@ -1,0 +1,125 @@
+{
+  "accepted": 7,
+  "artifacts": {
+    "excluded.csv": "592512385616e5507c0cb03432d956b0a24179cb047b5372ca8dab477b83140c",
+    "observations.csv": "0219ab9d08818481281977f98a6afa1239893c36419f627b8a41769ea410b9d5"
+  },
+  "crawler_schema_version": 2,
+  "dataset_id": "used-cars-v1-cc78bc139879d519",
+  "excluded": 2,
+  "fingerprint": "cc78bc139879d5196e52f908febee765bdae8b5bbe598bfe84bcc6d5d08a0692",
+  "git_commit": "96ae4971d3f1db5c9f33c8b6322e2e90106a00bb",
+  "implementation_sha256": "80be4b99e507cd4d27ea265dc60a85dfba58209cbb62a98057d123bff238069f",
+  "input_observations": 9,
+  "inputs": [
+    {
+      "bytes": 13494,
+      "path": "raw/bonbanh_20261110_232123_763260_59e0ae.csv",
+      "sha256": "6870b2b6823fd4e1e11de9bb26ae5c2c1c14871a54ea2f4992ac04ad3ba4d8ec"
+    },
+    {
+      "bytes": 45359,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/08bdc327bbfdd1d89b89efe2eab685eef984c217eed7c4a40334fd5b05186e98.html",
+      "sha256": "489d1563d9e61847cce881195379a58b6260337c6fd5394c89c43034c80a0a65"
+    },
+    {
+      "bytes": 309,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/08bdc327bbfdd1d89b89efe2eab685eef984c217eed7c4a40334fd5b05186e98.meta.json",
+      "sha256": "1f87c9d00e95a3c4e5665eb92381b5d4a3d7366a732a4adbe3a3dc439d521576"
+    },
+    {
+      "bytes": 47604,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/3cee332d52d18d2111ec258465babf386790bb378e906a798b43459f6fd6b04f.html",
+      "sha256": "411fc88215a59c273309d4ea752e0a09e29d5e4862620d590251f89d8907412f"
+    },
+    {
+      "bytes": 321,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/3cee332d52d18d2111ec258465babf386790bb378e906a798b43459f6fd6b04f.meta.json",
+      "sha256": "bd93350991992739bee03eead6afea9fd43fc54526ad3c2923e4ba1461ec6157"
+    },
+    {
+      "bytes": 47007,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/54963ca04c17d7276987caca07c6c10e1927f6bd13c4abf720854e8ac3079cea.html",
+      "sha256": "a796a1265e1d52c9ca4cb145ba85e89731ac9569df07db21b56c0f19fb1a88fe"
+    },
+    {
+      "bytes": 311,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/54963ca04c17d7276987caca07c6c10e1927f6bd13c4abf720854e8ac3079cea.meta.json",
+      "sha256": "138579ea3ec3644b5119fe802fc51d11b62cd57b8f8a38de86101c28e1dc1ec1"
+    },
+    {
+      "bytes": 47310,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/7c29f3bdaa100d47b16766a28ee754507f7b51a9e72a8dbb53e2746cc081b7e3.html",
+      "sha256": "6a0bf51b1c2f02fea544473757da18d2f3e7272ab5cdf0c67ccad0ea837cf8e9"
+    },
+    {
+      "bytes": 341,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/7c29f3bdaa100d47b16766a28ee754507f7b51a9e72a8dbb53e2746cc081b7e3.meta.json",
+      "sha256": "f08b445d99b4c40c5c49efe25c110d6259c3557a06bf454dfd75eaeaf596e6cc"
+    },
+    {
+      "bytes": 46802,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/9087dbd94181cc3399021f0874b651e0cdd4ff5cd5eb6283cf83c37c6493ed0a.html",
+      "sha256": "03b80169a5aff9afda05aadda0f7203bad424ba7e1b8d286648b727c82abb0fd"
+    },
+    {
+      "bytes": 309,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/9087dbd94181cc3399021f0874b651e0cdd4ff5cd5eb6283cf83c37c6493ed0a.meta.json",
+      "sha256": "bee2c27df85293109d8ffc82e61ef2310e28a9bfaf79cc6c88f2ef6771ad112d"
+    },
+    {
+      "bytes": 45608,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/9d20930d7c353597e1329071554c2afdf7ed0ef7a61826d8942b43449f12d714.html",
+      "sha256": "6951e1d8f5903ebbd0f82f01d721bed79783ab8cc44a3473301d846c4fb5c012"
+    },
+    {
+      "bytes": 309,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/9d20930d7c353597e1329071554c2afdf7ed0ef7a61826d8942b43449f12d714.meta.json",
+      "sha256": "71795c5334eb5e5f9b888dcce2c8e643c2d4782476caa864e350641b83381105"
+    },
+    {
+      "bytes": 46856,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/a04a88f0679fffa5a1dcb40617e852eda2483d3966ae6b3547a09d9b370725d4.html",
+      "sha256": "34a90b9f1cc922b6f33173f938aaa7291ba5af8420ef887324246002c2315c2b"
+    },
+    {
+      "bytes": 325,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/a04a88f0679fffa5a1dcb40617e852eda2483d3966ae6b3547a09d9b370725d4.meta.json",
+      "sha256": "f1f7e16ce49b0cc1b0840c2deb3930ecb7a4b622939857da4189a65c1ba2daac"
+    },
+    {
+      "bytes": 46567,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/b557e4e087f600c4331520ee2b63ea3877f85714e10e779417b808198ba87522.html",
+      "sha256": "867ca1941f83cc5e636e4bf2e2d772ee6f2bb3e8bc22cf16207d97de841d5014"
+    },
+    {
+      "bytes": 309,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/b557e4e087f600c4331520ee2b63ea3877f85714e10e779417b808198ba87522.meta.json",
+      "sha256": "afa82e5adf07b1dabc874afb076dfd14c8c79d208bbfdf5fdc2f81e17864a286"
+    },
+    {
+      "bytes": 45179,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/dc4b7dbb79746c2b3621deb262ea428c46c3ccbbf2bd80928e6fac70a07ca905.html",
+      "sha256": "c2a7cf0e3bb6d68549e026dee753b7a2d6480133b96fb90b1f9acb685b0d1a0b"
+    },
+    {
+      "bytes": 297,
+      "path": "raw/responses/bonbanh/20261110_232123_763260_59e0ae/dc4b7dbb79746c2b3621deb262ea428c46c3ccbbf2bd80928e6fac70a07ca905.meta.json",
+      "sha256": "50c19f08161fb5b641f017702f879159397098dc7e1545e852117fe34a04cb4c"
+    }
+  ],
+  "ml_schema_version": 1,
+  "pipeline_version": 1,
+  "policy": {
+    "condition": "used",
+    "deduplication": "latest_eligible_observation_per_source_listing",
+    "low_mileage_below_km": 1000,
+    "low_mileage_min_age": 2,
+    "max_seats": 9,
+    "min_seats": 4,
+    "timezone": "UTC+07:00"
+  },
+  "snapshot_ids": [
+    "20261110_232123_763260_59e0ae"
+  ]
+}

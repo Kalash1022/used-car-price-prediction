@@ -1,0 +1,34 @@
+{
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "source_manifest_sha256": "dd8996a4926e96c04caa7e83d39217b5ec56f25a239bcccd1ce28a45fedb797f",
+  "source_sha256": {
+    "train.csv": "f63ccd09b528341f6b16cfcc7eaf6fc37f1192a8f8fe9af417b8ade2f10bf0e5",
+    "validation.csv": "e278d5f7cda4d52375f25a554290b8fde32ee03e6b81a49ab973ec992c418cd1"
+  },
+  "output_sha256": {
+    "train.csv": "8068c1f4ec133150871724549d49575add76c556443e3321218b42be34639678",
+    "validation.csv": "7083b2064567d3dda982b9bfe390538d998c60ea7fd9b5a90dcd869b11645f39"
+  },
+  "method": "global median of nonmissing training mileage, kilometres",
+  "median_fit_partition": "train",
+  "train_nonmissing_count": 28267,
+  "median_km": 62000.0,
+  "partitions": {
+    "train": {
+      "rows": 32564,
+      "missing_imputed": 4297,
+      "observed": 28267
+    },
+    "validation": {
+      "rows": 6867,
+      "missing_imputed": 879,
+      "observed": 5988
+    }
+  },
+  "notes": [
+    "Mileage is an imputation, not an observation; original fields remain unchanged.",
+    "This is an inspectable view, not an input to training or prediction.",
+    "If the training split changes, refit the median on that split; do not reuse this value.",
+    "Train/validation have prior model exposure; no independent test is included."
+  ]
+}

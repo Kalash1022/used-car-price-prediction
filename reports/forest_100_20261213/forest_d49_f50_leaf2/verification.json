@@ -1,0 +1,31 @@
+{
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "forest_metrics": {
+    "mae_million_vnd": 93.7698403389968,
+    "mae_vnd": 93769840.3389968,
+    "mse_vnd2": 5.788207871051713e+17,
+    "n_samples": 4496,
+    "nonpositive_predictions": 0,
+    "r2": 0.6997578468743151,
+    "r2_undefined_reason": null,
+    "rmse_million_vnd": 760.802725484847,
+    "rmse_vnd": 760802725.484847
+  },
+  "per_tree_predictions_match": true,
+  "script_sha256": "dbae64ea3d59961b377486b0bd1255c18e42ca15807defe489843ab302936f41",
+  "selected_tree_depth": 55,
+  "selected_trees": 74,
+  "split_id": "group-3a65f6f44dbb8282",
+  "test_scored": false,
+  "tree_metrics": {
+    "mae_million_vnd": 107.38083762861115,
+    "mae_vnd": 107380837.62861115,
+    "mse_vnd2": 6.374395014254044e+17,
+    "n_samples": 4496,
+    "nonpositive_predictions": 0,
+    "r2": 0.6693515287305122,
+    "r2_undefined_reason": null,
+    "rmse_million_vnd": 798.3980845577,
+    "rmse_vnd": 798398084.5577
+  }
+}

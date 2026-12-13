@@ -1,0 +1,68 @@
+{
+  "artifact_sha256": {
+    "engine_enrichments.csv": "3a5263e28e11cafae7fbd7a9df6c7676ec4b74696dedd08c922ad86d0d1e7234",
+    "excluded.csv": "a6f036686edd87328323e720e0d44beecfc284f9da50d5b9bdb18dfcdcc44cd2",
+    "observations.csv": "b2e025881751fa59e695c3afbb4f8aab4d946d65acdbe5e2dd90a3ec8b543115",
+    "quarantine.csv": "00e4a4efa561d82f4bb1a02c73bd373363ffa49e493a68712f0a95e9adf4368a",
+    "train.csv": "f63ccd09b528341f6b16cfcc7eaf6fc37f1192a8f8fe9af417b8ade2f10bf0e5",
+    "validation.csv": "e278d5f7cda4d52375f25a554290b8fde32ee03e6b81a49ab973ec992c418cd1"
+  },
+  "blocked_by_checks": {},
+  "by_rule": {
+    "cross2023-g": 2,
+    "cross2023-v": 2,
+    "innova2020-e-mt": 1,
+    "vios2019-e-cvt": 12,
+    "vios2019-g-cvt": 1,
+    "vios2023-g-cvt": 2,
+    "vios2024-e-cvt": 1,
+    "vios2024-g-cvt": 4
+  },
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "enriched": 25,
+  "enriched_by_partition": {
+    "train": 23,
+    "validation": 2
+  },
+  "inference_not_individual_vehicle_verification": true,
+  "parent_dataset_id": "used-cars-v1-e2136ec181400003",
+  "partition_sizes": {
+    "train": 32564,
+    "validation": 6867
+  },
+  "quarantined_unchanged": 1564,
+  "references": {
+    "cross2023": {
+      "note": "Toyota Vietnam Corolla Cross 2023 specification table; 1.8V and 1.8G gasoline, 1798 cc",
+      "sha256": "4a04055d42fbcc37b3e87417cedc7e1862e93f21fd5b97ca01f07da913718e50",
+      "snapshot": "toyota_cross_2023.html",
+      "url": "https://www.toyota.com.vn/tin-tuc/thong-tin-bo-tro/toyota-corolla-cross-36361"
+    },
+    "innova2020": {
+      "note": "Toyota Da Nang 2020 Innova 2.0E MT, gasoline, 1998 cc and 8 seats",
+      "sha256": "86526e32c79d293636f632dd08b7fde7fe5046c7f638372c46b9f6eee3ad5585",
+      "snapshot": "toyota_innova_2020.html",
+      "url": "https://danang.toyota.com.vn/toyota-innova-va-toyota-yaris-2020-tang-tien-nghi-gia-hop-ly"
+    },
+    "vios2019": {
+      "note": "Vietnam-market 2019 Vios 1.5G CVT, 1.5E CVT and 1.5E MT, 1496 cc; automotive publication, not manufacturer",
+      "sha256": "7066e0d5f36cbc2a707424bb0331d4b8bd429e54300567f64f02a34f46b057fe",
+      "snapshot": "vios_2019_reference.html",
+      "url": "https://oto.com.vn/thong-so-ky-thuat/toyota-vios-2019-the-he-moi-vua-mo-ban-tai-viet-nam-articleid-55uwk74"
+    },
+    "vios2023": {
+      "note": "Toyota Vietnam 2023 catalogue, Vios 1.5G-CVT, 1.5E-CVT and 1.5E-MT, 1496 cc",
+      "sha256": "f9aed678fd5387760a3c976a803337d073b13e0e560ed79e67ea691279bf9b90",
+      "snapshot": "toyota_vios_2023.pdf",
+      "url": "https://www.toyota.com.vn/PDFs/D23A1354D2A252B2AE1C1AAFF926C3F0.pdf"
+    },
+    "vios2024": {
+      "note": "Toyota Vietnam January 2024 catalogue, Vios 1.5G-CVT, 1.5E-CVT and 1.5E-MT, 1496 cc",
+      "sha256": "457c6d17fd2a29df46ec931f6e5440e334e362ef253a5d245e3b04f521dd5098",
+      "snapshot": "toyota_vios_2024.pdf",
+      "url": "https://www.toyota.com.vn/PDFs/7998F56DE52DEC3E2F464597F5EDF92D.pdf"
+    }
+  },
+  "test_included": false,
+  "unresolved_engine_missing": 19700
+}

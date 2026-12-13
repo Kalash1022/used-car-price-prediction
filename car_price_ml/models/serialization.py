@@ -5,6 +5,7 @@ from car_price_ml.data import write_json
 from car_price_ml.models.baseline import MedianBaseline
 from car_price_ml.models.linear import LinearRegression, OrdinaryLinearRegression, RidgeRegression
 from car_price_ml.models.knn import KNNRegressor
+from car_price_ml.models.forest import RandomForestRegressor
 from car_price_ml.models.tree import DecisionTreeRegressor
 
 
@@ -21,6 +22,8 @@ def model_payload(model):
         kind = "median_baseline"
     elif isinstance(model, DecisionTreeRegressor):
         kind = "decision_tree"
+    elif isinstance(model, RandomForestRegressor):
+        kind = "random_forest"
     else:
         raise ValueError("Unsupported model type")
     return {"kind": kind, "state": model.to_dict()}
@@ -40,7 +43,7 @@ def model_from_payload(payload):
     if payload["kind"] == "decision_tree":
         return DecisionTreeRegressor.from_dict(payload["state"])
     if payload["kind"] == "random_forest":
-        raise ValueError("Random Forest đã được bỏ; model lịch sử này không còn được hỗ trợ")
+        return RandomForestRegressor.from_dict(payload["state"])
     raise ValueError("Unsupported model kind")
 
 

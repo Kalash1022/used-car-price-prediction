@@ -155,7 +155,7 @@ SSE(nút) = Σ(y_i − trung_bình_y_của_nút)²
 
 Ở lá, cây dự đoán trung bình giá của các mẫu Train thuộc lá. Cây mặc định giới hạn `max_depth = 8`, `min_samples_leaf = 2` trong CLI; các script có thể thử độ sâu khác. Cây phân đoạn nên thay năm hoặc kilomet một ít có thể vẫn nằm cùng lá và cho cùng giá. Cây sâu hơn có thể học chi tiết hơn nhưng cũng dễ khớp quá mức; không có quy tắc độ sâu phải chẵn hoặc lẻ.
 
-Các thuật toán trên tự cài bằng Python/NumPy trong mã hiện tại. Theo thay đổi gần đây, **Random Forest đã được gỡ khỏi đường huấn luyện hiện tại**; tên và kết quả Random Forest vẫn có thể xuất hiện trong báo cáo, artifact và notebook lịch sử.
+Các thuật toán trên tự cài bằng Python/NumPy. Random Forest đã được khôi phục trong `models/forest/model.py`: mỗi cây fit trên một mẫu bootstrap, mỗi nút xét các đặc trưng được chọn ngẫu nhiên và kết quả rừng là trung bình dự đoán các cây. Dùng `--include-forest` để thêm vào train; thay đổi khôi phục chưa được kiểm thử trong lượt này.
 
 ### 4.4 KNN hồi quy: `models/knn/model.py`
 
@@ -179,7 +179,7 @@ MAE là sai số tuyệt đối trung bình, càng thấp càng tốt; ví dụ 
 
 Luồng thực tế: `car_price_ml/__main__.py` → `main.py` đọc `predict` → `prediction.py` kiểm tra JSON và thời điểm → tải bundle theo `run-id` → khôi phục tiền xử lý/model → biến xe thành đặc trưng → trả dự đoán VND và thông tin đi kèm. Model và cách điền giá trị được lấy từ bundle, không huấn luyện lại khi dự đoán.
 
-Ví dụ hiện có trong `examples/predict_car.json` là Toyota Fortuner 2018, 7 chỗ, 12.000 km, định giá ngày 16/11/2026. JSON bắt buộc đúng cú pháp: khóa phải trong dấu nháy kép, không viết dòng chú thích `//`, không có dấu phẩy thừa. `--model` có thể chọn `global_median`, `grouped_median`, `linear_regression`, `ridge_regression`, `decision_tree`, `knn`; model phải có trong run đó. Nếu không chọn, code dùng mô hình được lưu là đã chọn. Run cũ chưa chứa KNN hoặc tên `ridge_regression` mới; run chọn Random Forest cần chọn một model khác có sẵn.
+Ví dụ hiện có trong `examples/predict_car.json` là Toyota Fortuner 2018, 7 chỗ, 12.000 km, định giá ngày 16/11/2026. JSON bắt buộc đúng cú pháp: khóa phải trong dấu nháy kép, không viết dòng chú thích `//`, không có dấu phẩy thừa. `--model` có thể chọn `global_median`, `grouped_median`, `linear_regression`, `ridge_regression`, `decision_tree`, `random_forest`, `knn`; model phải có trong run đó. Nếu không chọn, code dùng mô hình được lưu là đã chọn. Run cũ chưa chứa KNN hoặc tên `ridge_regression` mới.
 
 ## 6. Danh mục các file ML
 

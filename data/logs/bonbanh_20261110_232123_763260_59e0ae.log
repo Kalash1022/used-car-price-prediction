@@ -1,0 +1,44 @@
+2026-11-10 23:21:23,765 [INFO] START CRAWLER source=bonbanh snapshot=20261110_232123_763260_59e0ae
+2026-11-10 23:21:23,766 [INFO] REQUEST https://bonbanh.com/robots.txt
+2026-11-10 23:21:23,975 [INFO] RESPONSE https://bonbanh.com/robots.txt status=200 bytes=261
+2026-11-10 23:21:24,758 [INFO] REQUEST https://bonbanh.com/oto
+2026-11-10 23:21:24,855 [INFO] RESPONSE https://bonbanh.com/oto status=200 bytes=162254
+2026-11-10 23:21:25,098 [INFO] PARSE https://bonbanh.com/oto items=0 links=25
+2026-11-10 23:21:25,100 [INFO] ITEM SAVED count=0 SKIP DUPLICATE count=0
+2026-11-10 23:21:25,758 [INFO] REQUEST https://bonbanh.com/xe-hyundai-santafe-calligraphy-2.5l-turbo-htrac-2025-6923142
+2026-11-10 23:21:25,805 [INFO] RESPONSE https://bonbanh.com/xe-hyundai-santafe-calligraphy-2.5l-turbo-htrac-2025-6923142 status=200 bytes=47310
+2026-11-10 23:21:25,833 [INFO] PARSE https://bonbanh.com/xe-hyundai-santafe-calligraphy-2.5l-turbo-htrac-2025-6923142 items=1 links=0
+2026-11-10 23:21:25,838 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-10 23:21:26,762 [INFO] REQUEST https://bonbanh.com/xe-mitsubishi-fuso-rosa-executive-29s-2016-6760690
+2026-11-10 23:21:26,804 [INFO] RESPONSE https://bonbanh.com/xe-mitsubishi-fuso-rosa-executive-29s-2016-6760690 status=200 bytes=47604
+2026-11-10 23:21:26,832 [INFO] PARSE https://bonbanh.com/xe-mitsubishi-fuso-rosa-executive-29s-2016-6760690 items=1 links=0
+2026-11-10 23:21:26,834 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-10 23:21:27,757 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2024-6756730
+2026-11-10 23:21:27,803 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2024-6756730 status=200 bytes=46567
+2026-11-10 23:21:27,845 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2024-6756730 items=1 links=0
+2026-11-10 23:21:27,846 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-10 23:21:28,754 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-eqb-250+-2025-6755057
+2026-11-10 23:21:29,010 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-eqb-250+-2025-6755057 status=200 bytes=45179
+2026-11-10 23:21:29,037 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-eqb-250+-2025-6755057 items=1 links=0
+2026-11-10 23:21:29,038 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-10 23:21:29,758 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2025-6896225
+2026-11-10 23:21:29,813 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2025-6896225 status=200 bytes=46802
+2026-11-10 23:21:29,840 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2025-6896225 items=1 links=0
+2026-11-10 23:21:29,842 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-10 23:21:30,765 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2024-6870288
+2026-11-10 23:21:30,813 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2024-6870288 status=200 bytes=45608
+2026-11-10 23:21:30,837 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2024-6870288 items=1 links=0
+2026-11-10 23:21:30,840 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-10 23:21:31,763 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-vito-tourer-121-2016-6829639
+2026-11-10 23:21:31,806 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-vito-tourer-121-2016-6829639 status=200 bytes=47007
+2026-11-10 23:21:31,833 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-vito-tourer-121-2016-6829639 items=1 links=0
+2026-11-10 23:21:31,835 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-10 23:21:32,758 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-e_class-e200-exclusive-2023-6620496
+2026-11-10 23:21:32,801 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-e_class-e200-exclusive-2023-6620496 status=200 bytes=46856
+2026-11-10 23:21:32,828 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-e_class-e200-exclusive-2023-6620496 items=1 links=0
+2026-11-10 23:21:32,829 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-10 23:21:33,767 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2023-6693850
+2026-11-10 23:21:33,807 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2023-6693850 status=200 bytes=45359
+2026-11-10 23:21:33,835 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2023-6693850 items=1 links=0
+2026-11-10 23:21:33,836 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-10 23:21:33,846 [INFO] CRAWL FINISHED snapshot=20261110_232123_763260_59e0ae status=paused stats={'done': 10, 'pending': 16, 'items': 9, 'rejected': 0}

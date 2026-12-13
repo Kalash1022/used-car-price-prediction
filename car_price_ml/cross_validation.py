@@ -17,6 +17,7 @@ from car_price_ml.evaluation import regression_metrics, subgroup_metrics
 from car_price_ml.models.baseline import MedianBaseline
 from car_price_ml.models.linear import LinearRegression, OrdinaryLinearRegression, RidgeRegression
 from car_price_ml.models.knn import KNNRegressor
+from car_price_ml.models.forest import RandomForestRegressor
 from car_price_ml.models.serialization import model_from_payload, model_payload
 from car_price_ml.models.tree import DecisionTreeRegressor
 from car_price_ml.preprocessing import Preprocessor
@@ -56,6 +57,8 @@ def make_model(name, params, seed):
         return KNNRegressor(**params)
     if name == "decision_tree":
         return DecisionTreeRegressor(**params, seed=seed)
+    if name == "random_forest":
+        return RandomForestRegressor(**params, seed=seed)
     raise ValueError("Unsupported candidate model")
 
 

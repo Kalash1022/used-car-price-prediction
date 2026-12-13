@@ -1,0 +1,621 @@
+{
+  "accepted": 991,
+  "coverage": {
+    "body_type": {
+      "bán tải / pickup": 44,
+      "convertible/cabriolet": 2,
+      "coupe": 2,
+      "crossover": 51,
+      "hatchback": 66,
+      "kiểu dáng khác": 1,
+      "minivan (mpv)": 40,
+      "mui trần": 1,
+      "pickup": 14,
+      "sedan": 249,
+      "suv": 417,
+      "unknown": 57,
+      "van": 7,
+      "van/minivan": 40
+    },
+    "brand": {
+      "Audi": 10,
+      "BMW": 39,
+      "BYD": 2,
+      "Bentley": 8,
+      "Chery": 1,
+      "Chevrolet": 10,
+      "Daewoo": 3,
+      "Ford": 91,
+      "Geely": 1,
+      "Hãng khác": 1,
+      "Honda": 41,
+      "Hyundai": 75,
+      "Infiniti": 1,
+      "Isuzu": 1,
+      "Jaguar": 1,
+      "Jeep": 1,
+      "Kia": 81,
+      "Land Rover": 18,
+      "Lexus": 42,
+      "Lincoln": 1,
+      "Lynk & Co": 3,
+      "MG": 7,
+      "Maserati": 1,
+      "Mazda": 54,
+      "Mercedes Benz": 140,
+      "Mini": 7,
+      "Mitsubishi": 46,
+      "Nissan": 16,
+      "Peugeot": 7,
+      "Porsche": 23,
+      "Suzuki": 13,
+      "Toyota": 184,
+      "VinFast": 52,
+      "Volkswagen": 7,
+      "Volvo": 3
+    },
+    "fuel": {
+      "diesel": 157,
+      "electric": 38,
+      "gasoline": 770,
+      "hybrid": 26
+    },
+    "location": {
+      "An Giang": 6,
+      "Bà Rịa - Vũng Tàu": 4,
+      "Bình Dương": 24,
+      "Bình Phước": 1,
+      "Bình Thuận": 1,
+      "Bắc Giang": 2,
+      "Bắc Ninh": 5,
+      "Bến Tre": 1,
+      "Cần Thơ": 8,
+      "Gia Lai": 3,
+      "Hà Nội": 452,
+      "Hà Tĩnh": 1,
+      "Hưng Yên": 2,
+      "Hải Dương": 1,
+      "Hải Phòng": 9,
+      "Khánh Hòa": 2,
+      "Long An": 2,
+      "Lào Cai": 1,
+      "Lâm Đồng": 8,
+      "Lạng Sơn": 1,
+      "Nam Định": 2,
+      "Nghệ An": 2,
+      "Ninh Bình": 1,
+      "Phú Yên": 1,
+      "Quảng Bình": 1,
+      "Quảng Nam": 2,
+      "Quảng Ninh": 3,
+      "TP Hồ Chí Minh": 402,
+      "Thanh Hóa": 5,
+      "Thái Bình": 2,
+      "Tiền Giang": 3,
+      "Vĩnh Long": 1,
+      "Đà Nẵng": 9,
+      "Đăk Lăk": 4,
+      "Đắk Lắk": 10,
+      "Đồng Nai": 9
+    },
+    "model": {
+      "01": 2,
+      "06": 1,
+      "1 Series": 1,
+      "2": 2,
+      "2008": 2,
+      "3": 19,
+      "3 Series": 18,
+      "3008": 4,
+      "4 Runner": 1,
+      "4 Series": 2,
+      "408": 1,
+      "5": 3,
+      "5 Series": 4,
+      "6": 5,
+      "7 Series": 7,
+      "A4": 1,
+      "A6": 1,
+      "A7": 2,
+      "AMG GT": 1,
+      "Accent": 10,
+      "Almera": 1,
+      "Alphard": 2,
+      "Attrage": 4,
+      "Avanza Premio": 1,
+      "Aveo": 1,
+      "BR V": 1,
+      "BR-V": 1,
+      "BT 50": 1,
+      "BT50": 1,
+      "Bentayga": 2,
+      "Brio": 2,
+      "C Class": 5,
+      "C class": 25,
+      "CR V": 2,
+      "CRV": 11,
+      "CX 30": 1,
+      "CX 5": 2,
+      "CX 8": 1,
+      "CX-30": 2,
+      "CX3": 1,
+      "CX5": 14,
+      "CX8": 5,
+      "Camry": 24,
+      "Captiva": 1,
+      "Carens": 2,
+      "Carnival": 23,
+      "Cayenne": 8,
+      "Cerato": 1,
+      "City": 7,
+      "Civic": 14,
+      "Clubman": 1,
+      "Colorado": 1,
+      "Coolray": 1,
+      "Cooper": 6,
+      "Corolla Altis": 2,
+      "Corolla Cross": 8,
+      "Corolla altis": 7,
+      "Creta": 8,
+      "Cruze": 2,
+      "Custin": 5,
+      "Defender": 1,
+      "Dòng khác": 8,
+      "E Class": 6,
+      "E class": 15,
+      "EQB": 2,
+      "EQS": 1,
+      "ES": 2,
+      "EcoSport": 11,
+      "Elantra": 7,
+      "Escape": 1,
+      "Everest": 21,
+      "Explorer": 5,
+      "F0": 1,
+      "Fadil": 10,
+      "Fiesta": 1,
+      "Flying Spur": 3,
+      "Focus": 3,
+      "Fortuner": 28,
+      "Freelander": 1,
+      "Fronx": 1,
+      "G class": 4,
+      "G50": 2,
+      "GL": 3,
+      "GLC": 34,
+      "GLC Class": 2,
+      "GLE Class": 4,
+      "GLK Class": 2,
+      "GLS": 7,
+      "GLS Class": 1,
+      "GX": 6,
+      "Grand Starex": 1,
+      "Grand livina": 1,
+      "Grand vitara": 1,
+      "Grandis": 3,
+      "Han": 1,
+      "Highlander": 1,
+      "Hilux": 4,
+      "IS": 2,
+      "Innova": 38,
+      "Innova Cross": 1,
+      "Jazz": 3,
+      "Jimny": 1,
+      "Jolie": 1,
+      "K3": 2,
+      "K5": 2,
+      "Khác": 1,
+      "Kicks": 1,
+      "Kona": 1,
+      "LM": 1,
+      "LX": 19,
+      "Lacetti": 1,
+      "Land Cruiser": 16,
+      "Levante": 1,
+      "Lux A 2.0": 6,
+      "Lux SA 2.0": 2,
+      "M Class": 1,
+      "MG5": 1,
+      "ML Class": 1,
+      "MU-X": 1,
+      "Macan": 14,
+      "Matiz": 2,
+      "Maybach": 1,
+      "Mirage": 1,
+      "Morning": 12,
+      "Mulsanne": 3,
+      "NX": 1,
+      "Navara": 3,
+      "Navigator": 1,
+      "Optima": 1,
+      "Outlander": 4,
+      "Outlander Sport": 1,
+      "Pajero Sport": 4,
+      "Panamera": 1,
+      "Prado": 7,
+      "President": 1,
+      "Q2": 1,
+      "Q3": 1,
+      "Q5": 1,
+      "Q7": 1,
+      "Q8": 1,
+      "QX80": 1,
+      "Qashqai": 1,
+      "RX": 11,
+      "Raize": 4,
+      "Range Rover": 11,
+      "Range Rover Sport": 3,
+      "Range Rover Velar": 2,
+      "Ranger": 44,
+      "Rondo": 1,
+      "Rush": 1,
+      "S class": 17,
+      "Santa Fe": 6,
+      "SantaFe": 17,
+      "Sedona": 9,
+      "Seltos": 5,
+      "Soluto": 1,
+      "Sonet": 7,
+      "Sorento": 6,
+      "Spark": 4,
+      "Spectra": 1,
+      "Sportage": 7,
+      "Sprinter": 1,
+      "Starex": 1,
+      "Stargazer": 2,
+      "Swift": 5,
+      "TT": 1,
+      "Teana": 2,
+      "Teramont X": 3,
+      "Terra": 4,
+      "Territory": 1,
+      "Tourneo": 2,
+      "Transit": 1,
+      "Triton": 4,
+      "Tucson": 10,
+      "V Class": 1,
+      "V class": 3,
+      "VF3": 10,
+      "VF5": 5,
+      "VF5 Plus": 2,
+      "VF6": 4,
+      "VF7": 1,
+      "VF8": 7,
+      "VFe34": 1,
+      "Veloz": 5,
+      "Veloz Cross": 4,
+      "Venza": 2,
+      "Verna": 1,
+      "Viloran": 4,
+      "Vios": 15,
+      "Vito": 3,
+      "Wigo": 4,
+      "Wrangler": 1,
+      "X trail": 2,
+      "X3": 2,
+      "X4": 1,
+      "X5": 2,
+      "X6": 2,
+      "XC60": 2,
+      "XC90": 1,
+      "XJ series": 1,
+      "XL 7": 2,
+      "XL7": 3,
+      "Xforce": 4,
+      "Xpander": 19,
+      "Yaris": 6,
+      "Yaris Cross": 3,
+      "ZS": 1,
+      "Zinger": 1,
+      "i10": 5,
+      "i30": 1
+    },
+    "seats": {
+      "4": 37,
+      "5": 629,
+      "6": 5,
+      "7": 269,
+      "8": 51
+    },
+    "seller_type": {
+      "dealer": 707,
+      "unknown": 284
+    },
+    "source": {
+      "bonbanh": 719,
+      "chotot": 272
+    },
+    "year": {
+      "1989": 1,
+      "1990": 1,
+      "1995": 1,
+      "1999": 1,
+      "2001": 2,
+      "2002": 1,
+      "2003": 1,
+      "2004": 3,
+      "2005": 3,
+      "2006": 2,
+      "2007": 5,
+      "2008": 8,
+      "2009": 21,
+      "2010": 17,
+      "2011": 21,
+      "2012": 12,
+      "2013": 11,
+      "2014": 30,
+      "2015": 38,
+      "2016": 58,
+      "2017": 45,
+      "2018": 65,
+      "2019": 82,
+      "2020": 60,
+      "2021": 90,
+      "2022": 119,
+      "2023": 95,
+      "2024": 98,
+      "2025": 86,
+      "2026": 14
+    }
+  },
+  "dataset_id": "used-cars-v1-516ac1b464ab4de2",
+  "distinct_groups": 991,
+  "distinct_listings": 991,
+  "excluded": 607,
+  "excluded_by_reason": {
+    "duplicate_listing": 195,
+    "not_used": 327,
+    "seats_out_of_scope": 36,
+    "seats_unknown": 67
+  },
+  "input_missingness": {
+    "body_type": {
+      "count": 136,
+      "fraction": 0.0851063829787234
+    },
+    "brand": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "condition": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "crawl_time": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "engine_capacity_l": {
+      "count": 690,
+      "fraction": 0.43178973717146435
+    },
+    "fuel": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "image": {
+      "count": 1,
+      "fraction": 0.0006257822277847309
+    },
+    "listing_id": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "location": {
+      "count": 1,
+      "fraction": 0.0006257822277847309
+    },
+    "mileage": {
+      "count": 260,
+      "fraction": 0.16270337922403003
+    },
+    "model": {
+      "count": 1,
+      "fraction": 0.0006257822277847309
+    },
+    "origin": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "posted_at": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "price": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "seats": {
+      "count": 67,
+      "fraction": 0.041927409261576974
+    },
+    "seller_type": {
+      "count": 388,
+      "fraction": 0.2428035043804756
+    },
+    "source": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "title": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "transmission": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "trim": {
+      "count": 577,
+      "fraction": 0.36107634543178974
+    },
+    "url": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "year": {
+      "count": 0,
+      "fraction": 0.0
+    }
+  },
+  "input_observations": 1598,
+  "inputs_archived": true,
+  "limitations": [
+    "Dataset preparation only: no model has been trained or evaluated.",
+    "Groups identify source/listing IDs; cross-listing vehicle matching is not implemented.",
+    "Data-quality summaries are not evidence of model accuracy or market coverage.",
+    "Electric engine capacity is not applicable, although its CSV cell is empty."
+  ],
+  "missingness": {
+    "body_type": {
+      "count": 57,
+      "fraction": 0.05751765893037336
+    },
+    "brand": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "condition": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "crawl_time": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "engine_capacity_l": {
+      "count": 301,
+      "fraction": 0.30373360242179614
+    },
+    "fuel": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "image": {
+      "count": 1,
+      "fraction": 0.0010090817356205853
+    },
+    "listing_id": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "location": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "mileage": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "model": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "origin": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "posted_at": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "price": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "seats": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "seller_type": {
+      "count": 284,
+      "fraction": 0.2865792129162462
+    },
+    "source": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "title": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "transmission": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "trim": {
+      "count": 273,
+      "fraction": 0.27547931382441976
+    },
+    "url": {
+      "count": 0,
+      "fraction": 0.0
+    },
+    "year": {
+      "count": 0,
+      "fraction": 0.0
+    }
+  },
+  "numeric_summary": {
+    "car_age": {
+      "count": 991,
+      "max": 37.0,
+      "mean": 6.660948536831484,
+      "median": 5.0,
+      "min": 0.0
+    },
+    "engine_capacity_l": {
+      "count": 690,
+      "max": 6.8,
+      "mean": 2.2708695652173914,
+      "median": 2.0,
+      "min": 1.0
+    },
+    "mileage": {
+      "count": 991,
+      "max": 2000000.0,
+      "mean": 67442.22300706357,
+      "median": 59000.0,
+      "min": 0.0
+    },
+    "price": {
+      "count": 991,
+      "max": 12990000000.0,
+      "mean": 1044580221.9979818,
+      "median": 599000000.0,
+      "min": 7000000.0
+    },
+    "seats": {
+      "count": 991,
+      "max": 8.0,
+      "mean": 5.664984863773966,
+      "median": 5.0,
+      "min": 4.0
+    },
+    "year": {
+      "count": 991,
+      "max": 2026.0,
+      "mean": 2019.3390514631685,
+      "median": 2021.0,
+      "min": 1989.0
+    }
+  },
+  "observation_time": {
+    "max": "2026-11-23T19:59:59.429288+07:00",
+    "min": "2026-11-12T01:05:21.817924+07:00"
+  },
+  "policy": {
+    "condition": "used",
+    "deduplication": "latest_eligible_observation_per_source_listing",
+    "low_mileage_below_km": 1000,
+    "low_mileage_min_age": 2,
+    "max_seats": 9,
+    "min_seats": 4,
+    "timezone": "UTC+07:00"
+  },
+  "review_flags": {
+    "older_vehicle_low_mileage": 72,
+    "seats_from_listing_description": 6,
+    "seats_from_manufacturer_reference": 17
+  }
+}

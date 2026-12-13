@@ -1,0 +1,66 @@
+{
+  "blocked_source_groups": 178,
+  "dataset_quality_bytes_reproduced": {
+    "excluded.csv": "5c901917eb3d524ffdbdfd7ee220a1f191a8a94381d5a9bf001e3af8a4714683",
+    "manifest.json": "cbccc07739034c753fa20328aa2f95a72799045133ee18c241cc3c7c29f9e873",
+    "observations.csv": "7e2dab1267385abd032d2197d9b812bbfca9745d74649fddcaac6261dd4a8ce1",
+    "quality.json": "032982711a6040163a02853e1d264fd379cb58fb4ffa62260163365917c548c2",
+    "quality.md": "58314fe7b6ade67e0f72d256a08302828d1615a9c348c0e51e209fdec673276c"
+  },
+  "development_coverage": {
+    "body_type": 8,
+    "brand": 27,
+    "fuel": 4,
+    "location": 20,
+    "model": 143,
+    "seats": 4,
+    "seller_type": 2,
+    "source": 1,
+    "year": 22
+  },
+  "development_dataset_id": "used-cars-v1-d9a04e742f3b0dc5",
+  "development_flags": {
+    "older_vehicle_low_mileage": 36
+  },
+  "development_missing_seller": {
+    "count": 132,
+    "fraction": 0.2814498933901919
+  },
+  "development_samples": 469,
+  "frozen_test_result_sha256": "f02eb5771e43ad9e8e60c287908b4b278020f3d3a0f1e2a25122c06f16429d0c",
+  "historical_model_and_test_unchanged": true,
+  "holdout_samples_verified": 100,
+  "new_models_fitted": 0,
+  "prediction": {
+    "car_age": 7,
+    "estimated_asking_price_vnd": 377571429,
+    "model": "decision_tree",
+    "run_id": "refit_20261112T014726_ec981a7e",
+    "scope": {
+      "condition": "used",
+      "max_seats": 9,
+      "min_seats": 4,
+      "timezone": "UTC+07:00"
+    },
+    "small_dataset_run": false,
+    "target": "asking_price_vnd",
+    "unseen_categories": [
+      "trim",
+      "seller_type"
+    ],
+    "valuation_time": "2026-11-12T00:00:00+07:00"
+  },
+  "refit_model_sha256": "8b34352273fc82ce5fa2240d7c5e5bc063c8850e75c38d0324ce3f0a954396f3",
+  "refit_verified": {
+    "excluded_original_test_samples": 77,
+    "fit_samples_verified": 436,
+    "models_verified": 3,
+    "run_id": "refit_20261112T014726_ec981a7e",
+    "test_evaluated_by_verification": false
+  },
+  "review_id": "listings-9536fa962b2bde91",
+  "source_rows_unchanged": true,
+  "test_scoring_performed": false,
+  "unresolved_candidate_pairs": 2,
+  "usage_id": "usage-a06cb1c1c6038f57"
+}

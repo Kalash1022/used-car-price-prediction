@@ -1,0 +1,139 @@
+{
+  "alias_candidate_groups": 105,
+  "archived_evidence_rows": 5082,
+  "artifacts": {
+    "cross_split_duplicate_candidates.csv": {
+      "rows": 268,
+      "sha256": "224c5b0061a5f87569d9a264c41ddd99ca09d5edc970dcdff704c0094a1bf2b8"
+    },
+    "missing_fields_review.csv": {
+      "rows": 32209,
+      "sha256": "b67de23a8b0c06c3999f88e27e2f637a4b63b99bfdaa963aa82d0323ba3b0bb0"
+    },
+    "normalization_candidates.csv": {
+      "rows": 105,
+      "sha256": "ab20903affe74e0f1d521fd5afc75bea8a5870f2480f945446972d66c7e07fe7"
+    },
+    "priority_review.csv": {
+      "rows": 8492,
+      "sha256": "c061bb023f0c6621b17b075ded95a999baaba6eb4026763829839dd60c039528"
+    },
+    "source_evidence.csv": {
+      "rows": 5082,
+      "sha256": "4818bbf7601b0d90aee42f0ff379b2999140029698ef03c608c3815cbfd0be92"
+    }
+  },
+  "candidate_buckets_skipped_larger_than_60": {},
+  "cross_partition_duplicate_candidates": 268,
+  "dataset_id": "used-cars-v1-dec485021d010071",
+  "input_sha256": {
+    "train": "cad926e03bc656e61a35444829e3435ee1e18d64586d9a00fce419ef8b970a5b",
+    "validation": "80892f16a724265f6d49f9139381d2e17df77616cc5a7622be5251a1f835ca03"
+  },
+  "mileage_status": {
+    "conflict": 1614,
+    "high_annual_review": 86,
+    "high_young_review": 7,
+    "low_review": 998,
+    "missing": 3,
+    "observed": 30493,
+    "observed_young": 3942,
+    "zero_unverified": 3852
+  },
+  "missing_counts": {
+    "body_type": 3725,
+    "brand": 0,
+    "engine_capacity_l": 22434,
+    "engine_capacity_missing_applicable": 20781,
+    "engine_capacity_not_applicable_electric": 1653,
+    "mileage": 5469,
+    "model": 0,
+    "origin": 114,
+    "seller_type": 19891,
+    "trim": 18765
+  },
+  "missing_queue_rows": 32209,
+  "notes": [
+    "Reasons and missing fields overlap; do not sum queue counts.",
+    "Duplicate and alias candidates require review; no automatic changes.",
+    "Descriptions and prices are from source audit extracts, not verified against full HTML.",
+    "No HTML response verification, training, prediction, or Test scoring performed."
+  ],
+  "origin_values": {
+    "(missing)": 114,
+    "domestic": 10169,
+    "hàn quốc": 789,
+    "imported": 11357,
+    "mỹ": 322,
+    "nhật bản": 887,
+    "nước khác": 1785,
+    "thái lan": 1532,
+    "trong nước": 2243,
+    "trung quốc": 81,
+    "việt nam": 5055,
+    "đang cập nhật": 6045,
+    "đài loan": 25,
+    "đức": 500,
+    "ấn độ": 91
+  },
+  "priority_queue_rows": 8492,
+  "quality_flags": {
+    "description_ambiguous_engine_capacity_l": 2,
+    "description_ambiguous_fuel": 100,
+    "description_ambiguous_mileage": 29,
+    "description_ambiguous_seats": 60,
+    "description_ambiguous_transmission": 19,
+    "description_ambiguous_year": 5,
+    "description_conflict_engine_capacity_l": 28,
+    "description_conflict_fuel": 285,
+    "description_conflict_mileage": 1614,
+    "description_conflict_seats": 427,
+    "description_conflict_transmission": 189,
+    "description_conflict_year": 178,
+    "description_filled_engine_capacity_l": 762,
+    "description_filled_mileage": 551,
+    "description_filled_seats": 212,
+    "description_filled_transmission": 1,
+    "description_filled_year": 1,
+    "description_suspicious_engine_capacity_l": 3,
+    "mileage_high_review": 93,
+    "mileage_not_used_unverified_or_conflicting": 5466,
+    "mileage_zero_unverified": 3852,
+    "older_vehicle_low_mileage": 4816,
+    "price_ambiguous_description": 31,
+    "price_conflict_description": 583,
+    "price_corrected_from_description": 1,
+    "price_damaged_vehicle": 1,
+    "price_low_review": 428,
+    "price_out_of_range_low": 1
+  },
+  "rows": {
+    "train": 33762,
+    "validation": 7233
+  },
+  "scope": "Train + Validation only; no Test CSV opened",
+  "seller_type_by_source": {
+    "bonbanh": {
+      "(missing)": 8222,
+      "dealer": 10323
+    },
+    "chotot": {
+      "(missing)": 6331,
+      "dealer": 10781
+    },
+    "oto": {
+      "(missing)": 5338
+    }
+  },
+  "source_audit_sha256": {
+    "description_audit.csv": "d620c6a676571cfe9bd1e692918d995695b33d016d9a71abe4ed2ec15fe98271",
+    "price_audit.csv": "850c7fd5bd303962865e384620a1a66937ed62c9692475048716faef647e015f"
+  },
+  "source_counts": {
+    "bonbanh": 18545,
+    "chotot": 17112,
+    "oto": 5338
+  },
+  "source_split": "group-a8b86ddc17b8a764",
+  "total_rows": 40995
+}

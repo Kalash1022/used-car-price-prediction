@@ -1,0 +1,73 @@
+{
+  "config": {
+    "linear_regression": {
+      "learning_rate": 0.03,
+      "max_iterations": 4204304,
+      "ridge": 0.0,
+      "tolerance": 1e-06
+    },
+    "ridge_regression": {
+      "learning_rate": 0.03,
+      "max_iterations": 75536,
+      "ridge": 0.01,
+      "tolerance": 1e-06
+    }
+  },
+  "continuation_method": "quadratic_spectral_acceleration; iterations are equivalent, not individually executed",
+  "created_at": "2026-12-12T17:41:34.174316+00:00",
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "feature_count": 359,
+  "linear_converged": true,
+  "linear_iterations": 4204304,
+  "model_sha256": "762f0c7c7c06efcdc98e0166256c0971541fe9a2b2742dc06692468ed575e6fe",
+  "partition_sizes": {
+    "test": 2371,
+    "train": 32564,
+    "validation": 4496
+  },
+  "preprocessing_fit_partition": "train",
+  "ridge_converged": true,
+  "ridge_iterations": 75536,
+  "run_id": "20261212T174134_c86d44bc",
+  "schema_version": 1,
+  "script_sha256": "0b80e54acd1f6147961fdcfdaa01d51b784e976c26c78f40d0854433f87962e2",
+  "seconds": 6.457122299994808,
+  "selected_model": "linear_regression",
+  "selection_metric": "validation_mae_vnd",
+  "small_dataset_run": false,
+  "source_run_id": "20261212T173105_83d4d31d",
+  "source_sha256": "51c7f268e4e6a5fc547b8d93a7e811fa59e94688948b0ca420f4f4f52801e593",
+  "split_id": "group-3a65f6f44dbb8282",
+  "split_sha256": "7409498c1dde61885ab010d7fc826ca19f286a6394f5338d580ac5abe1d499c7",
+  "test_evaluated": false,
+  "usage_id_before_training": "usage-82b6109e6201314e",
+  "validation_scores": {
+    "linear_regression": {
+      "overall": {
+        "mae_million_vnd": 263.5368871322374,
+        "mae_vnd": 263536887.1322374,
+        "mse_vnd2": 1.1150693169059447e+18,
+        "n_samples": 4496,
+        "nonpositive_predictions": 305,
+        "r2": 0.4215984981005937,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1055.9684260932922,
+        "rmse_vnd": 1055968426.0932922
+      }
+    },
+    "ridge_regression": {
+      "overall": {
+        "mae_million_vnd": 330.3419644190445,
+        "mae_vnd": 330341964.4190445,
+        "mse_vnd2": 1.191479860353372e+18,
+        "n_samples": 4496,
+        "nonpositive_predictions": 307,
+        "r2": 0.3819633180979951,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1091.5492935975783,
+        "rmse_vnd": 1091549293.5975783
+      }
+    }
+  }
+}

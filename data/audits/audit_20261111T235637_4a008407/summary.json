@@ -1,0 +1,12 @@
+{
+  "automatically_corrected_samples": 0,
+  "flagged_samples": 35,
+  "html_status": {
+    "matches": 35
+  },
+  "needs_manual_review": 35,
+  "raw_status": {
+    "matches": 35
+  },
+  "zero_mileage_samples": 27
+}

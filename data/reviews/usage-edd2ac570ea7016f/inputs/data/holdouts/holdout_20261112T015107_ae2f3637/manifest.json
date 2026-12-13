@@ -1,0 +1,21 @@
+{
+  "artifacts": {
+    "excluded_groups.json": "2096643cfcb12947746f82b731e33328a9735a2e610786309db68191746ccb0f",
+    "observations.csv": "bbb31b80023775af8e14d2b7235f3c55562fd4e13ec96c29ffa563418ccb5c4e",
+    "policy.json": "bfba7cd421844020ee6a2be2d1b8c8fa934db7cb83c7d8a9ad13e5c591e4cba8",
+    "selection.json": "57c540ce3c7ac923dc368d8a7a210eaf5e2648f72b79f05f95c6b97a782f6885",
+    "source_dataset_manifest.json": "d548e492898c22f4f81dc421ef9dbbb0958102d741e6d1a2ca82a802c5772bb1"
+  },
+  "created_at": "2026-11-12T01:51:07.836547+00:00",
+  "cv_id": "cv_20261111T235751_fc76964f",
+  "dataset_fingerprint": "93934f6496a9f9a603d98917c55ac8331b575a849cb94ce3a3b913cf2b7c1bac",
+  "dataset_id": "used-cars-v1-93934f6496a9f9a6",
+  "group_count": 100,
+  "id": "holdout_20261112T015107_ae2f3637",
+  "kind": "independent_holdout",
+  "policy_fingerprint": "3bb631d1d08edadfbb69ac9db05f9b71fb83d6068a7911be6e122788526ba39e",
+  "policy_id": "policy_20261112T014009_84984384",
+  "samples": 100,
+  "schema_version": 1,
+  "selected_rows_fingerprint": "64e46bb646a81adc8881786a55353ebc8d563820e9ad500d19be2ddb9015dcc3"
+}

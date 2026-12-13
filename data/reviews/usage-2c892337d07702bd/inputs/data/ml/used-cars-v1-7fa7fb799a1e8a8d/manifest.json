@@ -1,0 +1,78 @@
+{
+  "accepted": 47965,
+  "artifacts": {
+    "excluded.csv": "5942c97fed404d41a2670663844289ba1c22973cb607da16900142f004a83676",
+    "observations.csv": "485b0433398608e27fc359651f8da994c47dbae585f75ea5dc76bf8b9a85f9f5"
+  },
+  "crawler_schema_version": 2,
+  "dataset_id": "used-cars-v1-7fa7fb799a1e8a8d",
+  "excluded": 699,
+  "fingerprint": "7fa7fb799a1e8a8d25286264b6e15872b1794a95a78eedd121799f1a0bc0c957",
+  "git_commit": "732ecb4f62c09204378ede097c16f4f0f4469b9b",
+  "implementation_sha256": "8eb6f31371a60908bebed65d0aab74f89132718608652d9f34f594646913f7b0",
+  "input_observations": 48664,
+  "inputs": [
+    {
+      "archived_path": "inputs/parent/observations.csv",
+      "bytes": 34059103,
+      "path": "parent/observations.csv",
+      "sha256": "8485e7f57efce5b7163676631ad3347f2fc27cc8f69c1f578a38d1b170a65044"
+    },
+    {
+      "archived_path": "inputs/parent/manifest.json",
+      "bytes": 9391466,
+      "path": "parent/manifest.json",
+      "sha256": "4de52068e995529fad35e38fbde5d537fa5d389e9c42135cf8c362967d0fc4e6"
+    },
+    {
+      "archived_path": "inputs/usage/manifest.json",
+      "bytes": 12456,
+      "path": "usage/manifest.json",
+      "sha256": "0a740b930f67ecedb59d0c2ef42953610356a0031122c82390ceaafeb243e746"
+    },
+    {
+      "archived_path": "inputs/usage/groups.json",
+      "bytes": 1364271,
+      "path": "usage/groups.json",
+      "sha256": "23d1723ed53b00896b3a1b766e01319b279c8ca574ab8821473a3315698e2ee6"
+    }
+  ],
+  "ml_schema_version": 1,
+  "pipeline_version": 2,
+  "policy": {
+    "automatic_vehicle_merges": false,
+    "candidate_grouping": [
+      "same_image_url_without_query_excluding_placeholders",
+      "exact_normalized_brand_model_year_positive_mileage_fuel_transmission_seats"
+    ],
+    "condition": "used",
+    "historical_candidate_removed": 418,
+    "historical_test_removed": 281,
+    "historical_usage_id": "usage-894f374f455145fc",
+    "max_seats": 9,
+    "mileage_missing_statuses": [
+      "conflict",
+      "zero_unverified"
+    ],
+    "min_seats": 4,
+    "parent_dataset_id": "used-cars-v1-cefc90b244c173b6",
+    "parent_fingerprint": "cefc90b244c173b6db3057070936708ff7a902f0be14f0b8487b93dfa1ae964e",
+    "precomputed_mileage_estimates_used": false,
+    "timezone": "UTC+07:00"
+  },
+  "snapshot_ids": [
+    "20261112_010517_775899_ede5eb",
+    "20261112_011153_645081_f4dfba",
+    "20261112_014050_107560_45ee9f",
+    "20261123_140434_436221_b2524f",
+    "20261123_141927_569256_e338c1",
+    "20261123_194410_641025_3c6aee",
+    "20261123_195539_270279_f04ffb",
+    "20261129_140122_110854_a340ab",
+    "20261130_122143_309738_1512ce",
+    "20261208_132008_515545_89df1c",
+    "20261208_132452_367884_ffd6f9",
+    "20261209_231849_512790_708f1b",
+    "20261210_143416_676621_ba4792_price_review"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "artifacts": {
+    "excluded_groups.json": "2096643cfcb12947746f82b731e33328a9735a2e610786309db68191746ccb0f",
+    "known_dataset_manifest.json": "18db6bba71ca514397eeac2df8897523db976a55992b05bdd75831eab461a5aa",
+    "policy.json": "bfba7cd421844020ee6a2be2d1b8c8fa934db7cb83c7d8a9ad13e5c591e4cba8"
+  },
+  "excluded_group_count": 695,
+  "id": "policy_20261112T014009_84984384",
+  "kind": "independent_holdout_policy",
+  "known_dataset_id": "used-cars-v1-12e09571ff2a2684",
+  "policy_fingerprint": "3bb631d1d08edadfbb69ac9db05f9b71fb83d6068a7911be6e122788526ba39e",
+  "schema_version": 1,
+  "target_samples": 100
+}

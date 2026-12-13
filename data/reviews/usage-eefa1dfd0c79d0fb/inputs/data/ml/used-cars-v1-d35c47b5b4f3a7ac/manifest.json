@@ -1,0 +1,176 @@
+{
+  "accepted": 39431,
+  "artifacts": {
+    "engine_enrichments.csv": "3a5263e28e11cafae7fbd7a9df6c7676ec4b74696dedd08c922ad86d0d1e7234",
+    "excluded.csv": "a6f036686edd87328323e720e0d44beecfc284f9da50d5b9bdb18dfcdcc44cd2",
+    "observations.csv": "b2e025881751fa59e695c3afbb4f8aab4d946d65acdbe5e2dd90a3ec8b543115",
+    "quarantine.csv": "00e4a4efa561d82f4bb1a02c73bd373363ffa49e493a68712f0a95e9adf4368a",
+    "train.csv": "f63ccd09b528341f6b16cfcc7eaf6fc37f1192a8f8fe9af417b8ade2f10bf0e5",
+    "validation.csv": "e278d5f7cda4d52375f25a554290b8fde32ee03e6b81a49ab973ec992c418cd1"
+  },
+  "crawler_schema_version": 2,
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "excluded": 1564,
+  "fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "git_commit": "ab057e102da011477b68154aa9a3d4c03e25ffa0",
+  "implementation_sha256": "cebae736ed5d691fa058a1faefee10c72fe92f418ce746de547d0488cfa7fe7a",
+  "input_observations": 40995,
+  "inputs": [
+    {
+      "archived_path": "inputs/parent/manifest.json",
+      "bytes": 4636,
+      "path": "parent/manifest.json",
+      "sha256": "52b73e22e10c32625afff01a9de4d41c512867f71cd53b967767cc76ba8a13f0"
+    },
+    {
+      "archived_path": "inputs/parent/train.csv",
+      "bytes": 22497803,
+      "path": "parent/train.csv",
+      "sha256": "607b19b833dd6bf3ef4ab6afa8dd7bd093d86773ba2c2322156d94017cf311ec"
+    },
+    {
+      "archived_path": "inputs/parent/validation.csv",
+      "bytes": 4783326,
+      "path": "parent/validation.csv",
+      "sha256": "ca03e021be999aacc9d7d265b28ada9d52626e3e5aeaf0505460a03a7177ba1f"
+    },
+    {
+      "archived_path": "inputs/parent/excluded.csv",
+      "bytes": 1207299,
+      "path": "parent/excluded.csv",
+      "sha256": "a6f036686edd87328323e720e0d44beecfc284f9da50d5b9bdb18dfcdcc44cd2"
+    },
+    {
+      "archived_path": "inputs/parent/quarantine.csv",
+      "bytes": 1202589,
+      "path": "parent/quarantine.csv",
+      "sha256": "00e4a4efa561d82f4bb1a02c73bd373363ffa49e493a68712f0a95e9adf4368a"
+    },
+    {
+      "archived_path": "inputs/rules/engine_reference_rules.json",
+      "bytes": 3711,
+      "path": "rules/engine_reference_rules.json",
+      "sha256": "369f72b21a86777c437823540b6f165077988c438065c47a06000f9472170540"
+    },
+    {
+      "archived_path": "inputs/implementation/enrich_engine_references.py",
+      "bytes": 12373,
+      "path": "implementation/enrich_engine_references.py",
+      "sha256": "34391a066feaf11a1ae4d608f7b5ff6d7a5eb8ccb656b969810c0d4344dc041d"
+    },
+    {
+      "archived_path": "inputs/references/toyota_cross_2023.html",
+      "bytes": 167448,
+      "path": "references/toyota_cross_2023.html",
+      "sha256": "4a04055d42fbcc37b3e87417cedc7e1862e93f21fd5b97ca01f07da913718e50"
+    },
+    {
+      "archived_path": "inputs/references/toyota_innova_2020.html",
+      "bytes": 97553,
+      "path": "references/toyota_innova_2020.html",
+      "sha256": "86526e32c79d293636f632dd08b7fde7fe5046c7f638372c46b9f6eee3ad5585"
+    },
+    {
+      "archived_path": "inputs/references/vios_2019_reference.html",
+      "bytes": 202225,
+      "path": "references/vios_2019_reference.html",
+      "sha256": "7066e0d5f36cbc2a707424bb0331d4b8bd429e54300567f64f02a34f46b057fe"
+    },
+    {
+      "archived_path": "inputs/references/toyota_vios_2023.pdf",
+      "bytes": 9147872,
+      "path": "references/toyota_vios_2023.pdf",
+      "sha256": "f9aed678fd5387760a3c976a803337d073b13e0e560ed79e67ea691279bf9b90"
+    },
+    {
+      "archived_path": "inputs/references/toyota_vios_2024.pdf",
+      "bytes": 7422099,
+      "path": "references/toyota_vios_2024.pdf",
+      "sha256": "457c6d17fd2a29df46ec931f6e5440e334e362ef253a5d245e3b04f521dd5098"
+    }
+  ],
+  "ml_schema_version": 1,
+  "pipeline_version": 2,
+  "policy": {
+    "category_rule_scope": "explicit_exact_aliases_and_unicode_NFC",
+    "category_rules": "inputs/implementation/cleaning_rules.py",
+    "condition": "used",
+    "cross_split_candidate_action": "quarantine_both_without_claiming_identity",
+    "existing_assignments_preserved": true,
+    "held_out_test_included": false,
+    "imputation": "not_performed",
+    "limitations": [
+      "No record or price evidence manually verified",
+      "Train and validation have prior model exposure",
+      "New independent time-based Test and current usage ledger required"
+    ],
+    "max_seats": 9,
+    "min_seats": 4,
+    "parent_dataset_id": "used-cars-v1-dec485021d010071",
+    "parent_fingerprint": "dec485021d01007171b07509f8405c41023f0819bfb5fc597482af0234212bf4",
+    "parent_split_id": "group-a8b86ddc17b8a764",
+    "quality_flags_quarantined": [
+      "description_conflict_seats",
+      "description_conflict_year",
+      "price_ambiguous_description",
+      "price_conflict_description",
+      "price_damaged_vehicle",
+      "price_out_of_range_low"
+    ],
+    "reference_enrichment": {
+      "conflicting_flags_skipped": [
+        "description_ambiguous_engine_capacity_l",
+        "description_ambiguous_fuel",
+        "description_ambiguous_transmission",
+        "description_ambiguous_year",
+        "description_conflict_engine_capacity_l",
+        "description_conflict_fuel",
+        "description_conflict_transmission",
+        "description_conflict_year",
+        "description_suspicious_engine_capacity_l"
+      ],
+      "does_not_use_prices": true,
+      "evidence": "external_model_reference_inference_not_vin_verified",
+      "exact_match_fields": [
+        "brand",
+        "model",
+        "year",
+        "trim",
+        "fuel",
+        "transmission",
+        "origin"
+      ],
+      "field": "engine_capacity_l",
+      "missing_only": true,
+      "observed_year_assumed_as_model_year": true,
+      "parent_dataset_id": "used-cars-v1-e2136ec181400003",
+      "parent_fingerprint": "e2136ec1814000032228eb1638fceb1d8b6b68dafd95b5c79146bef7d5687c65",
+      "quality_flag": "engine_capacity_inferred_reference",
+      "retrieved_on": "2026-12-11",
+      "title_confirms": [
+        "model",
+        "year",
+        "trim"
+      ],
+      "units": "cc / 1000 = litres"
+    },
+    "scope": "historical_train_and_validation_only",
+    "timezone": "UTC+07:00",
+    "unverified_mileage": "retain_parent_missing"
+  },
+  "snapshot_ids": [
+    "20261112_010517_775899_ede5eb",
+    "20261112_011153_645081_f4dfba",
+    "20261112_014050_107560_45ee9f",
+    "20261123_140434_436221_b2524f",
+    "20261123_141927_569256_e338c1",
+    "20261123_194410_641025_3c6aee",
+    "20261123_195539_270279_f04ffb",
+    "20261129_140122_110854_a340ab",
+    "20261130_122143_309738_1512ce",
+    "20261208_132008_515545_89df1c",
+    "20261208_132452_367884_ffd6f9",
+    "20261209_231849_512790_708f1b",
+    "20261210_143416_676621_ba4792_price_review"
+  ]
+}

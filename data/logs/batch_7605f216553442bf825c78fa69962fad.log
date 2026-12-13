@@ -1,0 +1,406 @@
+{"run_id": "20261112_014050_107560_45ee9f", "source": "bonbanh", "status": "paused", "done": 500, "pending": 792, "items": 439, "rejected": 0}
+
+2026-11-12 02:02:43,985 [INFO] START CRAWLER source=bonbanh snapshot=20261112_014050_107560_45ee9f
+2026-11-12 02:02:43,986 [INFO] REQUEST https://bonbanh.com/robots.txt
+2026-11-12 02:02:44,203 [INFO] RESPONSE https://bonbanh.com/robots.txt status=200 bytes=261
+2026-11-12 02:02:46,001 [INFO] REQUEST https://bonbanh.com/xe-kia-morning-luxury-2020-7011122
+2026-11-12 02:02:46,040 [INFO] RESPONSE https://bonbanh.com/xe-kia-morning-luxury-2020-7011122 status=200 bytes=47027
+2026-11-12 02:02:46,185 [INFO] PARSE https://bonbanh.com/xe-kia-morning-luxury-2020-7011122 items=1 links=0
+2026-11-12 02:02:46,190 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:02:47,988 [INFO] REQUEST https://bonbanh.com/xe-suzuki-swift-rs-2017-7045163
+2026-11-12 02:02:48,037 [INFO] RESPONSE https://bonbanh.com/xe-suzuki-swift-rs-2017-7045163 status=200 bytes=46786
+2026-11-12 02:02:48,061 [INFO] PARSE https://bonbanh.com/xe-suzuki-swift-rs-2017-7045163 items=1 links=0
+2026-11-12 02:02:48,063 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:02:49,987 [INFO] REQUEST https://bonbanh.com/xe-hyundai-i10-grand-1.2-at-2019-7064295
+2026-11-12 02:02:50,030 [INFO] RESPONSE https://bonbanh.com/xe-hyundai-i10-grand-1.2-at-2019-7064295 status=200 bytes=49136
+2026-11-12 02:02:50,057 [INFO] PARSE https://bonbanh.com/xe-hyundai-i10-grand-1.2-at-2019-7064295 items=1 links=0
+2026-11-12 02:02:50,058 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:02:51,999 [INFO] REQUEST https://bonbanh.com/xe-toyota-fortuner-2.4g-4x2-at-2019-7074738
+2026-11-12 02:02:52,044 [INFO] RESPONSE https://bonbanh.com/xe-toyota-fortuner-2.4g-4x2-at-2019-7074738 status=200 bytes=46128
+2026-11-12 02:02:52,069 [INFO] PARSE https://bonbanh.com/xe-toyota-fortuner-2.4g-4x2-at-2019-7074738 items=1 links=0
+2026-11-12 02:02:52,070 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:02:53,994 [INFO] REQUEST https://bonbanh.com/xe-hyundai-tucson-2.0-ath-2017-7022423
+2026-11-12 02:02:54,045 [INFO] RESPONSE https://bonbanh.com/xe-hyundai-tucson-2.0-ath-2017-7022423 status=200 bytes=48763
+2026-11-12 02:02:54,071 [INFO] PARSE https://bonbanh.com/xe-hyundai-tucson-2.0-ath-2017-7022423 items=1 links=0
+2026-11-12 02:02:54,073 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:02:55,997 [INFO] REQUEST https://bonbanh.com/xe-honda-br_v-l-2024-7035630
+2026-11-12 02:02:56,038 [INFO] RESPONSE https://bonbanh.com/xe-honda-br_v-l-2024-7035630 status=200 bytes=46595
+2026-11-12 02:02:56,062 [INFO] PARSE https://bonbanh.com/xe-honda-br_v-l-2024-7035630 items=1 links=0
+2026-11-12 02:02:56,064 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:02:57,988 [INFO] REQUEST https://bonbanh.com/oto/page,25
+2026-11-12 02:02:58,277 [INFO] RESPONSE https://bonbanh.com/oto/page,25 status=200 bytes=162909
+2026-11-12 02:02:58,385 [INFO] PARSE https://bonbanh.com/oto/page,25 items=0 links=27
+2026-11-12 02:02:58,387 [INFO] ITEM SAVED count=0 SKIP DUPLICATE count=0
+2026-11-12 02:03:00,000 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-e_class-e200-exclusive-2021-7063334
+2026-11-12 02:03:00,257 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-e_class-e200-exclusive-2021-7063334 status=200 bytes=47766
+2026-11-12 02:03:00,280 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-e_class-e200-exclusive-2021-7063334 items=1 links=0
+2026-11-12 02:03:00,282 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:02,003 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-c_class-c200-2017-6883066
+2026-11-12 02:03:02,073 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-c_class-c200-2017-6883066 status=200 bytes=47015
+2026-11-12 02:03:02,099 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-c_class-c200-2017-6883066 items=1 links=0
+2026-11-12 02:03:02,100 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:04,008 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-c_class-c200-exclusive-2021-7061869
+2026-11-12 02:03:04,051 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-c_class-c200-exclusive-2021-7061869 status=200 bytes=49675
+2026-11-12 02:03:04,076 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-c_class-c200-exclusive-2021-7061869 items=1 links=0
+2026-11-12 02:03:04,077 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:06,016 [INFO] REQUEST https://bonbanh.com/xe-toyota-camry-2.5q-2019-7061130
+2026-11-12 02:03:06,061 [INFO] RESPONSE https://bonbanh.com/xe-toyota-camry-2.5q-2019-7061130 status=200 bytes=48005
+2026-11-12 02:03:06,100 [INFO] PARSE https://bonbanh.com/xe-toyota-camry-2.5q-2019-7061130 items=1 links=0
+2026-11-12 02:03:06,102 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:08,009 [INFO] REQUEST https://bonbanh.com/xe-vinfast-limo-green-at-2026-7057163
+2026-11-12 02:03:08,049 [INFO] RESPONSE https://bonbanh.com/xe-vinfast-limo-green-at-2026-7057163 status=200 bytes=45138
+2026-11-12 02:03:08,072 [INFO] PARSE https://bonbanh.com/xe-vinfast-limo-green-at-2026-7057163 items=1 links=0
+2026-11-12 02:03:08,074 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:10,013 [INFO] REQUEST https://bonbanh.com/xe-honda-crv-l-awd-2024-7075568
+2026-11-12 02:03:10,051 [INFO] RESPONSE https://bonbanh.com/xe-honda-crv-l-awd-2024-7075568 status=200 bytes=44408
+2026-11-12 02:03:10,077 [INFO] PARSE https://bonbanh.com/xe-honda-crv-l-awd-2024-7075568 items=1 links=0
+2026-11-12 02:03:10,078 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:12,017 [INFO] REQUEST https://bonbanh.com/xe-toyota-fortuner-2.4g-4x2-mt-2017-7014507
+2026-11-12 02:03:12,062 [INFO] RESPONSE https://bonbanh.com/xe-toyota-fortuner-2.4g-4x2-mt-2017-7014507 status=200 bytes=49840
+2026-11-12 02:03:12,088 [INFO] PARSE https://bonbanh.com/xe-toyota-fortuner-2.4g-4x2-mt-2017-7014507 items=1 links=0
+2026-11-12 02:03:12,090 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:14,013 [INFO] REQUEST https://bonbanh.com/xe-toyota-fortuner-2.4g-4x2-mt-2017-6973519
+2026-11-12 02:03:14,055 [INFO] RESPONSE https://bonbanh.com/xe-toyota-fortuner-2.4g-4x2-mt-2017-6973519 status=200 bytes=49255
+2026-11-12 02:03:14,082 [INFO] PARSE https://bonbanh.com/xe-toyota-fortuner-2.4g-4x2-mt-2017-6973519 items=1 links=0
+2026-11-12 02:03:14,083 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:16,006 [INFO] REQUEST https://bonbanh.com/xe-hyundai-santafe-prestige-2.5l-htrac-2026-6888467
+2026-11-12 02:03:16,052 [INFO] RESPONSE https://bonbanh.com/xe-hyundai-santafe-prestige-2.5l-htrac-2026-6888467 status=200 bytes=46629
+2026-11-12 02:03:16,077 [INFO] PARSE https://bonbanh.com/xe-hyundai-santafe-prestige-2.5l-htrac-2026-6888467 items=1 links=0
+2026-11-12 02:03:16,079 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:18,003 [INFO] REQUEST https://bonbanh.com/xe-vinfast-vf5-plus-2024-6814349
+2026-11-12 02:03:18,046 [INFO] RESPONSE https://bonbanh.com/xe-vinfast-vf5-plus-2024-6814349 status=200 bytes=47175
+2026-11-12 02:03:18,073 [INFO] PARSE https://bonbanh.com/xe-vinfast-vf5-plus-2024-6814349 items=1 links=0
+2026-11-12 02:03:18,074 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:20,013 [INFO] REQUEST https://bonbanh.com/xe-toyota-innova-cross-2.0g-cvt-2026-6625406
+2026-11-12 02:03:20,067 [INFO] RESPONSE https://bonbanh.com/xe-toyota-innova-cross-2.0g-cvt-2026-6625406 status=200 bytes=47309
+2026-11-12 02:03:20,092 [INFO] PARSE https://bonbanh.com/xe-toyota-innova-cross-2.0g-cvt-2026-6625406 items=1 links=0
+2026-11-12 02:03:20,094 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:22,002 [INFO] REQUEST https://bonbanh.com/xe-mitsubishi-xpander-1.5-at-2026-6575514
+2026-11-12 02:03:22,048 [INFO] RESPONSE https://bonbanh.com/xe-mitsubishi-xpander-1.5-at-2026-6575514 status=200 bytes=48566
+2026-11-12 02:03:22,075 [INFO] PARSE https://bonbanh.com/xe-mitsubishi-xpander-1.5-at-2026-6575514 items=1 links=0
+2026-11-12 02:03:22,076 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:24,015 [INFO] REQUEST https://bonbanh.com/xe-ford-territory-titanium-x-1.5-at-2026-6407071
+2026-11-12 02:03:24,074 [INFO] RESPONSE https://bonbanh.com/xe-ford-territory-titanium-x-1.5-at-2026-6407071 status=200 bytes=50147
+2026-11-12 02:03:24,100 [INFO] PARSE https://bonbanh.com/xe-ford-territory-titanium-x-1.5-at-2026-6407071 items=1 links=0
+2026-11-12 02:03:24,102 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:26,010 [INFO] REQUEST https://bonbanh.com/xe-audi-q7-45-tfsi-quattro-2023-6971327
+2026-11-12 02:03:26,052 [INFO] RESPONSE https://bonbanh.com/xe-audi-q7-45-tfsi-quattro-2023-6971327 status=200 bytes=45466
+2026-11-12 02:03:26,077 [INFO] PARSE https://bonbanh.com/xe-audi-q7-45-tfsi-quattro-2023-6971327 items=1 links=0
+2026-11-12 02:03:26,079 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:28,003 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-gls-450-4matic-2021-6937442
+2026-11-12 02:03:28,221 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-gls-450-4matic-2021-6937442 status=200 bytes=47726
+2026-11-12 02:03:28,246 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-gls-450-4matic-2021-6937442 items=1 links=0
+2026-11-12 02:03:28,247 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:30,014 [INFO] REQUEST https://bonbanh.com/xe-toyota-alphard-luxury-executive-lounge-2023-7050892
+2026-11-12 02:03:30,066 [INFO] RESPONSE https://bonbanh.com/xe-toyota-alphard-luxury-executive-lounge-2023-7050892 status=200 bytes=49590
+2026-11-12 02:03:30,093 [INFO] PARSE https://bonbanh.com/xe-toyota-alphard-luxury-executive-lounge-2023-7050892 items=1 links=0
+2026-11-12 02:03:30,095 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:32,002 [INFO] REQUEST https://bonbanh.com/xe-mazda-3-1.5l-luxury-2022-7051931
+2026-11-12 02:03:32,093 [INFO] RESPONSE https://bonbanh.com/xe-mazda-3-1.5l-luxury-2022-7051931 status=200 bytes=47597
+2026-11-12 02:03:32,119 [INFO] PARSE https://bonbanh.com/xe-mazda-3-1.5l-luxury-2022-7051931 items=1 links=0
+2026-11-12 02:03:32,120 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:34,013 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-glc-200-4matic-2020-7050881
+2026-11-12 02:03:34,062 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-glc-200-4matic-2020-7050881 status=200 bytes=47789
+2026-11-12 02:03:34,130 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-glc-200-4matic-2020-7050881 items=1 links=0
+2026-11-12 02:03:34,131 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:36,003 [INFO] REQUEST https://bonbanh.com/xe-toyota-raize-g-1.0-cvt-2025-7050990
+2026-11-12 02:03:36,045 [INFO] RESPONSE https://bonbanh.com/xe-toyota-raize-g-1.0-cvt-2025-7050990 status=200 bytes=48835
+2026-11-12 02:03:36,070 [INFO] PARSE https://bonbanh.com/xe-toyota-raize-g-1.0-cvt-2025-7050990 items=1 links=0
+2026-11-12 02:03:36,072 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:38,011 [INFO] REQUEST https://bonbanh.com/xe-mitsubishi-xpander-premium-1.5-at-2022-7017822
+2026-11-12 02:03:38,054 [INFO] RESPONSE https://bonbanh.com/xe-mitsubishi-xpander-premium-1.5-at-2022-7017822 status=200 bytes=49707
+2026-11-12 02:03:38,081 [INFO] PARSE https://bonbanh.com/xe-mitsubishi-xpander-premium-1.5-at-2022-7017822 items=1 links=0
+2026-11-12 02:03:38,083 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:40,007 [INFO] REQUEST https://bonbanh.com/oto/page,26
+2026-11-12 02:03:40,176 [INFO] RESPONSE https://bonbanh.com/oto/page,26 status=200 bytes=162180
+2026-11-12 02:03:40,271 [INFO] PARSE https://bonbanh.com/oto/page,26 items=0 links=27
+2026-11-12 02:03:40,273 [INFO] ITEM SAVED count=0 SKIP DUPLICATE count=0
+2026-11-12 02:03:42,009 [INFO] REQUEST https://bonbanh.com/xe-toyota-yaris-cross-1.5-d-cvt-2026-7016152
+2026-11-12 02:03:42,056 [INFO] RESPONSE https://bonbanh.com/xe-toyota-yaris-cross-1.5-d-cvt-2026-7016152 status=200 bytes=47062
+2026-11-12 02:03:42,080 [INFO] PARSE https://bonbanh.com/xe-toyota-yaris-cross-1.5-d-cvt-2026-7016152 items=1 links=0
+2026-11-12 02:03:42,082 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:44,006 [INFO] REQUEST https://bonbanh.com/xe-kia-sonet-luxury-1.5-at-2025-6851959
+2026-11-12 02:03:44,046 [INFO] RESPONSE https://bonbanh.com/xe-kia-sonet-luxury-1.5-at-2025-6851959 status=200 bytes=48249
+2026-11-12 02:03:44,070 [INFO] PARSE https://bonbanh.com/xe-kia-sonet-luxury-1.5-at-2025-6851959 items=1 links=0
+2026-11-12 02:03:44,072 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:46,011 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-g_class-g63-amg-2014-6206793
+2026-11-12 02:03:46,053 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-g_class-g63-amg-2014-6206793 status=200 bytes=47428
+2026-11-12 02:03:46,079 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-g_class-g63-amg-2014-6206793 items=1 links=0
+2026-11-12 02:03:46,080 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:48,004 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-s_class-s400-maybach-2016-7072786
+2026-11-12 02:03:48,050 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-s_class-s400-maybach-2016-7072786 status=200 bytes=47577
+2026-11-12 02:03:48,074 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-s_class-s400-maybach-2016-7072786 items=1 links=0
+2026-11-12 02:03:48,076 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:50,014 [INFO] REQUEST https://bonbanh.com/xe-lexus-lx-570-2014-7066298
+2026-11-12 02:03:50,056 [INFO] RESPONSE https://bonbanh.com/xe-lexus-lx-570-2014-7066298 status=200 bytes=44644
+2026-11-12 02:03:50,081 [INFO] PARSE https://bonbanh.com/xe-lexus-lx-570-2014-7066298 items=1 links=0
+2026-11-12 02:03:50,081 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:52,005 [INFO] REQUEST https://bonbanh.com/xe-toyota-prado-vx-2.7l-2018-7040031
+2026-11-12 02:03:52,047 [INFO] RESPONSE https://bonbanh.com/xe-toyota-prado-vx-2.7l-2018-7040031 status=200 bytes=47421
+2026-11-12 02:03:52,074 [INFO] PARSE https://bonbanh.com/xe-toyota-prado-vx-2.7l-2018-7040031 items=1 links=0
+2026-11-12 02:03:52,075 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:54,014 [INFO] REQUEST https://bonbanh.com/xe-bmw-x5-xdrive40i-m-sport-2022-6997046
+2026-11-12 02:03:54,063 [INFO] RESPONSE https://bonbanh.com/xe-bmw-x5-xdrive40i-m-sport-2022-6997046 status=200 bytes=47732
+2026-11-12 02:03:54,090 [INFO] PARSE https://bonbanh.com/xe-bmw-x5-xdrive40i-m-sport-2022-6997046 items=1 links=0
+2026-11-12 02:03:54,091 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:56,015 [INFO] REQUEST https://bonbanh.com/xe-mitsubishi-destinator-ultimate-2026-6730570
+2026-11-12 02:03:56,081 [INFO] RESPONSE https://bonbanh.com/xe-mitsubishi-destinator-ultimate-2026-6730570 status=200 bytes=47067
+2026-11-12 02:03:56,105 [INFO] PARSE https://bonbanh.com/xe-mitsubishi-destinator-ultimate-2026-6730570 items=1 links=0
+2026-11-12 02:03:56,107 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:03:58,014 [INFO] REQUEST https://bonbanh.com/xe-kia-optima-2.0-at-2015-6644950
+2026-11-12 02:03:58,105 [INFO] RESPONSE https://bonbanh.com/xe-kia-optima-2.0-at-2015-6644950 status=200 bytes=47929
+2026-11-12 02:03:58,132 [INFO] PARSE https://bonbanh.com/xe-kia-optima-2.0-at-2015-6644950 items=1 links=0
+2026-11-12 02:03:58,133 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:00,011 [INFO] REQUEST https://bonbanh.com/xe-isuzu-dmax-hi-lander-1.9l-4x2-at-2026-7067792
+2026-11-12 02:04:00,247 [INFO] RESPONSE https://bonbanh.com/xe-isuzu-dmax-hi-lander-1.9l-4x2-at-2026-7067792 status=200 bytes=47389
+2026-11-12 02:04:00,271 [INFO] PARSE https://bonbanh.com/xe-isuzu-dmax-hi-lander-1.9l-4x2-at-2026-7067792 items=1 links=0
+2026-11-12 02:04:00,272 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:02,008 [INFO] REQUEST https://bonbanh.com/xe-lynk_co-01-hyper-pro-2025-6990961
+2026-11-12 02:04:02,063 [INFO] RESPONSE https://bonbanh.com/xe-lynk_co-01-hyper-pro-2025-6990961 status=200 bytes=46716
+2026-11-12 02:04:02,093 [INFO] PARSE https://bonbanh.com/xe-lynk_co-01-hyper-pro-2025-6990961 items=1 links=0
+2026-11-12 02:04:02,094 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:04,003 [INFO] REQUEST https://bonbanh.com/xe-toyota-vios-g-1.5-cvt-2026-5423587
+2026-11-12 02:04:04,059 [INFO] RESPONSE https://bonbanh.com/xe-toyota-vios-g-1.5-cvt-2026-5423587 status=200 bytes=45910
+2026-11-12 02:04:04,083 [INFO] PARSE https://bonbanh.com/xe-toyota-vios-g-1.5-cvt-2026-5423587 items=1 links=0
+2026-11-12 02:04:04,084 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:06,008 [INFO] REQUEST https://bonbanh.com/xe-kia-carnival-signature-2.2d-2024-7032809
+2026-11-12 02:04:06,057 [INFO] RESPONSE https://bonbanh.com/xe-kia-carnival-signature-2.2d-2024-7032809 status=200 bytes=47245
+2026-11-12 02:04:06,084 [INFO] PARSE https://bonbanh.com/xe-kia-carnival-signature-2.2d-2024-7032809 items=1 links=0
+2026-11-12 02:04:06,085 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:08,008 [INFO] REQUEST https://bonbanh.com/xe-isuzu-mu-x-premium-1.9-4x4-at-2026-7066267
+2026-11-12 02:04:08,054 [INFO] RESPONSE https://bonbanh.com/xe-isuzu-mu-x-premium-1.9-4x4-at-2026-7066267 status=200 bytes=46764
+2026-11-12 02:04:08,079 [INFO] PARSE https://bonbanh.com/xe-isuzu-mu-x-premium-1.9-4x4-at-2026-7066267 items=1 links=0
+2026-11-12 02:04:08,081 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:10,004 [INFO] REQUEST https://bonbanh.com/xe-mitsubishi-zinger-gls-2.4-at-2009-7061079
+2026-11-12 02:04:10,071 [INFO] RESPONSE https://bonbanh.com/xe-mitsubishi-zinger-gls-2.4-at-2009-7061079 status=200 bytes=48117
+2026-11-12 02:04:10,096 [INFO] PARSE https://bonbanh.com/xe-mitsubishi-zinger-gls-2.4-at-2009-7061079 items=1 links=0
+2026-11-12 02:04:10,097 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:12,005 [INFO] REQUEST https://bonbanh.com/xe-hyundai-santafe-cao-cap-2.5l-htrac-2022-7059679
+2026-11-12 02:04:12,056 [INFO] RESPONSE https://bonbanh.com/xe-hyundai-santafe-cao-cap-2.5l-htrac-2022-7059679 status=200 bytes=46656
+2026-11-12 02:04:12,106 [INFO] PARSE https://bonbanh.com/xe-hyundai-santafe-cao-cap-2.5l-htrac-2022-7059679 items=1 links=0
+2026-11-12 02:04:12,108 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:14,015 [INFO] REQUEST https://bonbanh.com/xe-byd-sealion-6-premium-2026-6884184
+2026-11-12 02:04:14,058 [INFO] RESPONSE https://bonbanh.com/xe-byd-sealion-6-premium-2026-6884184 status=200 bytes=46686
+2026-11-12 02:04:14,082 [INFO] PARSE https://bonbanh.com/xe-byd-sealion-6-premium-2026-6884184 items=1 links=0
+2026-11-12 02:04:14,083 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:16,007 [INFO] REQUEST https://bonbanh.com/xe-kia-sorento-dath-2018-6872164
+2026-11-12 02:04:16,049 [INFO] RESPONSE https://bonbanh.com/xe-kia-sorento-dath-2018-6872164 status=200 bytes=47991
+2026-11-12 02:04:16,074 [INFO] PARSE https://bonbanh.com/xe-kia-sorento-dath-2018-6872164 items=1 links=0
+2026-11-12 02:04:16,076 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:18,015 [INFO] REQUEST https://bonbanh.com/xe-mazda-cx5-2.5-at-awd-2018-6816764
+2026-11-12 02:04:18,057 [INFO] RESPONSE https://bonbanh.com/xe-mazda-cx5-2.5-at-awd-2018-6816764 status=200 bytes=48236
+2026-11-12 02:04:18,082 [INFO] PARSE https://bonbanh.com/xe-mazda-cx5-2.5-at-awd-2018-6816764 items=1 links=0
+2026-11-12 02:04:18,083 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:20,007 [INFO] REQUEST https://bonbanh.com/xe-toyota-4_runner-3.0-1995-6799311
+2026-11-12 02:04:20,060 [INFO] RESPONSE https://bonbanh.com/xe-toyota-4_runner-3.0-1995-6799311 status=200 bytes=46866
+2026-11-12 02:04:20,086 [INFO] PARSE https://bonbanh.com/xe-toyota-4_runner-3.0-1995-6799311 items=1 links=0
+2026-11-12 02:04:20,087 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:22,011 [INFO] REQUEST https://bonbanh.com/oto/page,27
+2026-11-12 02:04:22,176 [INFO] RESPONSE https://bonbanh.com/oto/page,27 status=200 bytes=162489
+2026-11-12 02:04:22,281 [INFO] PARSE https://bonbanh.com/oto/page,27 items=0 links=27
+2026-11-12 02:04:22,283 [INFO] ITEM SAVED count=0 SKIP DUPLICATE count=0
+2026-11-12 02:04:24,004 [INFO] REQUEST https://bonbanh.com/xe-toyota-vios-e-1.5-mt-2023-7039120
+2026-11-12 02:04:24,057 [INFO] RESPONSE https://bonbanh.com/xe-toyota-vios-e-1.5-mt-2023-7039120 status=200 bytes=48474
+2026-11-12 02:04:24,083 [INFO] PARSE https://bonbanh.com/xe-toyota-vios-e-1.5-mt-2023-7039120 items=1 links=0
+2026-11-12 02:04:24,086 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:26,012 [INFO] REQUEST https://bonbanh.com/xe-ford-ranger-xls-2.2l-4x2-at-2021-7047170
+2026-11-12 02:04:26,055 [INFO] RESPONSE https://bonbanh.com/xe-ford-ranger-xls-2.2l-4x2-at-2021-7047170 status=200 bytes=49545
+2026-11-12 02:04:26,081 [INFO] PARSE https://bonbanh.com/xe-ford-ranger-xls-2.2l-4x2-at-2021-7047170 items=1 links=0
+2026-11-12 02:04:26,082 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:28,006 [INFO] REQUEST https://bonbanh.com/xe-mitsubishi-xpander-1.5-mt-2019-7038481
+2026-11-12 02:04:28,141 [INFO] RESPONSE https://bonbanh.com/xe-mitsubishi-xpander-1.5-mt-2019-7038481 status=200 bytes=48934
+2026-11-12 02:04:28,168 [INFO] PARSE https://bonbanh.com/xe-mitsubishi-xpander-1.5-mt-2019-7038481 items=1 links=0
+2026-11-12 02:04:28,170 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:30,015 [INFO] REQUEST https://bonbanh.com/xe-toyota-land_cruiser-4.6-v8-2020-7037868
+2026-11-12 02:04:30,249 [INFO] RESPONSE https://bonbanh.com/xe-toyota-land_cruiser-4.6-v8-2020-7037868 status=200 bytes=48470
+2026-11-12 02:04:30,274 [INFO] PARSE https://bonbanh.com/xe-toyota-land_cruiser-4.6-v8-2020-7037868 items=1 links=0
+2026-11-12 02:04:30,275 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:32,011 [INFO] REQUEST https://bonbanh.com/xe-vinfast-limo-green-at-2026-6840426
+2026-11-12 02:04:32,060 [INFO] RESPONSE https://bonbanh.com/xe-vinfast-limo-green-at-2026-6840426 status=200 bytes=45288
+2026-11-12 02:04:32,087 [INFO] PARSE https://bonbanh.com/xe-vinfast-limo-green-at-2026-6840426 items=1 links=0
+2026-11-12 02:04:32,088 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:34,012 [INFO] REQUEST https://bonbanh.com/xe-mazda-cx5-2.5-at-2016-6790697
+2026-11-12 02:04:34,093 [INFO] RESPONSE https://bonbanh.com/xe-mazda-cx5-2.5-at-2016-6790697 status=200 bytes=48024
+2026-11-12 02:04:34,118 [INFO] PARSE https://bonbanh.com/xe-mazda-cx5-2.5-at-2016-6790697 items=1 links=0
+2026-11-12 02:04:34,119 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:36,011 [INFO] REQUEST https://bonbanh.com/xe-landrover-range_rover-vogue-lwb-3.0-i6-2019-5911362
+2026-11-12 02:04:36,054 [INFO] RESPONSE https://bonbanh.com/xe-landrover-range_rover-vogue-lwb-3.0-i6-2019-5911362 status=200 bytes=49467
+2026-11-12 02:04:36,080 [INFO] PARSE https://bonbanh.com/xe-landrover-range_rover-vogue-lwb-3.0-i6-2019-5911362 items=1 links=0
+2026-11-12 02:04:36,082 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:38,006 [INFO] REQUEST https://bonbanh.com/xe-landrover-range_rover_velar-r-dynamic-2.0-2018-6756966
+2026-11-12 02:04:38,061 [INFO] RESPONSE https://bonbanh.com/xe-landrover-range_rover_velar-r-dynamic-2.0-2018-6756966 status=200 bytes=49325
+2026-11-12 02:04:38,088 [INFO] PARSE https://bonbanh.com/xe-landrover-range_rover_velar-r-dynamic-2.0-2018-6756966 items=1 links=0
+2026-11-12 02:04:38,090 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:40,013 [INFO] REQUEST https://bonbanh.com/xe-kia-carnival-signature-2.2d-2022-7075535
+2026-11-12 02:04:40,071 [INFO] RESPONSE https://bonbanh.com/xe-kia-carnival-signature-2.2d-2022-7075535 status=200 bytes=44387
+2026-11-12 02:04:40,095 [INFO] PARSE https://bonbanh.com/xe-kia-carnival-signature-2.2d-2022-7075535 items=1 links=0
+2026-11-12 02:04:40,097 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:42,004 [INFO] REQUEST https://bonbanh.com/xe-toyota-land_cruiser-3.5-v6-2024-6938871
+2026-11-12 02:04:42,045 [INFO] RESPONSE https://bonbanh.com/xe-toyota-land_cruiser-3.5-v6-2024-6938871 status=200 bytes=47909
+2026-11-12 02:04:42,071 [INFO] PARSE https://bonbanh.com/xe-toyota-land_cruiser-3.5-v6-2024-6938871 items=1 links=0
+2026-11-12 02:04:42,072 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:44,010 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-c_class-c300-amg-2016-7057631
+2026-11-12 02:04:44,056 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-c_class-c300-amg-2016-7057631 status=200 bytes=48392
+2026-11-12 02:04:44,085 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-c_class-c300-amg-2016-7057631 items=1 links=0
+2026-11-12 02:04:44,087 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:46,011 [INFO] REQUEST https://bonbanh.com/xe-mitsubishi-attrage-premium-1.2-cvt-2022-7055179
+2026-11-12 02:04:46,064 [INFO] RESPONSE https://bonbanh.com/xe-mitsubishi-attrage-premium-1.2-cvt-2022-7055179 status=200 bytes=50795
+2026-11-12 02:04:46,092 [INFO] PARSE https://bonbanh.com/xe-mitsubishi-attrage-premium-1.2-cvt-2022-7055179 items=1 links=0
+2026-11-12 02:04:46,093 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:48,017 [INFO] REQUEST https://bonbanh.com/xe-vinfast-vf2-eco-2026-7037798
+2026-11-12 02:04:48,064 [INFO] RESPONSE https://bonbanh.com/xe-vinfast-vf2-eco-2026-7037798 status=200 bytes=44719
+2026-11-12 02:04:48,117 [INFO] PARSE https://bonbanh.com/xe-vinfast-vf2-eco-2026-7037798 items=1 links=0
+2026-11-12 02:04:48,120 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:50,027 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2020-7022021
+2026-11-12 02:04:50,071 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2020-7022021 status=200 bytes=48709
+2026-11-12 02:04:50,096 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-glc-300-4matic-2020-7022021 items=1 links=0
+2026-11-12 02:04:50,097 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:52,021 [INFO] REQUEST https://bonbanh.com/xe-vinfast-vf6-eco-2026-7011385
+2026-11-12 02:04:52,103 [INFO] RESPONSE https://bonbanh.com/xe-vinfast-vf6-eco-2026-7011385 status=200 bytes=46081
+2026-11-12 02:04:52,128 [INFO] PARSE https://bonbanh.com/xe-vinfast-vf6-eco-2026-7011385 items=1 links=0
+2026-11-12 02:04:52,129 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:54,021 [INFO] REQUEST https://bonbanh.com/xe-mini-cooper-s-3-door-2023-6990308
+2026-11-12 02:04:54,067 [INFO] RESPONSE https://bonbanh.com/xe-mini-cooper-s-3-door-2023-6990308 status=200 bytes=48242
+2026-11-12 02:04:54,094 [INFO] PARSE https://bonbanh.com/xe-mini-cooper-s-3-door-2023-6990308 items=1 links=0
+2026-11-12 02:04:54,095 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:56,019 [INFO] REQUEST https://bonbanh.com/xe-vinfast-vf3-eco-2026-6856843
+2026-11-12 02:04:56,063 [INFO] RESPONSE https://bonbanh.com/xe-vinfast-vf3-eco-2026-6856843 status=200 bytes=44078
+2026-11-12 02:04:56,088 [INFO] PARSE https://bonbanh.com/xe-vinfast-vf3-eco-2026-6856843 items=1 links=0
+2026-11-12 02:04:56,089 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:04:58,029 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-e_class-e200-2015-7047404
+2026-11-12 02:04:58,267 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-e_class-e200-2015-7047404 status=200 bytes=47704
+2026-11-12 02:04:58,292 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-e_class-e200-2015-7047404 items=1 links=0
+2026-11-12 02:04:58,294 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:00,030 [INFO] REQUEST https://bonbanh.com/xe-honda-crv-l-2025-6880987
+2026-11-12 02:05:00,073 [INFO] RESPONSE https://bonbanh.com/xe-honda-crv-l-2025-6880987 status=200 bytes=45513
+2026-11-12 02:05:00,100 [INFO] PARSE https://bonbanh.com/xe-honda-crv-l-2025-6880987 items=1 links=0
+2026-11-12 02:05:00,101 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:02,025 [INFO] REQUEST https://bonbanh.com/xe-vinfast-vf5-plus-2025-7068851
+2026-11-12 02:05:02,073 [INFO] RESPONSE https://bonbanh.com/xe-vinfast-vf5-plus-2025-7068851 status=200 bytes=47642
+2026-11-12 02:05:02,101 [INFO] PARSE https://bonbanh.com/xe-vinfast-vf5-plus-2025-7068851 items=1 links=0
+2026-11-12 02:05:02,102 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:04,027 [INFO] REQUEST https://bonbanh.com/xe-bmw-3_series-320i-m-sport-2024-6976254
+2026-11-12 02:05:04,071 [INFO] RESPONSE https://bonbanh.com/xe-bmw-3_series-320i-m-sport-2024-6976254 status=200 bytes=47926
+2026-11-12 02:05:04,097 [INFO] PARSE https://bonbanh.com/xe-bmw-3_series-320i-m-sport-2024-6976254 items=1 links=0
+2026-11-12 02:05:04,098 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:06,022 [INFO] REQUEST https://bonbanh.com/xe-lexus-lx-570-2014-6975446
+2026-11-12 02:05:06,070 [INFO] RESPONSE https://bonbanh.com/xe-lexus-lx-570-2014-6975446 status=200 bytes=45701
+2026-11-12 02:05:06,095 [INFO] PARSE https://bonbanh.com/xe-lexus-lx-570-2014-6975446 items=1 links=0
+2026-11-12 02:05:06,097 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:08,020 [INFO] REQUEST https://bonbanh.com/xe-toyota-venza-2.7-2009-6741362
+2026-11-12 02:05:08,062 [INFO] RESPONSE https://bonbanh.com/xe-toyota-venza-2.7-2009-6741362 status=200 bytes=46037
+2026-11-12 02:05:08,086 [INFO] PARSE https://bonbanh.com/xe-toyota-venza-2.7-2009-6741362 items=1 links=0
+2026-11-12 02:05:08,089 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:10,028 [INFO] REQUEST https://bonbanh.com/xe-porsche-panamera-4-executive-2019-6636767
+2026-11-12 02:05:10,082 [INFO] RESPONSE https://bonbanh.com/xe-porsche-panamera-4-executive-2019-6636767 status=200 bytes=47396
+2026-11-12 02:05:10,107 [INFO] PARSE https://bonbanh.com/xe-porsche-panamera-4-executive-2019-6636767 items=1 links=0
+2026-11-12 02:05:10,109 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:12,032 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-gle_class-gle-400-4matic-coupe-2017-7072010
+2026-11-12 02:05:12,076 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-gle_class-gle-400-4matic-coupe-2017-7072010 status=200 bytes=49140
+2026-11-12 02:05:12,102 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-gle_class-gle-400-4matic-coupe-2017-7072010 items=1 links=0
+2026-11-12 02:05:12,104 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:14,027 [INFO] REQUEST https://bonbanh.com/xe-kia-seltos-deluxe-1.5-at-2026-7071370
+2026-11-12 02:05:14,070 [INFO] RESPONSE https://bonbanh.com/xe-kia-seltos-deluxe-1.5-at-2026-7071370 status=200 bytes=48479
+2026-11-12 02:05:14,101 [INFO] PARSE https://bonbanh.com/xe-kia-seltos-deluxe-1.5-at-2026-7071370 items=1 links=0
+2026-11-12 02:05:14,103 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:16,033 [INFO] REQUEST https://bonbanh.com/xe-mazda-cx5-2.0-at-2015-7069202
+2026-11-12 02:05:16,073 [INFO] RESPONSE https://bonbanh.com/xe-mazda-cx5-2.0-at-2015-7069202 status=200 bytes=44540
+2026-11-12 02:05:16,099 [INFO] PARSE https://bonbanh.com/xe-mazda-cx5-2.0-at-2015-7069202 items=1 links=0
+2026-11-12 02:05:16,100 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:18,039 [INFO] REQUEST https://bonbanh.com/xe-vinfast-vf6-plus-2026-7039960
+2026-11-12 02:05:18,084 [INFO] RESPONSE https://bonbanh.com/xe-vinfast-vf6-plus-2026-7039960 status=200 bytes=44382
+2026-11-12 02:05:18,108 [INFO] PARSE https://bonbanh.com/xe-vinfast-vf6-plus-2026-7039960 items=1 links=0
+2026-11-12 02:05:18,109 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:20,048 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-gle_class-gle-400-e-4matic-2026-6689506
+2026-11-12 02:05:20,089 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-gle_class-gle-400-e-4matic-2026-6689506 status=200 bytes=46436
+2026-11-12 02:05:20,114 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-gle_class-gle-400-e-4matic-2026-6689506 items=1 links=0
+2026-11-12 02:05:20,115 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:22,054 [INFO] REQUEST https://bonbanh.com/xe-lexus-gx-550-luxury-2026-6579951
+2026-11-12 02:05:22,097 [INFO] RESPONSE https://bonbanh.com/xe-lexus-gx-550-luxury-2026-6579951 status=200 bytes=45994
+2026-11-12 02:05:22,120 [INFO] PARSE https://bonbanh.com/xe-lexus-gx-550-luxury-2026-6579951 items=1 links=0
+2026-11-12 02:05:22,121 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:24,060 [INFO] REQUEST https://bonbanh.com/xe-volkswagen-teramont-president-2.0-at-2025-6090213
+2026-11-12 02:05:24,102 [INFO] RESPONSE https://bonbanh.com/xe-volkswagen-teramont-president-2.0-at-2025-6090213 status=200 bytes=47995
+2026-11-12 02:05:24,127 [INFO] PARSE https://bonbanh.com/xe-volkswagen-teramont-president-2.0-at-2025-6090213 items=1 links=0
+2026-11-12 02:05:24,129 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:26,053 [INFO] REQUEST https://bonbanh.com/xe-vinfast-vf3-plus-2026-7074767
+2026-11-12 02:05:26,100 [INFO] RESPONSE https://bonbanh.com/xe-vinfast-vf3-plus-2026-7074767 status=200 bytes=43697
+2026-11-12 02:05:26,123 [INFO] PARSE https://bonbanh.com/xe-vinfast-vf3-plus-2026-7074767 items=1 links=0
+2026-11-12 02:05:26,124 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:28,063 [INFO] REQUEST https://bonbanh.com/xe-volkswagen-teramont-x-platinum-2.0-at-2024-6973082
+2026-11-12 02:05:28,304 [INFO] RESPONSE https://bonbanh.com/xe-volkswagen-teramont-x-platinum-2.0-at-2024-6973082 status=200 bytes=50055
+2026-11-12 02:05:28,330 [INFO] PARSE https://bonbanh.com/xe-volkswagen-teramont-x-platinum-2.0-at-2024-6973082 items=1 links=0
+2026-11-12 02:05:28,332 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:30,053 [INFO] REQUEST https://bonbanh.com/xe-nissan-grand_livina-1.8-at-2011-7070148
+2026-11-12 02:05:30,098 [INFO] RESPONSE https://bonbanh.com/xe-nissan-grand_livina-1.8-at-2011-7070148 status=200 bytes=46147
+2026-11-12 02:05:30,122 [INFO] PARSE https://bonbanh.com/xe-nissan-grand_livina-1.8-at-2011-7070148 items=1 links=0
+2026-11-12 02:05:30,124 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:32,062 [INFO] REQUEST https://bonbanh.com/xe-kia-seltos-premium-1.5-at-2026-6729224
+2026-11-12 02:05:32,108 [INFO] RESPONSE https://bonbanh.com/xe-kia-seltos-premium-1.5-at-2026-6729224 status=200 bytes=45910
+2026-11-12 02:05:32,156 [INFO] PARSE https://bonbanh.com/xe-kia-seltos-premium-1.5-at-2026-6729224 items=1 links=0
+2026-11-12 02:05:32,159 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:34,051 [INFO] REQUEST https://bonbanh.com/xe-landrover-range_rover-supercharged-5.0-2013-6379442
+2026-11-12 02:05:34,369 [INFO] RESPONSE https://bonbanh.com/xe-landrover-range_rover-supercharged-5.0-2013-6379442 status=200 bytes=47372
+2026-11-12 02:05:34,394 [INFO] PARSE https://bonbanh.com/xe-landrover-range_rover-supercharged-5.0-2013-6379442 items=1 links=0
+2026-11-12 02:05:34,396 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:36,053 [INFO] REQUEST https://bonbanh.com/xe-honda-crv-l-2026-6137539
+2026-11-12 02:05:36,105 [INFO] RESPONSE https://bonbanh.com/xe-honda-crv-l-2026-6137539 status=200 bytes=42406
+2026-11-12 02:05:36,130 [INFO] PARSE https://bonbanh.com/xe-honda-crv-l-2026-6137539 items=1 links=0
+2026-11-12 02:05:36,131 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:38,055 [INFO] REQUEST https://bonbanh.com/xe-ford-ranger-xls-2.2l-4x2-mt-2016-7052023
+2026-11-12 02:05:38,106 [INFO] RESPONSE https://bonbanh.com/xe-ford-ranger-xls-2.2l-4x2-mt-2016-7052023 status=200 bytes=46938
+2026-11-12 02:05:38,131 [INFO] PARSE https://bonbanh.com/xe-ford-ranger-xls-2.2l-4x2-mt-2016-7052023 items=1 links=0
+2026-11-12 02:05:38,133 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:40,056 [INFO] REQUEST https://bonbanh.com/xe-hyundai-creta-dac-biet-1.5-at-2024-7072869
+2026-11-12 02:05:40,119 [INFO] RESPONSE https://bonbanh.com/xe-hyundai-creta-dac-biet-1.5-at-2024-7072869 status=200 bytes=47376
+2026-11-12 02:05:40,146 [INFO] PARSE https://bonbanh.com/xe-hyundai-creta-dac-biet-1.5-at-2024-7072869 items=1 links=0
+2026-11-12 02:05:40,148 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:42,056 [INFO] REQUEST https://bonbanh.com/xe-toyota-rush-1.5s-at-2021-6974989
+2026-11-12 02:05:42,110 [INFO] RESPONSE https://bonbanh.com/xe-toyota-rush-1.5s-at-2021-6974989 status=200 bytes=47732
+2026-11-12 02:05:42,135 [INFO] PARSE https://bonbanh.com/xe-toyota-rush-1.5s-at-2021-6974989 items=1 links=0
+2026-11-12 02:05:42,136 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:44,060 [INFO] REQUEST https://bonbanh.com/oto/page,34
+2026-11-12 02:05:44,230 [INFO] RESPONSE https://bonbanh.com/oto/page,34 status=200 bytes=162612
+2026-11-12 02:05:44,326 [INFO] PARSE https://bonbanh.com/oto/page,34 items=0 links=27
+2026-11-12 02:05:44,329 [INFO] ITEM SAVED count=0 SKIP DUPLICATE count=0
+2026-11-12 02:05:46,049 [INFO] REQUEST https://bonbanh.com/xe-volkswagen-teramont-x-platinum-2.0-at-2025-6956829
+2026-11-12 02:05:46,158 [INFO] RESPONSE https://bonbanh.com/xe-volkswagen-teramont-x-platinum-2.0-at-2025-6956829 status=200 bytes=48196
+2026-11-12 02:05:46,185 [INFO] PARSE https://bonbanh.com/xe-volkswagen-teramont-x-platinum-2.0-at-2025-6956829 items=1 links=0
+2026-11-12 02:05:46,186 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:48,063 [INFO] REQUEST https://bonbanh.com/xe-hyundai-tucson-2.0-at-tieu-chuan-2026-6888364
+2026-11-12 02:05:48,111 [INFO] RESPONSE https://bonbanh.com/xe-hyundai-tucson-2.0-at-tieu-chuan-2026-6888364 status=200 bytes=45780
+2026-11-12 02:05:48,136 [INFO] PARSE https://bonbanh.com/xe-hyundai-tucson-2.0-at-tieu-chuan-2026-6888364 items=1 links=0
+2026-11-12 02:05:48,138 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:50,062 [INFO] REQUEST https://bonbanh.com/xe-mitsubishi-triton-glx-2wd-at-2026-6079323
+2026-11-12 02:05:50,121 [INFO] RESPONSE https://bonbanh.com/xe-mitsubishi-triton-glx-2wd-at-2026-6079323 status=200 bytes=49236
+2026-11-12 02:05:50,161 [INFO] PARSE https://bonbanh.com/xe-mitsubishi-triton-glx-2wd-at-2026-6079323 items=1 links=0
+2026-11-12 02:05:50,163 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:52,056 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-eqb-250-2023-5988515
+2026-11-12 02:05:52,098 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-eqb-250-2023-5988515 status=200 bytes=46935
+2026-11-12 02:05:52,123 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-eqb-250-2023-5988515 items=1 links=0
+2026-11-12 02:05:52,124 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:54,063 [INFO] REQUEST https://bonbanh.com/xe-mitsubishi-xpander-1.5-mt-2023-7060281
+2026-11-12 02:05:54,115 [INFO] RESPONSE https://bonbanh.com/xe-mitsubishi-xpander-1.5-mt-2023-7060281 status=200 bytes=48980
+2026-11-12 02:05:54,141 [INFO] PARSE https://bonbanh.com/xe-mitsubishi-xpander-1.5-mt-2023-7060281 items=1 links=0
+2026-11-12 02:05:54,143 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:56,050 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-glc-200-2020-6845407
+2026-11-12 02:05:56,148 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-glc-200-2020-6845407 status=200 bytes=45167
+2026-11-12 02:05:56,171 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-glc-200-2020-6845407 items=1 links=0
+2026-11-12 02:05:56,173 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:05:58,049 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-g_class-g580-eq-2025-7035152
+2026-11-12 02:05:58,184 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-g_class-g580-eq-2025-7035152 status=200 bytes=46659
+2026-11-12 02:05:58,209 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-g_class-g580-eq-2025-7035152 items=1 links=0
+2026-11-12 02:05:58,211 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:06:00,057 [INFO] REQUEST https://bonbanh.com/xe-porsche-cayenne-platinum-edition-2022-6989480
+2026-11-12 02:06:00,301 [INFO] RESPONSE https://bonbanh.com/xe-porsche-cayenne-platinum-edition-2022-6989480 status=200 bytes=45895
+2026-11-12 02:06:00,326 [INFO] PARSE https://bonbanh.com/xe-porsche-cayenne-platinum-edition-2022-6989480 items=1 links=0
+2026-11-12 02:06:00,327 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:06:02,063 [INFO] REQUEST https://bonbanh.com/xe-mini-cooper-s-5-door-2023-6982595
+2026-11-12 02:06:02,109 [INFO] RESPONSE https://bonbanh.com/xe-mini-cooper-s-5-door-2023-6982595 status=200 bytes=47395
+2026-11-12 02:06:02,135 [INFO] PARSE https://bonbanh.com/xe-mini-cooper-s-5-door-2023-6982595 items=1 links=0
+2026-11-12 02:06:02,137 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:06:04,060 [INFO] REQUEST https://bonbanh.com/xe-mercedes_benz-c_class-c200-avantgarde-2022-7063531
+2026-11-12 02:06:04,100 [INFO] RESPONSE https://bonbanh.com/xe-mercedes_benz-c_class-c200-avantgarde-2022-7063531 status=200 bytes=47044
+2026-11-12 02:06:04,126 [INFO] PARSE https://bonbanh.com/xe-mercedes_benz-c_class-c200-avantgarde-2022-7063531 items=1 links=0
+2026-11-12 02:06:04,127 [INFO] ITEM SAVED count=1 SKIP DUPLICATE count=0
+2026-11-12 02:06:04,210 [INFO] CRAWL FINISHED snapshot=20261112_014050_107560_45ee9f status=paused stats={'done': 500, 'pending': 792, 'items': 439, 'rejected': 0}

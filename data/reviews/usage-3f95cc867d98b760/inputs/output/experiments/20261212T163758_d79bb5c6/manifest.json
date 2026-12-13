@@ -1,0 +1,58 @@
+{
+  "config": {
+    "candidate_k": [
+      1,
+      3,
+      5,
+      7,
+      10,
+      15,
+      20
+    ],
+    "knn": {
+      "n_neighbors": 3
+    }
+  },
+  "created_at": "2026-12-12T16:38:04.174428+00:00",
+  "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "feature_count": 359,
+  "model_sha256": "649c957f1a278cf1b797c2d241e8f3cee3f0e1daec035b7c3d3e7cf2036ff98c",
+  "partition_sizes": {
+    "test": 2371,
+    "train": 32564,
+    "validation": 4496
+  },
+  "preprocessing_fit_partition": "train",
+  "run_id": "20261212T163758_d79bb5c6",
+  "schema_version": 1,
+  "script_sha256": "73bb00509f9d1506bdbfc69d4c32aeb9032ce41c21f204d7802c1e187e6b7ae0",
+  "seconds": 17.411870599986287,
+  "selected_model": "knn",
+  "selection_metric": "validation_mae_vnd_over_k",
+  "small_dataset_run": false,
+  "source_run_id": "20261211T154918_44c9e632",
+  "source_sha256": "51c7f268e4e6a5fc547b8d93a7e811fa59e94688948b0ca420f4f4f52801e593",
+  "split_id": "group-3a65f6f44dbb8282",
+  "split_sha256": "7409498c1dde61885ab010d7fc826ca19f286a6394f5338d580ac5abe1d499c7",
+  "test_evaluated": false,
+  "usage_id_before_training": "usage-62b28cf0ba2cd1da",
+  "validation_scores": {
+    "knn": {
+      "overall": {
+        "mae_million_vnd": 120.61317141740807,
+        "mae_vnd": 120613171.41740806,
+        "mean_signed_error_million_vnd": -7.957530669928827,
+        "median_ae_million_vnd": 41.333333333333314,
+        "mse_vnd2": 5.471596557058563e+17,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.716180902979932,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 739.7024102339104,
+        "rmse_vnd": 739702410.2339104,
+        "within_20_percent": 3478
+      }
+    }
+  }
+}

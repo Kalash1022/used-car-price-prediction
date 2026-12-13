@@ -1,0 +1,39 @@
+{
+  "conflicting_description_seat_numbers": "defer",
+  "duplicate_candidates": "defer on exact primary image or matching attributes against known/pool",
+  "known_duplicate_key": [
+    "brand",
+    "model",
+    "year",
+    "mileage",
+    "fuel",
+    "transmission"
+  ],
+  "ledger_at_selection": "usage-2c892337d07702bd",
+  "limitations": [
+    "Retrospective data and aggregate reviews predate selection.",
+    "Listing title seat claim is not manufacturer verification.",
+    "Candidate matching can yield false positives and miss reposts.",
+    "Pool of 6194 is reserved, but unverified seats and identity require manual review.",
+    "This is not an independent prospective holdout and is not scored."
+  ],
+  "model_predictions_or_metrics_used": false,
+  "observation_timezone": "UTC+07:00",
+  "price_quality_flags_used_for_exclusion": true,
+  "price_values_used_for_selection": false,
+  "quality_flags_deferred": [
+    "description_ambiguous_seats",
+    "description_ambiguous_year",
+    "description_conflict_seats",
+    "description_conflict_year",
+    "price_ambiguous_description",
+    "price_conflict_description",
+    "price_damaged_vehicle",
+    "price_out_of_range_low"
+  ],
+  "scope": "historical_used_car_listings_with_missing_seats",
+  "seat_evidence": "single explicit 4-9 seat claim in listing title; not independently verified",
+  "source_dataset": "used-cars-v1-cefc90b244c173b6",
+  "source_excluded_sha256": "da8b488b73f0c45eaef6f19fc2ba6fa16b6c5962ba9a5441a133f187843797a8",
+  "status": "provisional_unscored_test_candidates"
+}

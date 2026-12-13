@@ -1,0 +1,48 @@
+{
+  "cv_config_fingerprint": "fdc5471f8f40299dd59fa5fc55707b3c41f1f92fd2c9946b3cacaa8eea1a9020",
+  "cv_fold_plan_fingerprint": "bd53385280c67d7f7221d9fb322b0428d2cca2b133e6cbeaf675a7916c496298",
+  "cv_id": "cv_20261111T235751_fc76964f",
+  "cv_manifest_sha256": "25865601aeb7f36f2c85ac8073ebc74fc8be0a39de6d9dd81d2bd3a097e8ed4d",
+  "data_pipeline_implementation_sha256": "2be67ebe828a5f26a511df00699bf6b5c0318730d0ca106847f01cc71f54d350",
+  "eligibility_policy": {
+    "condition": "used",
+    "deduplication": "latest_eligible_observation_per_source_listing",
+    "low_mileage_below_km": 1000,
+    "low_mileage_min_age": 2,
+    "max_seats": 9,
+    "min_seats": 4,
+    "timezone": "UTC+07:00"
+  },
+  "excluded_group_count": 695,
+  "excluded_groups_fingerprint": "3af0c59eaea52f2bdcc6b7db2172fdd42d245cd5906d44ee3a759069d9ab1cbb",
+  "frozen_at": "2026-11-12T01:40:09.797721+00:00",
+  "group_definition": "source/listing_id",
+  "known_dataset_fingerprint": "12e09571ff2a268483ba1145d46d5efbe9fd84771e3c4247ef06ec64a468c69b",
+  "known_dataset_id": "used-cars-v1-12e09571ff2a2684",
+  "known_observations": 734,
+  "policy_id": "policy_20261112T014009_84984384",
+  "require_observed_after_freeze": true,
+  "schema_version": 1,
+  "select_by_price_or_model_errors": false,
+  "selected_candidate": {
+    "model": "decision_tree",
+    "name": "tree_depth_8_leaf_2",
+    "params": {
+      "max_depth": 8,
+      "max_features": null,
+      "min_samples_leaf": 2,
+      "min_samples_split": 2
+    },
+    "preprocessing": {
+      "min_category_count": 5
+    }
+  },
+  "selection_order": [
+    "crawl_time_utc",
+    "observation_id"
+  ],
+  "source": "bonbanh",
+  "source_run_id": "20261111T191159_77defbee",
+  "target_samples": 100,
+  "vehicle_matching_across_ids": false
+}

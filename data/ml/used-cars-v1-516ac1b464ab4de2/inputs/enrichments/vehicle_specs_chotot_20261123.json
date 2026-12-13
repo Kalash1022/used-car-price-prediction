@@ -1,0 +1,711 @@
+{
+  "entries": {
+    "chotot:133722810:20261123_141927_569256_e338c1": {
+      "brand": "Ford",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/5d67e1ca7958fcc4adb067f7557c33b3312b5f75442c8bf96f511d3cf5f687e6.html",
+          "sha256": "a9ab56108c2a90bee744c0f34926e52c097f6fa345c26b7d07aa4dc9ddca5e11"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/5d67e1ca7958fcc4adb067f7557c33b3312b5f75442c8bf96f511d3cf5f687e6.meta.json",
+          "sha256": "7db416c7625ecb90c97c5f1b464206fba81a751c9459fdf98d45262c7286c554"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "EcoSport",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "baf45de3110bc7135102b79e14126143f16cffb7842ed1afcae27fc2814cc5fa",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Ford 2018 EcoSport specifications: five seats. Seating inference across market; not engine specification transfer.",
+      "source_url": "https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2018/EcoSport/18-ecosport.pdf",
+      "year": 2018
+    },
+    "chotot:133964801:20261123_195539_270279_f04ffb": {
+      "brand": "Toyota",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/befdc83d54b2e6a1a228f56fde44b70fcd67b0266e5d9a087e9208fef62157aa.html",
+          "sha256": "5fbb267d076e032e8b7aa8044756be41da6b74df8f6a60af735283faa53de746"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/befdc83d54b2e6a1a228f56fde44b70fcd67b0266e5d9a087e9208fef62157aa.meta.json",
+          "sha256": "0eb7fd477d06f16554b6cb95714cacb7a839cb0cbd9aba6c69283ff8f3f70413"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "Innova",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "84fad79918204d1083526dd767335038e341ab8c474cb34b19473e48649bdce5",
+      "reviewed_on": "2026-11-23",
+      "seats": 8,
+      "source_note": "Toyota Sure dealer's 2016 Innova 2.0G specifies eight seats; source title identifies Innova G 2016.",
+      "source_url": "https://toyotadongsaigon-xedaquasudung.bonbanh.com/chi-tiet-xe/id%2C7089507/",
+      "year": 2016
+    },
+    "chotot:135081246:20261123_195539_270279_f04ffb": {
+      "brand": "VinFast",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/4085975104a9d368ecf07ca035b87b5beea0a828568fd0782ffa7799a696ff99.html",
+          "sha256": "9380841edfd7076a563709fd527538a3016ccdb5efc216fd75ba8ccf9c9bd7aa"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/4085975104a9d368ecf07ca035b87b5beea0a828568fd0782ffa7799a696ff99.meta.json",
+          "sha256": "492cdf0b80fa64cce7d7b339b22c890cd0bb8729fa2bb1041f5d40a6996c1faf"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "Dòng khác",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "62571ed25961235da8c721deb27fc465377ee61d343a59a57f95962ec0585f5c",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "VinFast VF6 manufacturer specification: five seats. Title identifies VF6 Plus; generic raw model remains unchanged and requires review.",
+      "source_url": "https://vinfastauto.com/vn_vi/hinh-anh-vf6",
+      "year": 2025
+    },
+    "chotot:135268681:20261123_195539_270279_f04ffb": {
+      "brand": "Peugeot",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/1f9e08df45417f4c1a3f09634bb87c9ba5517a68398e477b344f20a433b9e1bf.html",
+          "sha256": "a7231a1a486a688a5a56d9c49f96bbf98f22145182a65bc501f5e087d582b8d8"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/1f9e08df45417f4c1a3f09634bb87c9ba5517a68398e477b344f20a433b9e1bf.meta.json",
+          "sha256": "9837ad358df633412ca41e15ee9d8f7633ed0006f00c1b50332ae4b23967b605"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "3008",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "443cb6eb08b1d559c33390a95745d92281912497dce21ee1538c207eaeaf3b91",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Peugeot Vietnam identifies 3008 as a five-seat SUV. Model-family reference; not verification of a particular 2023 vehicle.",
+      "source_url": "https://www.peugeotvietnam.vn/thuong-hieu/tin-tuc/khuyen-mai/PEUGEOT-UU-DAI-THANG-8-2025-CO-HOI-SO-HUU-SUV-CHAU-AU-VOI-CHI-PHI-CHI-TU-136-TRIEU-DONG.html",
+      "year": 2023
+    },
+    "chotot:135426304:20261123_195539_270279_f04ffb": {
+      "brand": "Hyundai",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/cff907ef24db4daeb2741923b98a65ddb0712f16dd1ef6f546d783c155a89ef6.html",
+          "sha256": "e5a66dbcfa4bcda4f299dca26027223ea4119abd5fb7d22bfa262caf35165b5d"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/cff907ef24db4daeb2741923b98a65ddb0712f16dd1ef6f546d783c155a89ef6.meta.json",
+          "sha256": "fd1efb364cb3b16549f81a1c080ec9e794ec6bd0693003f2b84a89c5c0e18050"
+        }
+      ],
+      "method": "listing_description",
+      "model": "Santa Fe",
+      "not_vin_or_registration_verified": false,
+      "raw_fingerprint": "51b75642343b0b0c19572e1bb9482e2c72b7b9635454550810835dbf5648c12e",
+      "reviewed_on": "2026-11-23",
+      "seats": 7,
+      "source_note": "Unique explicit seat count in matching archived listing title/description.",
+      "source_url": "https://xe.chotot.com/mua-ban-oto-quan-binh-tan-tp-ho-chi-minh/135426304.htm",
+      "year": 2016
+    },
+    "chotot:135563926:20261123_141927_569256_e338c1": {
+      "brand": "Mazda",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/b5c91c87edbac3b0c80d858055b1ad34a8d56b79a441eb3711cdc412a72d36bd.html",
+          "sha256": "13be42bdd2b39ca91576df55b559743863cd6d756c5cb5708cee74f719633430"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/b5c91c87edbac3b0c80d858055b1ad34a8d56b79a441eb3711cdc412a72d36bd.meta.json",
+          "sha256": "75da43a1de3dc0f340ce1931a1544f2afded3b4c1377c3cfcfaa5caabe80ed6b"
+        }
+      ],
+      "method": "listing_description",
+      "model": "CX 5",
+      "not_vin_or_registration_verified": false,
+      "raw_fingerprint": "a374bc7b8b1a27ec732923c476be26e0f94e7467305d9ed98792c06cccb58019",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Unique explicit seat count in matching archived listing title/description.",
+      "source_url": "https://xe.chotot.com/mua-ban-oto-huyen-chau-duc-ba-ria-vung-tau/135563926.htm",
+      "year": 2021
+    },
+    "chotot:135631958:20261123_141927_569256_e338c1": {
+      "brand": "Hyundai",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/27dcdf4f4392e67bbb3c89dedc0a201c59c339cee1fd60ec2f9f53518eaee6a5.html",
+          "sha256": "3496961d5d7b87e9f18c0c0fa684ebff462bbd87c7c3dbc23da594435acf732e"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/27dcdf4f4392e67bbb3c89dedc0a201c59c339cee1fd60ec2f9f53518eaee6a5.meta.json",
+          "sha256": "6948368dd25de50b41c80b4c64696772acf7f69b9d23569efdf163251e08ac65"
+        }
+      ],
+      "method": "listing_description",
+      "model": "Santa Fe",
+      "not_vin_or_registration_verified": false,
+      "raw_fingerprint": "f44c8937549acb63c79a54573a3bdd7d43e469947ce7b03a0ee93b3b6467d91f",
+      "reviewed_on": "2026-11-23",
+      "seats": 7,
+      "source_note": "Unique explicit seat count in matching archived listing title/description.",
+      "source_url": "https://xe.chotot.com/mua-ban-oto-quan-12-tp-ho-chi-minh/135631958.htm",
+      "year": 2008
+    },
+    "chotot:135648026:20261123_195539_270279_f04ffb": {
+      "brand": "Porsche",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/ed22d76d76f2132093f38254228b09d763686e3273136707d174dd48b803d42b.html",
+          "sha256": "4a06b061e1e5baeb13c7bdd0ce598c92d3b089cb6060e7172f3ebefc71827d0b"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/ed22d76d76f2132093f38254228b09d763686e3273136707d174dd48b803d42b.meta.json",
+          "sha256": "6b4ee4b80aa5dccf1284a1d5f703121c4c1b8c48c59abfb082a572523f791174"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "Macan",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "0586ddc186f78faeec34413ec8eb26d1983ef456ee00dfe59b9a10d003d922ab",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Porsche Macan October 2015 model-range specification: five seats.",
+      "source_url": "https://www.porsche.com/filestore/download/multimedia/en/macanpricelist/default/0db5726b-73fa-11e5-b99f-0019999cd470/MacanPricelist%C2%AE.pdf",
+      "year": 2015
+    },
+    "chotot:135850570:20261123_195539_270279_f04ffb": {
+      "brand": "Kia",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/425f6f3d0f64e6450bd2b561f4d720ee5361c730cee9122f95c011d32a4ca2a2.html",
+          "sha256": "26e84d818225c40a32d9bffcb5b630a327c29042a34bfab1c61b2b4ad8c02ba6"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/425f6f3d0f64e6450bd2b561f4d720ee5361c730cee9122f95c011d32a4ca2a2.meta.json",
+          "sha256": "02151bbfa89d5d0c43418a1f4f8deb56e56d892b669e3ab80c42983d930e655c"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "Soluto",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "1ce2678253a3f08bea41356915222610239e58ec31c3c85602181515eaae8af7",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Kia Soluto MT manufacturer specification: five seats. Model reference, not registration verification.",
+      "source_url": "https://www.kiavietnam.com.vn/chi-tiet-san-pham/soluto",
+      "year": 2019
+    },
+    "chotot:135924330:20261123_141927_569256_e338c1": {
+      "brand": "Toyota",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/3146e7221a18c94e4c59c32323c79ae53ef21ad1b46f9d86f9f8139f034fa769.html",
+          "sha256": "464d7217183ad6ca2a11029cf4d647d97f54f2ac30e21cd7a38044e6d511c8d6"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/3146e7221a18c94e4c59c32323c79ae53ef21ad1b46f9d86f9f8139f034fa769.meta.json",
+          "sha256": "0cc2e03e8b6fa0254aacd6ab12e47b18cace3a0b15756e7105165b119fb52b29"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "Camry",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "f6a580b16c24dcbd4b088dbe63c9670eb9c5b2ac561edae7f1b1ff48891d6e68",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Toyota Sure dealer's 2021 Camry 2.5Q: five seats; same model/year/trim as title.",
+      "source_url": "https://toyotamydinh.com.vn/xe-da-qua-su-dung/toyota-camry-2-5q-2021",
+      "year": 2021
+    },
+    "chotot:135938331:20261123_194410_641025_3c6aee": {
+      "brand": "Chevrolet",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_194410_641025_3c6aee/9856ffd5c2b4877c24ded7ee66e2c75c14d361de9ec969dc069c792de79e28cc.html",
+          "sha256": "b4f771ab681e97cbfa7b1d05ebc7d399aae75320965efdcba9cc7ffa8fe01da4"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_194410_641025_3c6aee/9856ffd5c2b4877c24ded7ee66e2c75c14d361de9ec969dc069c792de79e28cc.meta.json",
+          "sha256": "85cc59e751d22e8fe44cdbd29273696e6bb12a6f9439bbd09ccd1aed061704d0"
+        }
+      ],
+      "method": "listing_description",
+      "model": "Spark",
+      "not_vin_or_registration_verified": false,
+      "raw_fingerprint": "0cb53fd74a69888f5856c573742ed42c7f540e1b506aefa9daa8c8b7f90fa4db",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Unique explicit seat count in matching archived listing title/description.",
+      "source_url": "https://xe.chotot.com/mua-ban-oto-thi-xa-cai-lay-tien-giang/135938331.htm",
+      "year": 2009
+    },
+    "chotot:135957968:20261123_195539_270279_f04ffb": {
+      "brand": "Peugeot",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/81c14158b7aa317b4b33193f074c2df55f8cb3167112c982bf01662954329407.html",
+          "sha256": "5d96ab581ae4f47d1d1f3369d58a8a5631ced930f1c1feea7b56257f821b9812"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/81c14158b7aa317b4b33193f074c2df55f8cb3167112c982bf01662954329407.meta.json",
+          "sha256": "25b84f512f9b8599953b9ffa18e4204dcbc2a3bbab1198f47625ab479c5d61a5"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "2008",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "8e5c97dee5e2c3f4e38156ce4f90409d00a13a456d76bb1a64fd1aa171a2c86f",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Peugeot Vietnam identifies 2008 as a five-seat SUV; source record is 2025, title says 2026. Year disagreement is not corrected.",
+      "source_url": "https://www.peugeotvietnam.vn/thuong-hieu/tin-tuc/su-kien/NEN-MUA-XE-HANG-NAO-GOI-Y-PEUGEOT-LUA-CHON-THONG-MINH-CHO-NAM-2025.html",
+      "year": 2025
+    },
+    "chotot:135978483:20261123_195539_270279_f04ffb": {
+      "brand": "Toyota",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/b750837b5c86239653fa6968edc389f43b2c91094dc04183a275a617064c57e1.html",
+          "sha256": "9971945e20e9714c84dc9e2381be78ff2427fc2783d48171861ec7e3f1f8e9be"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/b750837b5c86239653fa6968edc389f43b2c91094dc04183a275a617064c57e1.meta.json",
+          "sha256": "080dffef6010c12cc582e193556618663ad5c9687d731b660a9e016f47686679"
+        }
+      ],
+      "method": "listing_description",
+      "model": "Veloz Cross",
+      "not_vin_or_registration_verified": false,
+      "raw_fingerprint": "9becf8a3e0802abde42d56ad18229829803089e06ccd8a4e7e77400f7c26c45e",
+      "reviewed_on": "2026-11-23",
+      "seats": 7,
+      "source_note": "Unique explicit seat count in matching archived listing title/description.",
+      "source_url": "https://xe.chotot.com/mua-ban-oto-thanh-pho-thanh-hoa-thanh-hoa/135978483.htm",
+      "year": 2024
+    },
+    "chotot:135989072:20261123_195539_270279_f04ffb": {
+      "brand": "Honda",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/a8cb9eb458e5db7bead7cfa812311455d01a24991eb8de3249d41ea20ba1e64c.html",
+          "sha256": "496da3074209553db6e0eed1903d818a66081acdf1064a2d2316917d8f620d51"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/a8cb9eb458e5db7bead7cfa812311455d01a24991eb8de3249d41ea20ba1e64c.meta.json",
+          "sha256": "b0213908915e8840ce5295d13cbeea6b012379355c8f04f0709f3f9a7abf58a6"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "City",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "0718c4b48a3f11ee4fea1df50224cbacc51ad40b4a396693c1c3a7192b27af49",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Honda Vietnam City RS specification: five seats.",
+      "source_url": "https://www.honda.com.vn/o-to/san-pham/honda-city/index.html",
+      "year": 2025
+    },
+    "chotot:136000618:20261123_141927_569256_e338c1": {
+      "brand": "Porsche",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/1f2d4bbde930604c46233ffc4d86f8395a496cbde6a4abf31296334e114a251f.html",
+          "sha256": "95a7c6dd5802a7272997c43848f43a39f9feb55ab2e307a69bdd88c1ccccbd9a"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/1f2d4bbde930604c46233ffc4d86f8395a496cbde6a4abf31296334e114a251f.meta.json",
+          "sha256": "ca9014b13c50b8a5882345e63e6f8e4d037d8a09ab3e836271e6c9cb0243ede7"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "Macan",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "42a507a46a2176da378251663b809a616c677030f45d5a1be24aea535aea97cf",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Porsche model seating guide dated March 2023: Macan five seats.",
+      "source_url": "https://www.porsche.com/stories/mobility/how-many-seats-are-there-in-a-porsche/",
+      "year": 2023
+    },
+    "chotot:136000790:20261123_141927_569256_e338c1": {
+      "brand": "Kia",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/eaf6dba5a4021243112bfbb86d8fefb2ad2849838435b5f819dae8a2dc507013.html",
+          "sha256": "7dca2470e946575b7489d2ac66d5906161d2967400948f0913d3f6174ed3beb4"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/eaf6dba5a4021243112bfbb86d8fefb2ad2849838435b5f819dae8a2dc507013.meta.json",
+          "sha256": "9f004ea72e2c0372ba9d315c022da401a7b3afc11c028a81a84dfe81259bca51"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "Morning",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "8f453823456d7d33aeaa94f4c5a10642706bac5aba73c1cb74b5d5daeb0a1a6b",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Kia Morning manufacturer brochure: five seats across listed variants; model specification inference for 2021 Morning S.",
+      "source_url": "https://kiavietnam.com.vn/storage/brochures/morning-e-brochure-2020.pdf",
+      "year": 2021
+    },
+    "chotot:136000792:20261123_141927_569256_e338c1": {
+      "brand": "Honda",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/a47a10f029780184a4ead176b7de8e30165ba938ae0dc0f1bc75f5543aa87f66.html",
+          "sha256": "1ac999814b07a46dc8f16f6c1833f767188695163eb0aa6338c4febc82425ddd"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/a47a10f029780184a4ead176b7de8e30165ba938ae0dc0f1bc75f5543aa87f66.meta.json",
+          "sha256": "1f774dce4b6f67b1fd0d5cfd67b54898e0ac7f4b1b38677204d1fd5ae1d9f876"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "Brio",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "1a293e6df112c9ae8c48c0238adeeb0d4f038e0da74da55656509c954d6b8e1c",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Honda Vietnam Brio G/RS specification: five seats; title identifies Brio RS.",
+      "source_url": "https://www.honda.com.vn/o-to/san-pham/honda-brio/index.html",
+      "year": 2021
+    },
+    "chotot:136001027:20261123_141927_569256_e338c1": {
+      "brand": "Volkswagen",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/ece893e6a7e52d68655827928727ddf208009fd6a2488e8abe539dc4537e53a6.html",
+          "sha256": "24cc63269fea636493aa59e4e614a68d45f7dedc70f1f4d674828bbd52c2f058"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_141927_569256_e338c1/ece893e6a7e52d68655827928727ddf208009fd6a2488e8abe539dc4537e53a6.meta.json",
+          "sha256": "68648c8479b2615b9ef5bfa822a2249970c3b786f6ce788b51eb89a6d1ef24fd"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "Viloran",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "00574cd991278e81ffee7bba0375ccacfb2dc434bf56f4440ccf8ec23787efb5",
+      "reviewed_on": "2026-11-23",
+      "seats": 7,
+      "source_note": "Vietnam-market Viloran design specification: seven seats; title identifies Luxury 2024.",
+      "source_url": "https://showroom.vw.com.vn/assets/images/viloran/viloran-brochure.pdf",
+      "year": 2024
+    },
+    "chotot:136003270:20261123_195539_270279_f04ffb": {
+      "brand": "Mazda",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/8f1975c4a45993946adb7582a078c1b84f5fc2a2c7f52ea61f618e886e823af4.html",
+          "sha256": "2997bb0a75b9f07f67bc85cd84bb7c68cb586ca34804b41f8aa314fe3860efd1"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/8f1975c4a45993946adb7582a078c1b84f5fc2a2c7f52ea61f618e886e823af4.meta.json",
+          "sha256": "53d10d5ae1f8b1617b32a4ad7431760502300bc0f90c36a5acf4d9e0a806b854"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "3",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "5a87960e1233f16d0fdcfc86912595f20cb75af9bf7e768ffde301f4c86ad320",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Mazda 2018 Mazda3 specification: five seats for both sedan and hatchback. Seating inference across market only.",
+      "source_url": "https://news.mazdausa.com/download/2018-Mazda3-Specification-Deck.pdf",
+      "year": 2018
+    },
+    "chotot:136003428:20261123_195539_270279_f04ffb": {
+      "brand": "Honda",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/99bb59ec28a8bc6c67d800bf829094b1f577b9f2e50546f464c3e1d3c3a06845.html",
+          "sha256": "00e333cc93056db6275f713cefaa28d0e9502f5b34cc90187284f42099b571b5"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/99bb59ec28a8bc6c67d800bf829094b1f577b9f2e50546f464c3e1d3c3a06845.meta.json",
+          "sha256": "fddcc6279aefc2052dff855b70c2630dd190150a7a51754a0e60e733cb0ba7e7"
+        }
+      ],
+      "method": "listing_description",
+      "model": "Civic",
+      "not_vin_or_registration_verified": false,
+      "raw_fingerprint": "bac2e1e9aad39d5b634948d74e047c3a5666ad745f1d46583c1f6be48e8d3205",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Unique explicit seat count in matching archived listing title/description.",
+      "source_url": "https://xe.chotot.com/mua-ban-oto-quan-7-tp-ho-chi-minh/136003428.htm",
+      "year": 2009
+    },
+    "chotot:136003452:20261123_195539_270279_f04ffb": {
+      "brand": "Mazda",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/2e9e83de3d8d138bd4d67b90a2a443883fb9b0096c4642ab4ceefa0ad45d5316.html",
+          "sha256": "b69afe276eb79975d1d80656ae034540ebd697e9a05382ab29d2027805cf0b9d"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/2e9e83de3d8d138bd4d67b90a2a443883fb9b0096c4642ab4ceefa0ad45d5316.meta.json",
+          "sha256": "925a6071ed61fba4454820c0c0fe6404079a42d6d618c254a48a0dca513db23b"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "CX-30",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "7e1a8553ec162f83f43311b4e47e3a88eac46b4044a948ef93d88ec6a73eea49",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "2022 CX-30 owner manual lists driver, front passenger and three rear seating positions: five total.",
+      "source_url": "https://www.mazdausa.com/static/manuals/2022/cx-30/contents/03030403.html",
+      "year": 2022
+    },
+    "chotot:136004190:20261123_195539_270279_f04ffb": {
+      "brand": "Toyota",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/043f494666d835a8539584608e5bd67e0521781393fe404316cb87ef75817ec2.html",
+          "sha256": "012931d9b412588b01babbf16b2b951325f46594539d48ae5e353d682ba7274b"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/043f494666d835a8539584608e5bd67e0521781393fe404316cb87ef75817ec2.meta.json",
+          "sha256": "85cf6fe99ba281ed8006893034452ad23a0ecff574f8c7f1d772e45b2ab0db98"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "Vios",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "045097bd50c85dd52cd1726e417ca7b652151104568810f7f74dc373a6a32310",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Toyota Vietnam dealer Vios specification: five seats. Model-family inference for 2016; not claimed to be a 2016-specific certification.",
+      "source_url": "https://danang.toyota.com.vn/vios-fdx9lz1rz3",
+      "year": 2016
+    },
+    "chotot:136006876:20261123_195539_270279_f04ffb": {
+      "brand": "Toyota",
+      "local_evidence": [
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/b6404579f4ac6477312035a86c2793fe06173139b4a543f69e9664f1b4bf296f.html",
+          "sha256": "d801380a177786ec9d03a6dc38f4fff9094a528bbb7045a55aaaa70a644f6b0d"
+        },
+        {
+          "path": "raw/responses/chotot/20261123_195539_270279_f04ffb/b6404579f4ac6477312035a86c2793fe06173139b4a543f69e9664f1b4bf296f.meta.json",
+          "sha256": "dd53ba31b0c3a4ab9971ec83da7887109f10089aedc53c67eed386dfdfebc42b"
+        }
+      ],
+      "method": "manufacturer_reference",
+      "model": "Wigo",
+      "not_vin_or_registration_verified": true,
+      "raw_fingerprint": "e7a16c3d846f2f0b0a66182a33832831175b805ca71b57bf8ff4e53eb03bae60",
+      "reviewed_on": "2026-11-23",
+      "seats": 5,
+      "source_note": "Toyota Wigo G manufacturer specification: five seats. Model/trim reference for 2024; source price values are not used.",
+      "source_url": "https://www.toyota.com.vn/media/2q0p3dpb/bang-gia-05_2026.pdf",
+      "year": 2024
+    }
+  },
+  "raw_files_modified": false,
+  "reviewed_on": "2026-11-23",
+  "schema_version": 1,
+  "unresolved": [
+    {
+      "brand": "Suzuki",
+      "listing_id": "135015311",
+      "model": "Super Carry Van",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2016
+    },
+    {
+      "brand": "MG",
+      "listing_id": "135200353",
+      "model": "MG4",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2022
+    },
+    {
+      "brand": "Mercedes Benz",
+      "listing_id": "135706816",
+      "model": "S Class",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2014
+    },
+    {
+      "brand": "Mercedes Benz",
+      "listing_id": "136000919",
+      "model": "GLB",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2021
+    },
+    {
+      "brand": "Mitsubishi",
+      "listing_id": "133061936",
+      "model": "Lancer",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2005
+    },
+    {
+      "brand": "BMW",
+      "listing_id": "133698026",
+      "model": "Dòng khác",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2025
+    },
+    {
+      "brand": "MINI",
+      "listing_id": "134788751",
+      "model": "Cooper S",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2019
+    },
+    {
+      "brand": "Volkswagen",
+      "listing_id": "134826851",
+      "model": "Tiguan",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2018
+    },
+    {
+      "brand": "Ford",
+      "listing_id": "134831209",
+      "model": "Ranger",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2023
+    },
+    {
+      "brand": "Mercedes Benz",
+      "listing_id": "134834186",
+      "model": "GLC",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2022
+    },
+    {
+      "brand": "Audi",
+      "listing_id": "134835340",
+      "model": "Q5",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2018
+    },
+    {
+      "brand": "Toyota",
+      "listing_id": "134904740",
+      "model": "Fortuner",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2013
+    },
+    {
+      "brand": "Ford",
+      "listing_id": "135352496",
+      "model": "Ranger",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2019
+    },
+    {
+      "brand": "Mazda",
+      "listing_id": "135467396",
+      "model": "BT 50",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2017
+    },
+    {
+      "brand": "Isuzu",
+      "listing_id": "135481389",
+      "model": "Dmax",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2009
+    },
+    {
+      "brand": "Chevrolet",
+      "listing_id": "135603670",
+      "model": "Spark",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2014
+    },
+    {
+      "brand": "Hyundai",
+      "listing_id": "135895443",
+      "model": "Grand i10",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2018
+    },
+    {
+      "brand": "Mercedes Benz",
+      "listing_id": "135909194",
+      "model": "GLC Class",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2017
+    },
+    {
+      "brand": "Hyundai",
+      "listing_id": "135952781",
+      "model": "Santa Fe",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2024
+    },
+    {
+      "brand": "Ford",
+      "listing_id": "135967493",
+      "model": "Ranger",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2009
+    },
+    {
+      "brand": "Toyota",
+      "listing_id": "135991447",
+      "model": "Fortuner",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2019
+    },
+    {
+      "brand": "Mercedes Benz",
+      "listing_id": "136002986",
+      "model": "C Class",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2016
+    },
+    {
+      "brand": "Kia",
+      "listing_id": "136004090",
+      "model": "Carnival",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2022
+    },
+    {
+      "brand": "Hyundai",
+      "listing_id": "136004096",
+      "model": "Grand i10",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2025
+    },
+    {
+      "brand": "MG",
+      "listing_id": "136004099",
+      "model": "MGZS",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2023
+    },
+    {
+      "brand": "Ford",
+      "listing_id": "136004977",
+      "model": "Ranger",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2014
+    },
+    {
+      "brand": "Audi",
+      "listing_id": "136005078",
+      "model": "Q5",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2014
+    },
+    {
+      "brand": "Volkswagen",
+      "listing_id": "135541622",
+      "model": "Polo",
+      "reason": "ambiguous_or_no_exact_supported_configuration",
+      "year": 2014
+    }
+  ]
+}

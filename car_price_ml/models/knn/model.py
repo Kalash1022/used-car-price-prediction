@@ -4,10 +4,12 @@ import numpy as np
 
 
 class KNNRegressor:
-    def __init__(self, n_neighbors=5):
+    def __init__(self, n_neighbors=5, weights="uniform"):
         if not isinstance(n_neighbors, int) or isinstance(n_neighbors, bool) or n_neighbors < 1:
             raise ValueError("n_neighbors must be a positive integer")
-        self.params = {"n_neighbors": n_neighbors}
+        if weights not in ("uniform", "distance", "distance_squared"):
+            raise ValueError("weights must be uniform, distance or distance_squared")
+        self.params = {"n_neighbors": n_neighbors, "weights": weights}
         self.X_train = None
         self.y_train = None
 
@@ -48,7 +50,20 @@ class KNNRegressor:
                 closer = np.flatnonzero(distance < threshold)
                 tied = np.flatnonzero(distance == threshold)[:k - len(closer)]
                 neighbors = np.concatenate((closer, tied))
-                result[start + offset] = self.y_train[neighbors].mean()
+                prices = self.y_train[neighbors]
+                if self.params["weights"] == "uniform":
+                    result[start + offset] = prices.mean()
+                else:
+                    selected_distances = np.sqrt(distance[neighbors])
+                    zero = selected_distances == 0
+                    if np.any(zero):
+                        result[start + offset] = prices[zero].mean()
+                    else:
+                        # Rescale by the nearest distance to keep weights bounded.
+                        weights = selected_distances.min() / selected_distances
+                        if self.params["weights"] == "distance_squared":
+                            weights = weights ** 2
+                        result[start + offset] = weights @ prices / weights.sum()
         return result
 
     def to_dict(self):

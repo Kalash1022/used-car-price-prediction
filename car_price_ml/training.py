@@ -20,6 +20,7 @@ from car_price_ml.evaluation import regression_metrics, subgroup_metrics
 from car_price_ml.models.baseline import MedianBaseline
 from car_price_ml.models.linear import OrdinaryLinearRegression, RidgeRegression
 from car_price_ml.models.knn import KNNRegressor
+from car_price_ml.models.forest import RandomForestRegressor
 from car_price_ml.models.tree import DecisionTreeRegressor
 from car_price_ml.models.serialization import model_from_payload, model_payload
 from car_price_ml.preprocessing import CATEGORICAL, Preprocessor, category
@@ -27,8 +28,8 @@ from car_price_ml.quality import read_rows
 from car_price_ml.splitting import partition_rows, save_split
 
 
-MODEL_NAMES = ("global_median", "grouped_median", "linear_regression", "ridge_regression", "decision_tree", "knn")
-MATRIX_MODELS = ("linear_regression", "ridge_regression", "decision_tree", "knn")
+MODEL_NAMES = ("global_median", "grouped_median", "linear_regression", "ridge_regression", "decision_tree", "random_forest", "knn")
+MATRIX_MODELS = ("linear_regression", "ridge_regression", "decision_tree", "random_forest", "knn")
 
 
 def targets(rows):
@@ -81,7 +82,11 @@ def source_hash():
 def train(dataset_id, data_dir=Path("data"), output_dir=Path("."), seed=42, min_samples=500,
           learning_rate=0.03, max_iterations=10000, ridge=0.01, min_category_count=5,
           min_group_size=20, plots=True, tree_max_depth=8, tree_min_samples_leaf=2,
-          usage_id=None, review_id=None, split_id=None, include_knn=False, knn_neighbors=5):
+          usage_id=None, review_id=None, split_id=None, include_knn=False, knn_neighbors=5,
+          tree_min_samples_split=2, tree_max_features=None, include_forest=False,
+          forest_n_estimators=20, forest_max_depth=10, forest_min_samples_leaf=2,
+          forest_min_samples_split=2, forest_max_features="sqrt", tree_min_impurity_decrease=0.0,
+          forest_min_impurity_decrease=0.0, knn_weights="uniform"):
     if not SAFE_ID.fullmatch(dataset_id):
         raise ValueError("Invalid dataset ID")
     if not isinstance(min_samples, int) or min_samples < 3:
@@ -132,9 +137,17 @@ def train(dataset_id, data_dir=Path("data"), output_dir=Path("."), seed=42, min_
               "linear_regression": OrdinaryLinearRegression(learning_rate=learning_rate, max_iterations=max_iterations).fit(matrix, y_train / 1_000_000),
               "ridge_regression": ridge_model.fit(matrix, y_train / 1_000_000),
               "decision_tree": DecisionTreeRegressor(max_depth=tree_max_depth, min_samples_leaf=tree_min_samples_leaf,
+                                                      min_samples_split=tree_min_samples_split, max_features=tree_max_features,
+                                                      min_impurity_decrease=tree_min_impurity_decrease,
                                                       seed=seed).fit(matrix, y_train / 1_000_000)}
+    if include_forest:
+        fitted["random_forest"] = RandomForestRegressor(
+            n_estimators=forest_n_estimators, max_depth=forest_max_depth,
+            min_samples_leaf=forest_min_samples_leaf, min_samples_split=forest_min_samples_split,
+            max_features=forest_max_features, min_impurity_decrease=forest_min_impurity_decrease,
+            seed=seed).fit(matrix, y_train / 1_000_000)
     if include_knn:
-        fitted["knn"] = KNNRegressor(n_neighbors=knn_neighbors).fit(matrix, y_train / 1_000_000)
+        fitted["knn"] = KNNRegressor(n_neighbors=knn_neighbors, weights=knn_weights).fit(matrix, y_train / 1_000_000)
     model_names = tuple(fitted)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + "_" + uuid.uuid4().hex[:8]
     bundle = {"schema_version": 1, "run_id": run_id, "dataset_id": dataset_id,
@@ -161,6 +174,7 @@ def train(dataset_id, data_dir=Path("data"), output_dir=Path("."), seed=42, min_
                            "min_group_size": min_group_size, **fitted["linear_regression"].params,
                            "ridge_regression": fitted["ridge_regression"].params,
                            "decision_tree": fitted["decision_tree"].params,
+                           "random_forest": fitted["random_forest"].params if include_forest else None,
                            "knn": fitted["knn"].params if include_knn else None},
                 "linear_converged": fitted["linear_regression"].converged,
                 "ridge_converged": fitted["ridge_regression"].converged,

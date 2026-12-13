@@ -1,0 +1,2 @@
+# Preserve exact bytes for source snapshots, dataset hashes, and SQLite files.
+data/** -text
