@@ -1001,4 +1001,5 @@ cd D:\ML\car-crawler
 
 - Người dùng yêu cầu push lên Git; dùng nhánh hiện tại `full-project-data-20261213`, remote `Kalash1022/used-car-price-prediction`. Phạm vi thay đổi là `reports/final/` và điểm neo; không sửa model/dataset.
 - Đã kiểm tra hash hai PDF khớp `verification.json`, toàn bộ artifact mới khoảng 2,41 MB, không có file trên 100 MiB. Cache Matplotlib, previews, log và file trung gian LaTeX được ignore. Đang commit/push, phải đối chiếu SHA remote trước khi kết luận đã xong; không chạy lại huấn luyện hoặc test suite trong lượt push.
+- Đã push thành công commit báo cáo `9ef5c1153f1f9b06d069cd07f6716dae3f376072` lên `origin/full-project-data-20261213`; `git ls-remote` trả đúng SHA. Commit gồm 37 file, có hai PDF, lời thuyết trình, bản nguồn, figure, script tái lập và bằng chứng. Worktree sạch sau push. Kết nối trong sandbox thất bại; đã push và xác minh qua quyền mạng mở rộng được duyệt. Điểm neo này được commit/push bổ sung để ghi nhận trạng thái đã hoàn thành.
 
