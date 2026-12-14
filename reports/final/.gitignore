@@ -1,0 +1,13 @@
+.mplcache/
+previews/
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.build.txt
+build_assets_output.txt
+Group23_Baocao.txt
+Group23_Slide.txt

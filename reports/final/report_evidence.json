@@ -1,0 +1,302 @@
+{
+  "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+  "split_id": "group-3a65f6f44dbb8282",
+  "partition_counts": {
+    "train": 32564,
+    "validation": 4496,
+    "test": 2371
+  },
+  "forest_recovered_validation_metrics": {
+    "n": 4496,
+    "mae": 93.41433737459276,
+    "rmse": 751.1586536749165,
+    "r2": 0.7073214490789719,
+    "median_ae": 31.129575163398712,
+    "p90_ae": 176.8987525818405,
+    "bias": -10.788725336470034,
+    "within_20_pct": 84.80871886120997
+  },
+  "weighted_knn_recovered_validation_metrics": {
+    "n": 4496,
+    "mae": 110.11952057628643,
+    "rmse": 706.0553071982093,
+    "r2": 0.7414140108164858,
+    "median_ae": 38.788284998161316,
+    "p90_ae": 208.30382998115593,
+    "bias": -5.964798894246603,
+    "within_20_pct": 79.95996441281139
+  },
+  "test_scored": false,
+  "models_fitted": false,
+  "full_dataset_numeric_summary": {
+    "car_age": {
+      "count": 39431,
+      "max": 44.0,
+      "mean": 7.1363901498820725,
+      "median": 6.0,
+      "min": 0.0
+    },
+    "engine_capacity_l": {
+      "count": 18127,
+      "max": 6.8,
+      "mean": 2.0878803994042037,
+      "median": 2.0,
+      "min": 0.8
+    },
+    "mileage": {
+      "count": 34255,
+      "max": 97680000.0,
+      "mean": 89532.15647350752,
+      "median": 62000.0,
+      "min": 1.0
+    },
+    "price": {
+      "count": 39431,
+      "max": 66000000000.0,
+      "mean": 785166954.0331973,
+      "median": 489000000.0,
+      "min": 10000000.0
+    },
+    "seats": {
+      "count": 39431,
+      "max": 9.0,
+      "mean": 5.70005832974056,
+      "median": 5.0,
+      "min": 4.0
+    },
+    "year": {
+      "count": 39431,
+      "max": 2026.0,
+      "mean": 2018.8636098501179,
+      "median": 2020.0,
+      "min": 1982.0
+    }
+  },
+  "validation_price_bands": {
+    "under_500m": {
+      "forest": {
+        "n": 2234,
+        "mae": 38.11170966954069,
+        "rmse": 72.69482144193802,
+        "r2": 0.6633291720479668,
+        "median_ae": 21.546405228758143,
+        "p90_ae": 80.15424836601305,
+        "bias": 18.7469774872251,
+        "within_20_pct": 80.17009847806625
+      },
+      "knn": {
+        "n": 2234,
+        "mae": 48.37415291394692,
+        "rmse": 99.86261440002804,
+        "r2": 0.36466262826542317,
+        "median_ae": 26.793286656948982,
+        "p90_ae": 104.2826241510603,
+        "bias": 25.203857140381164,
+        "within_20_pct": 74.66427931960608
+      }
+    },
+    "500m_to_1b": {
+      "forest": {
+        "n": 1426,
+        "mae": 61.97635485321796,
+        "rmse": 113.81941824685224,
+        "r2": 0.272506559325585,
+        "median_ae": 34.83439153439164,
+        "p90_ae": 126.56065981948328,
+        "bias": 14.793183562178102,
+        "within_20_pct": 91.7952314165498
+      },
+      "knn": {
+        "n": 1426,
+        "mae": 74.95923057762664,
+        "rmse": 142.90794203805788,
+        "r2": -0.14685652340582456,
+        "median_ae": 45.76144170277101,
+        "p90_ae": 159.79292279179091,
+        "bias": 14.619775056969893,
+        "within_20_pct": 87.79803646563815
+      }
+    },
+    "1b_or_above": {
+      "forest": {
+        "n": 836,
+        "mae": 294.821793557089,
+        "rmse": 1731.5468338613198,
+        "r2": 0.5882850725135071,
+        "median_ae": 102.1954072151736,
+        "p90_ae": 571.571005583751,
+        "bias": -133.35159877858388,
+        "within_20_pct": 85.28708133971293
+      },
+      "knn": {
+        "n": 836,
+        "mae": 335.0928757147497,
+        "rmse": 1618.492852698338,
+        "r2": 0.6402923285795221,
+        "median_ae": 117.92156862747305,
+        "p90_ae": 725.4609622209377,
+        "bias": -124.36716735811399,
+        "within_20_pct": 80.74162679425837
+      }
+    }
+  },
+  "validation_mileage_groups": {
+    "missing": {
+      "forest": {
+        "n": 462,
+        "mae": 169.63433802210923,
+        "rmse": 2252.228212199981,
+        "r2": 0.49246465797786654,
+        "median_ae": 24.84052287581703,
+        "p90_ae": 123.1928804855279,
+        "bias": -107.1836509048216,
+        "within_20_pct": 85.4978354978355
+      },
+      "knn": {
+        "n": 462,
+        "mae": 189.04826235998686,
+        "rmse": 2064.009511389867,
+        "r2": 0.5737495116847577,
+        "median_ae": 30.006334113314598,
+        "p90_ae": 197.21788876152786,
+        "bias": -88.59327519765212,
+        "within_20_pct": 76.19047619047619
+      }
+    },
+    "observed": {
+      "forest": {
+        "n": 4034,
+        "mae": 84.68512559988959,
+        "rmse": 218.90692145076088,
+        "r2": 0.9522337099517837,
+        "median_ae": 32.61963118580765,
+        "p90_ae": 178.6299673202613,
+        "bias": 0.2510504723000207,
+        "within_20_pct": 84.72979672781359
+      },
+      "knn": {
+        "n": 4034,
+        "mae": 101.0800860933738,
+        "rmse": 260.208950666127,
+        "r2": 0.9325088252835387,
+        "median_ae": 39.68564053696766,
+        "p90_ae": 209.32365431153707,
+        "bias": 3.498353324933698,
+        "within_20_pct": 80.39167079821517
+      }
+    }
+  },
+  "source_sha256": {
+    "data/ml/used-cars-v1-d35c47b5b4f3a7ac/observations.csv": "b2e025881751fa59e695c3afbb4f8aab4d946d65acdbe5e2dd90a3ec8b543115",
+    "data/ml/used-cars-v1-d35c47b5b4f3a7ac/quality.json": "bc2f1512fb5ebd0a0bdcb204925ea47314a859a2a35c333d8438e3ca1534874e",
+    "data/ml/used-cars-v1-d35c47b5b4f3a7ac/manifest.json": "dd8996a4926e96c04caa7e83d39217b5ec56f25a239bcccd1ce28a45fedb797f",
+    "reports/forest_depth100_20261213/summary.json": "8a0b7a2e9ab5f758ee6dc5ee4ea82c3cdd7745c4601b30de436355459230ca95",
+    "experiments/20261211T154918_44c9e632/splits.json": "7409498c1dde61885ab010d7fc826ca19f286a6394f5338d580ac5abe1d499c7",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_001.json": "cb53a2ed624e84293cea89ade5fa987eb9a602119f444e3d2b1756cfa10adad9",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_001.npy": "9ce5e92fca201420b4976788c36583e6fd4accd212cb76c54beaac45e66d1255",
+    "reports/forest_depth100_20261213/trees/prediction_002.npy": "70c2cd8adc5a982f6b2f9fbe30dd0b7c0695fdad9a94172335c3c1c790e031ca",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_003.json": "d42931bea3b3e4188915c9d0d355189b499ee51728f62ae3caa5195b328aadb3",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_003.npy": "ba6375d7dd8db26b09ab6ee9668137209816a2a46751775164faed2d07189320",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_004.json": "395d6f4f3366d1cc4fd45870042cc49243f57dde43af202948eb6c3024fbe6ec",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_004.npy": "3611cfe38972db036b9660cdeaea8de47c0cb4b80a08e52b59aab2a850f114a3",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_005.json": "4a19b5e765bd82fff8eff8a16c757b98a7f4efc6b5791507917b2ca856527f63",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_005.npy": "cb56eb5a25c67dedb4ff321d60b327eb6a652d1209471e8b10d56f970b9fc292",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_006.json": "db02b33d305675550c7c7d658c5fdd8075d0625b3da145b60733b3b2595ed72b",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_006.npy": "624f8c2a39052208eab16b841d99027c2095c0e841235fa10d1c140031bfe252",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_007.json": "0f50012a1503ebdf31e6d5eefee1fd2fb3f13a64fb8da9cdcc13c9c90a56f8c7",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_007.npy": "eecee69578c01f9d71b999b2fd7b18898f5d47646e26aefdcfe59caadb3b333c",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_008.json": "c47a79a7d66226ecef71f27d2de229b0d1d396ae66694ae660a3f5b67411216f",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_008.npy": "f121540b9b6157dde444a9499333450625f02a77b140360aab34b1eac8c0f756",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_009.json": "e8d73b31bc72c21483622e35ea415a2c24eb11a04d97fd97655b7a014df942ec",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_009.npy": "eb274a808e867de3d8ff2113b76468adf050fc76d62dc294bb76e4280202913a",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_010.json": "92fd72a9abda83dba5898fe33c41dd54ac7d1b20a45544f960ff143d67d472e1",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_010.npy": "46c2b7a492f56cb9be407675e16ca32a9603a973ce5a2c06791645360a4da14a",
+    "reports/forest_depth100_20261213/trees/prediction_011.npy": "d72a26fbed5c02cd971cd9c084593c2d79089c231144144fcd0d58d74fd1ca5f",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_012.json": "65f6cbec78886c5ba6fe1a56815cd242d0394a3ab60a3e3e9b9dbcdc8683cb73",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_012.npy": "2730cde71e2fae0697c8537d6fb286b573281ba291a589d376f3f6e4bbcb3c04",
+    "reports/forest_depth100_20261213/trees/prediction_013.npy": "dcce8489f4e765efabc74fae75d5c5e68e0d2131d5921cf7e3ccdf5be72972f1",
+    "reports/forest_depth100_20261213/trees/prediction_014.npy": "8093d13b330b63c39fbe09dee0d1ff89e90a1eb2ff54c1941e2afca47d9d77f4",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_015.json": "b4ea79b3ff17eb844c99f0c81b577cb196b5fb042d6208e047a521385cdb4b3d",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_015.npy": "93c5cb8c5954429dd1015f6efbccf374be814aa3e64a5b2d1835ffcfb469e76a",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_016.json": "be1db823431eacd60d1882d907ecfdbd4f27f6ddde2c86591bd5a073cfcb4d2e",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_016.npy": "65bd4ab1494618657db0fd79f91bdc432d98bca275526c6c390f1e25aa2ce9de",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_017.json": "48ed08eb3d41425e5c845636d4b4baf3b87312ad5edec6d2e1d41d197f98da36",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_017.npy": "efe2fa7e204a9bd487e38f89b984774660a09cd485a6af0c319b48578b73942a",
+    "reports/forest_depth100_20261213/trees/prediction_018.npy": "0239b9c92380962b97c5b5dd3ef1380ec48d9c2bf1943c97149d84ec16d1ddcb",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_019.json": "8e181e146f5d29207cc11ed9953de4986547e78ad9d672223991502110a5282d",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_019.npy": "ae288f5692c5f8633b51236a0c201121b17c8b27f6055ae664f0474c47a5583a",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_020.json": "1df476350b5d5cefa823e75363e36e0bbbb70db53a29cec4a7187c156bc7ae67",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_020.npy": "1b439d0cd4ecf4a297ccac144bf6a44d9854a2a1e3f30a6eba9f30bebed2f50d",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_021.json": "3f02be42e13262ad6ea39960792d352c78f094e009ee26b1c0210a9b083fd395",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_021.npy": "4259449b17fe4c47794a71a78c2feb617594d18e4cc5ee0ee9b9510f6dc14430",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_022.json": "598e97c78cb1afb661dc7ce9161d1684cfc6285c7614bb1edbe639693370a8dc",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_022.npy": "44c0fa23341ce872a9b84a90f0d7980a7a6bf3d86da76e16cdd3530d4c638af9",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_023.json": "e384ae904d8a1e1bdd55197a677c283042f1c71c477725efd95e51653393b1c8",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_023.npy": "b07d1969a1731cfc52f0ca0a58500fac9d6b17396b1c27bd56ee35fd5c16ac63",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_024.json": "3c842896d8822b2caccd15f93787db1f2d544e7978d138aba1a8485fbe92b0c1",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_024.npy": "be0f7169e629540b37e0d8402a20f6ec4a2a53a97014a793bc29f967db7ff158",
+    "reports/forest_depth100_20261213/trees/prediction_025.npy": "fe1f1f39a6de99f294f90525dfa82b475f59f82dc63b483aa61ce0aa2849a946",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_026.json": "2399255979a5153b72e231494a78ec9319559b876c5b0d97224790d8c72bf87a",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_026.npy": "58ea58bca37b9b04721147c6fbdc6030dc0b07c06876d61e75810d65d5891735",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_027.json": "b8fdb0c87dc433610f741fafd61b7011937d2377b06997f046d3dc12051445a4",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_027.npy": "dfbd9ef69656e2b7aa571995f0788bb4341bef5dbee9d72e7588837f5eb87ed8",
+    "reports/forest_depth100_20261213/trees/prediction_028.npy": "2f6054f0d2ba222785a30031823ec411938f8458a455790f3c6e0758a690fbd7",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_029.json": "447bf73cb1b22de5823ee8ac28a15bbfb1c2dff866d16d145851577261b74aca",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_029.npy": "84c1273494df30dd3627650de3707f61b1ccf45a36e90fb61b47ac2f5e64c3b2",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_030.json": "946a0a2c8bfe2c01f583d5baa03adb8409cb1bc4e04bb3a66263b40751f50d06",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_030.npy": "356d404a95bfc255f44ad67a0b80ed18e36b602dd02ae71167e3c2dcedf30c01",
+    "reports/forest_depth100_20261213/trees/prediction_031.npy": "513f4f87f1c0a5e90f2cf375e56ccee88a8ecd5502da3cc02a9b5afc910ee340",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_032.json": "3f4c91da1bacfbc7bbede4174267367efc6aeb3879596e4f6b29f53085180bd3",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_032.npy": "76c2732a3fa34a0512fd494ba04bd161132292e48932caaf0b9dc82cae12f485",
+    "reports/forest_depth100_20261213/trees/prediction_033.npy": "6a266a3bd5f45bd9686abc813a8478fbbf6246d26bcf545c83a11d366d9d9d6e",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_034.json": "c5d94df9d96b5994580b91229d12c7fe47a513c89db7c2a0b41752cb0f78c53d",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_034.npy": "abd987a9efbe6fe6761a8b739e36255710568956312e1e9cbf63a40de55e1ba1",
+    "reports/forest_depth100_20261213/trees/prediction_035.npy": "c4ed80da31c0eaecbe332dcc34a9ff1f7fc091c583062543243a781aab8f2373",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_036.json": "802393db958c74d6e9c26af22150ce1e4cd1f06f712b9dc669cfcd4bae89ac46",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_036.npy": "065a4aa0e2788a50956aa0873ed7dc77b412c69a73dada0b757ac877ebd00cd8",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_037.json": "21397191429f9bbd01d7fd60f73aa7b195106008076df4dfaee25d37494d0fb1",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_037.npy": "68483225f7d267a636c9971b7b1b317e3614f4dfbb25535baa46cdf7990cb266",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_038.json": "751239ac9ea66c7ce1d5859fa050967dab5ecb7041a2df08f5ba774a391d13a6",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_038.npy": "ed7f4ad9e09392952b715f9f9e4a4f4de3981f64bb7aa26522ee27485509c875",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_039.json": "0376a50a1c42099b2403988d83dad6f5b9292b82f9f68dd20f126ac4566a4879",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_039.npy": "af8c6fd4247095e52c32e4e4cdc17a2d3951dd547860f252f37a8b229e606f9a",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_040.json": "30e42c3c69003a1c74697b8650254477faf30c0c8f0984d30e40e0c82ebab7de",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_040.npy": "7cb09a01da23e9e72adb82757ccdd88e4db25d6c3b71a86b314e880340f1b074",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_041.json": "91703231ef142e6dd2d32f0af6df1a6ea9a37503fe83e6144147347b507b6014",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_041.npy": "cedc77cd938765741e698aba2bdd4bec10be4ec9d773b37f84c3366533dc1780",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_042.json": "4632c2ed4be8b2714249889fa9a1054760f713d591cb03264e800d5d07e93fe3",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_042.npy": "a760cfe2803a91f9af7f1ef17d601e72ce1b32b3e4ad922947f7d7295f243a84",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_043.json": "8df4969529af1ad2a9fb0a688cbdbbb5bf8795b8f84d2cf20681c332c9ca67c3",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_043.npy": "a0cd53a93cad69f089c86bd838c5b953e8f83bf047b1b8acefb46a732ee6d521",
+    "reports/forest_depth100_20261213/trees/prediction_044.npy": "1f9f1cc608231d1b8ff34208761d0d05c822ac97851035173201028ca431896f",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_045.json": "50c7977da7e744c323ab22229a3ce36b003d718a9bd14c7f797d14a821157900",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_045.npy": "f979f2096583f8d9e7eafa2ed3fbb1f1bd5561998d77a564952c11acf3db39c2",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_046.json": "8fe915c650eb68deac4e9d545eacf86d1e661a6d5c9846c6623e4296aadc01d5",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_046.npy": "7e92425d76e97967a16fc88633e84db250bb54dd447e0560ca98214e304bd941",
+    "reports/forest_depth100_20261213/trees/prediction_047.npy": "e97b78e6527dd6819147d22d0c0ac420553d089078eaddf4d40f6edc7fee213e",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_048.json": "4114e077f862e0e02fee3894c44ae32e0db5fe6d9490ee8693f3ffb02ed5c40a",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_048.npy": "a8f0a2fe1d6dc2e46e68a938435aeea8d743df8a250d9934cadd3da2baed4d69",
+    "reports/forest_depth100_20261213/trees/prediction_049.npy": "dbe4ee920d5358bbb87900a111a4819abf3eee624c9e7b5a852dc4e6f5ab6949",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_050.json": "b0b1ba1a9d7ac605173e9c79305314637125b1a170942fcd4790bb9cdb5bd8d0",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_050.npy": "a9145842744fd2853495808ec4ccdf3a491e8166298abedfa7814fe13ae7626b",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_051.json": "57254b07ebf19c37c2147d8d7e18055d4c340642f56176601a7d531668155237",
+    "reports/forest_exact_depths_50_99_20261213/predictions/depth_060/tree_051.npy": "104a53d237bbddf6f141280176f92287975616992e96c0a39500f5e72a221799",
+    "reports/forest_exact_depths_50_99_20261213/results/depth_060.json": "9fa053be03323bee3df362753c0a97ce95e908974904658a9ac1734c27815471",
+    "reports/knn_weighted_20261213/summary.json": "4b5120ecc86f782286aa0d74dce55a41ceb57e24b7600cbc5fe7f8611bb78dc8",
+    "reports/knn_weighted_20261213/validation_predictions.csv": "9096d4cf31ac82edb601b7ae040f7db7bf3dfedaa5b26c18836be8f4f1b7e47b",
+    "reports/tree_gain100_depth_1_100_20261213/summary.json": "d9580eeeb26e70411fcdc4e311f806db9d5a51fb0768fce5baa29dbcd8270c69",
+    "reports/log_linear_converged_20261213/summary.json": "7ad906550655d9abf8478a6fffff293c494657018b1ba11fb0eca21f8307e2eb",
+    "reports/linear_convergence_20261213/summary.json": "f7859c8377fa85a511038ab42c9d4f3b59209a7fbcd8fe92542aabc5ce83791a",
+    "reports/knn_step1_comparison_20261213/summary.json": "698084e65c3d1c8fc9c0683078ab120ab5608fbfb497587a47b41c30e4018306",
+    "reports/knn_assessment_20261212/summary.json": "9ee654dc319e7d620f11da6cf379c3af0dbbc559b14d571bc3c267331b61f6de",
+    "reports/forest_exact_depths_50_99_20261213/results/depth_062.json": "1ac5b57d365112305f407ef1b518050bf5f3fc06130c997008caf0c2975f6d79",
+    "reports/forest_exact_depths_50_99_20261213/results/depth_059.json": "a5521622486f287250e9da17c44254977713a926f12de6b20b97bc92325e916d",
+    "reports/forest_exact_depths_50_99_20261213/results/depth_056.json": "5576b06dfacdf27b04b1f86c256939092b612ce0e2e9ef5a5de4010fd61c883a",
+    "reports/forest_exact_depths_50_99_20261213/results/depth_057.json": "d37cd9714942737033dcbf62072f189812e3d3c637831bdcefcce2d83359c475",
+    "reports/forest_exact_depths_50_99_20261213/results/depth_058.json": "ad887565970d6f4c5bf9ffc1e214fb974153b5056babaf126cf1907494f97802",
+    "reports/forest_exact_depths_50_99_20261213/results/depth_061.json": "312abcae111a611dc03a75b9c1fab1052fa685a314351fa57c438284fc8f14b3",
+    "reports/forest_exact_depths_50_99_20261213/results/depth_063.json": "b11465f50ce6f41832ef1d1de38858ae961e649c4a73a1fc51578a9c9d936ec6",
+    "reports/forest_exact_depths_50_99_20261213/results/depth_064.json": "fe09daff8e408667a336fa4e96601076a628ebd4569e1af8476904ffa76e1e34",
+    "reports/forest_exact_depths_50_99_20261213/results/depth_065.json": "5bc779ba1342cceb9ad4e23100c566cbb2db9abb720ad61c456d502181749832"
+  }
+}

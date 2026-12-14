@@ -1,0 +1,43 @@
+{
+  "group": 23,
+  "documents": {
+    "Group23_Baocao.pdf": {
+      "pages": 21,
+      "limit": 25,
+      "bytes": 574497,
+      "sha256": "bcdd358684bdd1b604c0dea33f8fa425c99e777e23bb588420592f5999bd9098",
+      "members_verified": 5,
+      "source_and_result_hyperlinks_present": true,
+      "no_overfull_or_missing_glyph_warnings": true
+    },
+    "Group23_Slide.pdf": {
+      "pages": 14,
+      "limit": 15,
+      "bytes": 290465,
+      "sha256": "1227fc666fd1ce8bd3aeb1df881a25ee0b1784b3f75b68b5e460716e352db62e",
+      "members_verified": 5,
+      "source_and_result_hyperlinks_present": true,
+      "no_overfull_or_missing_glyph_warnings": true
+    }
+  },
+  "test_scored": false,
+  "models_fitted": false,
+  "remote_sharing_permissions_verified": false,
+  "validation_metrics_recovered_from_frozen_predictions": true,
+  "speaker_notes_seconds": [
+    25,
+    35,
+    40,
+    45,
+    45,
+    40,
+    55,
+    35,
+    60,
+    45,
+    45,
+    45,
+    35,
+    50
+  ]
+}

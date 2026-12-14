@@ -1,0 +1,702 @@
+{
+  "audit_date_local": "2026-12-14",
+  "audit_kind": "Read existing artifacts only; no train or new Test scoring",
+  "dataset": {
+    "id": "used-cars-v1-d35c47b5b4f3a7ac",
+    "fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+    "scope": "Used passenger vehicles 4?9 seats; target advertised price VND, not transaction price",
+    "dataset_path": "data/ml/used-cars-v1-d35c47b5b4f3a7ac/",
+    "accepted": 39431,
+    "excluded": 1564,
+    "distinct_listings": 39431,
+    "distinct_groups": 39431,
+    "source_counts": {
+      "bonbanh": 18118,
+      "chotot": 16318,
+      "oto": 4995
+    },
+    "fuel_counts": {
+      "diesel": 6376,
+      "electric": 1604,
+      "gasoline": 30551,
+      "hybrid": 900
+    },
+    "seats_counts": {
+      "4": 1256,
+      "5": 24525,
+      "6": 414,
+      "7": 11402,
+      "8": 1694,
+      "9": 140
+    },
+    "top_brands": {
+      "Toyota": 8139,
+      "Hyundai": 3923,
+      "Ford": 3898,
+      "Kia": 3667,
+      "Mercedes Benz": 3521,
+      "Mitsubishi": 2729,
+      "Mazda": 2278,
+      "VinFast": 2246,
+      "Honda": 1634,
+      "Lexus": 1078
+    },
+    "brand_alias_count": 79,
+    "model_alias_count": 642,
+    "observation_time": {
+      "max": "2026-12-10T14:27:29.895530+07:00",
+      "min": "2026-11-12T01:05:21.817924+07:00"
+    },
+    "missingness": {
+      "body_type": {
+        "count": 3597,
+        "fraction": 0.09122264208363978
+      },
+      "brand": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "condition": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "crawl_time": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "engine_capacity_l": {
+        "count": 21304,
+        "fraction": 0.5402855621211737
+      },
+      "fuel": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "image": {
+        "count": 7,
+        "fraction": 0.00017752529735487306
+      },
+      "listing_id": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "location": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "mileage": {
+        "count": 5176,
+        "fraction": 0.13126727701554614
+      },
+      "model": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "origin": {
+        "count": 5890,
+        "fraction": 0.14937485734574318
+      },
+      "posted_at": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "price": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "seats": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "seller_type": {
+        "count": 19037,
+        "fraction": 0.4827927265349598
+      },
+      "source": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "title": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "transmission": {
+        "count": 3,
+        "fraction": 7.60822702949456e-05
+      },
+      "trim": {
+        "count": 17895,
+        "fraction": 0.4538307423093505
+      },
+      "url": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "year": {
+        "count": 0,
+        "fraction": 0.0
+      }
+    },
+    "engine_applicable_missing": 19700,
+    "electric_not_applicable": 1604,
+    "numeric_summary": {
+      "car_age": {
+        "count": 39431,
+        "max": 44.0,
+        "mean": 7.1363901498820725,
+        "median": 6.0,
+        "min": 0.0
+      },
+      "engine_capacity_l": {
+        "count": 18127,
+        "max": 6.8,
+        "mean": 2.0878803994042037,
+        "median": 2.0,
+        "min": 0.8
+      },
+      "mileage": {
+        "count": 34255,
+        "max": 97680000.0,
+        "mean": 89532.15647350752,
+        "median": 62000.0,
+        "min": 1.0
+      },
+      "price": {
+        "count": 39431,
+        "max": 66000000000.0,
+        "mean": 785166954.0331973,
+        "median": 489000000.0,
+        "min": 10000000.0
+      },
+      "seats": {
+        "count": 39431,
+        "max": 9.0,
+        "mean": 5.70005832974056,
+        "median": 5.0,
+        "min": 4.0
+      },
+      "year": {
+        "count": 39431,
+        "max": 2026.0,
+        "mean": 2018.8636098501179,
+        "median": 2020.0,
+        "min": 1982.0
+      }
+    },
+    "review_flags": {
+      "description_ambiguous_engine_capacity_l": 2,
+      "description_ambiguous_fuel": 96,
+      "description_ambiguous_mileage": 28,
+      "description_ambiguous_seats": 57,
+      "description_ambiguous_transmission": 19,
+      "description_ambiguous_year": 4,
+      "description_conflict_engine_capacity_l": 27,
+      "description_conflict_fuel": 272,
+      "description_conflict_mileage": 1398,
+      "description_conflict_transmission": 176,
+      "description_filled_engine_capacity_l": 715,
+      "description_filled_mileage": 540,
+      "description_filled_seats": 201,
+      "description_filled_transmission": 1,
+      "description_suspicious_engine_capacity_l": 2,
+      "engine_capacity_inferred_reference": 25,
+      "mileage_high_review": 90,
+      "mileage_not_used_unverified_or_conflicting": 5173,
+      "mileage_zero_unverified": 3775,
+      "older_vehicle_low_mileage": 4687,
+      "price_corrected_from_description": 1,
+      "price_low_review": 412
+    },
+    "excluded_by_reason": {
+      "cross_split_duplicate_candidate_unverified": 370,
+      "description_conflict_seats": 427,
+      "description_conflict_year": 178,
+      "price_ambiguous_description": 31,
+      "price_conflict_description": 583,
+      "price_damaged_vehicle": 1,
+      "price_out_of_range_low": 1
+    },
+    "cleaning_policy": {
+      "category_rule_scope": "explicit_exact_aliases_and_unicode_NFC",
+      "category_rules": "inputs/implementation/cleaning_rules.py",
+      "condition": "used",
+      "cross_split_candidate_action": "quarantine_both_without_claiming_identity",
+      "existing_assignments_preserved": true,
+      "held_out_test_included": false,
+      "imputation": "not_performed",
+      "limitations": [
+        "No record or price evidence manually verified",
+        "Train and validation have prior model exposure",
+        "New independent time-based Test and current usage ledger required"
+      ],
+      "max_seats": 9,
+      "min_seats": 4,
+      "parent_dataset_id": "used-cars-v1-dec485021d010071",
+      "parent_fingerprint": "dec485021d01007171b07509f8405c41023f0819bfb5fc597482af0234212bf4",
+      "parent_split_id": "group-a8b86ddc17b8a764",
+      "quality_flags_quarantined": [
+        "description_conflict_seats",
+        "description_conflict_year",
+        "price_ambiguous_description",
+        "price_conflict_description",
+        "price_damaged_vehicle",
+        "price_out_of_range_low"
+      ],
+      "reference_enrichment": {
+        "conflicting_flags_skipped": [
+          "description_ambiguous_engine_capacity_l",
+          "description_ambiguous_fuel",
+          "description_ambiguous_transmission",
+          "description_ambiguous_year",
+          "description_conflict_engine_capacity_l",
+          "description_conflict_fuel",
+          "description_conflict_transmission",
+          "description_conflict_year",
+          "description_suspicious_engine_capacity_l"
+        ],
+        "does_not_use_prices": true,
+        "evidence": "external_model_reference_inference_not_vin_verified",
+        "exact_match_fields": [
+          "brand",
+          "model",
+          "year",
+          "trim",
+          "fuel",
+          "transmission",
+          "origin"
+        ],
+        "field": "engine_capacity_l",
+        "missing_only": true,
+        "observed_year_assumed_as_model_year": true,
+        "parent_dataset_id": "used-cars-v1-e2136ec181400003",
+        "parent_fingerprint": "e2136ec1814000032228eb1638fceb1d8b6b68dafd95b5c79146bef7d5687c65",
+        "quality_flag": "engine_capacity_inferred_reference",
+        "retrieved_on": "2026-12-11",
+        "title_confirms": [
+          "model",
+          "year",
+          "trim"
+        ],
+        "units": "cc / 1000 = litres"
+      },
+      "scope": "historical_train_and_validation_only",
+      "timezone": "UTC+07:00",
+      "unverified_mileage": "retain_parent_missing"
+    },
+    "enriched_engine_count": 25,
+    "source_manifest": "data/ml/used-cars-v1-d35c47b5b4f3a7ac/manifest.json",
+    "source_quality": "data/ml/used-cars-v1-d35c47b5b4f3a7ac/quality.json",
+    "source_audit": "reports/data_audit_20261211/current_data_validation.json"
+  },
+  "split": {
+    "artifacts": {
+      "test.csv": "932fbbc073a83f6c124e3ddb6fadf90f923d6572465d0a258fcf087c990a8e44",
+      "train.csv": "d4be2fa53af4ddc6ca10b41d93b8290b166b7241771cfcd50907fab8943302ae",
+      "validation.csv": "b5241cf9bb9c4c5f9d19380924e467f4e2e4ccbb39335448ee1776b314db0f64"
+    },
+    "cross_partition_candidate_pairs_grouped": 2255,
+    "dataset_fingerprint": "d35c47b5b4f3a7ac8000a62919a608908a580aa346d689e804b10302aa0bfc03",
+    "dataset_id": "used-cars-v1-d35c47b5b4f3a7ac",
+    "limitation": "Retrospective: all samples have prior development exposure. Not an independent or fresh Test.",
+    "seed": 42,
+    "sizes": {
+      "test": 2371,
+      "train": 32564,
+      "validation": 4496
+    },
+    "skipped_candidate_buckets": {},
+    "source_data_manifest_sha256": "dd8996a4926e96c04caa7e83d39217b5ec56f25a239bcccd1ce28a45fedb797f",
+    "source_test_groups_excluded": 6970,
+    "split_id": "group-3a65f6f44dbb8282",
+    "actual_fractions": {
+      "test": 0.06013035428977201,
+      "train": 0.8258476832948696,
+      "validation": 0.11402196241535847
+    },
+    "split_note": "Existing Train retained, previous Validation divided retrospectively; actual proportions are not 70/15/15."
+  },
+  "train_only_preprocessing": {
+    "features": 359,
+    "mileage_median": 62000,
+    "train_missing_mileage_filled": 4297,
+    "old_validation_missing_mileage_filled": 879,
+    "old_validation_count": 6867,
+    "normalization_policy": "20261211-v1",
+    "source": "reports/data_audit_20261211/current_data_validation.json"
+  },
+  "models": [
+    {
+      "name": "Random Forest",
+      "config": {
+        "n_estimators": 51,
+        "max_depth": 60,
+        "max_features": 0.5,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "min_impurity_decrease": 0,
+        "seed": 42
+      },
+      "validation": {
+        "mae_million_vnd": 93.41433737459276,
+        "mae_vnd": 93414337.37459277,
+        "mse_vnd2": 5.642393229907131e+17,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.7073214490789719,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 751.1586536749165,
+        "rmse_vnd": 751158653.6749165
+      },
+      "source": "reports/forest_exact_depths_50_99_20261213/results/depth_060.json",
+      "artifact_note": "Exact sweep stores tree validation predictions/hashes; chosen 51-tree forest is not a complete standard CLI bundle."
+    },
+    {
+      "name": "Decision Tree",
+      "config": {
+        "max_features": null,
+        "min_impurity_decrease": 100.0,
+        "min_samples_leaf": 2,
+        "seed": 42,
+        "max_depth": 55,
+        "min_samples_split": 2
+      },
+      "validation": {
+        "mae_million_vnd": 107.38083762861115,
+        "mae_vnd": 107380837.62861115,
+        "mse_vnd2": 6.374395014254044e+17,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.6693515287305122,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 798.3980845577,
+        "rmse_vnd": 798398084.5577
+      },
+      "source": "reports/tree_gain100_depth_1_100_20261213/summary.json",
+      "artifact": "reports/tree_gain100_depth_1_100_20261213/model_best.json",
+      "method": "One deterministic full-depth CART; use stored node means as depth-limited predictions"
+    },
+    {
+      "name": "KNN weighted",
+      "config": {
+        "n_neighbors": 5,
+        "weights": "distance",
+        "metric": "euclidean",
+        "zero_distance": "mean of selected zero-distance neighbors"
+      },
+      "validation": {
+        "mae_million_vnd": 110.11952057628643,
+        "mae_vnd": 110119520.57628644,
+        "mse_vnd2": 4.9851409682275776e+17,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.7414140108164858,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 706.0553071982093,
+        "rmse_vnd": 706055307.1982093
+      },
+      "source": "reports/knn_weighted_20261213/summary.json",
+      "artifact": "saved_models/20261212T182027_70d68c46/bundle.json"
+    },
+    {
+      "name": "log_ridge_0",
+      "config": {
+        "ridge": 0.0,
+        "learning_rate": 0.03,
+        "target_transform": "log(price_vnd / 1e6)",
+        "gradient_tolerance": 1e-06
+      },
+      "validation": {
+        "mae_million_vnd": 154.2833857611975,
+        "mae_vnd": 154283385.7611975,
+        "mse_vnd2": 1.0703764527472588e+18,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.4447812898442487,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1034.5899925802776,
+        "rmse_vnd": 1034589992.5802776
+      },
+      "equivalent_gd_updates": 1048576,
+      "executed_gd_updates": 0,
+      "gradient_norm": 9.036530980139099e-07,
+      "method": "spectral equivalent of batch GD, not individual updates; direct full-gradient check",
+      "source": "reports/log_linear_converged_20261213/summary.json",
+      "artifact_note": "Experimental log model is not integrated into normal predict CLI."
+    },
+    {
+      "name": "log_ridge_1e-05",
+      "config": {
+        "ridge": 1e-05,
+        "learning_rate": 0.03,
+        "target_transform": "log(price_vnd / 1e6)",
+        "gradient_tolerance": 1e-06
+      },
+      "validation": {
+        "mae_million_vnd": 154.35429312093214,
+        "mae_vnd": 154354293.12093213,
+        "mse_vnd2": 1.070509975261362e+18,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.44471202991437364,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1034.6545197607568,
+        "rmse_vnd": 1034654519.7607567
+      },
+      "equivalent_gd_updates": 1048576,
+      "executed_gd_updates": 0,
+      "gradient_norm": 5.850942668617944e-07,
+      "method": "spectral equivalent of batch GD, not individual updates; direct full-gradient check",
+      "source": "reports/log_linear_converged_20261213/summary.json",
+      "artifact_note": "Experimental log model is not integrated into normal predict CLI."
+    },
+    {
+      "name": "linear_regression_raw_converged",
+      "validation": {
+        "mae_million_vnd": 263.5368871322374,
+        "mae_vnd": 263536887.1322374,
+        "mse_vnd2": 1.1150693169059447e+18,
+        "n_samples": 4496,
+        "nonpositive_predictions": 305,
+        "r2": 0.4215984981005937,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1055.9684260932922,
+        "rmse_vnd": 1055968426.0932922
+      },
+      "gradient_norm": 2.3528469589491333e-10,
+      "prior_executed_updates": 10000,
+      "extra_equivalent_gd_updates": 4194304,
+      "total_equivalent_gd_updates": 4204304,
+      "ridge": 0,
+      "source": "reports/linear_convergence_20261213/summary.json",
+      "artifact": "saved_models/20261212T174134_c86d44bc/bundle.json"
+    },
+    {
+      "name": "ridge_regression_raw_converged",
+      "validation": {
+        "mae_million_vnd": 330.3419644190445,
+        "mae_vnd": 330341964.4190445,
+        "mse_vnd2": 1.191479860353372e+18,
+        "n_samples": 4496,
+        "nonpositive_predictions": 307,
+        "r2": 0.3819633180979951,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1091.5492935975783,
+        "rmse_vnd": 1091549293.5975783
+      },
+      "gradient_norm": 6.055105862420656e-07,
+      "prior_executed_updates": 10000,
+      "extra_equivalent_gd_updates": 65536,
+      "total_equivalent_gd_updates": 75536,
+      "ridge": 0.01,
+      "source": "reports/linear_convergence_20261213/summary.json",
+      "artifact": "saved_models/20261212T174134_c86d44bc/bundle.json"
+    },
+    {
+      "name": "global_median",
+      "config": {},
+      "validation": {
+        "mae_million_vnd": 499.7228572540036,
+        "mae_vnd": 499722857.2540036,
+        "mse_vnd2": 2.0291325419426547e+18,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": -0.052538431484424386,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1424.4762342498575,
+        "rmse_vnd": 1424476234.2498574
+      },
+      "source": "experiments/20261211T154918_44c9e632/metrics.json"
+    },
+    {
+      "name": "grouped_median",
+      "config": {
+        "min_group_size": 20
+      },
+      "validation": {
+        "mae_million_vnd": 263.3190919700845,
+        "mae_vnd": 263319091.97008452,
+        "mse_vnd2": 1.2818789162740055e+18,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.3350721079085991,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 1132.2009169197868,
+        "rmse_vnd": 1132200916.9197867
+      },
+      "source": "experiments/20261211T154918_44c9e632/metrics.json"
+    }
+  ],
+  "reserved_test": {
+    "id": "reserved-seats-20261212-v1",
+    "group_count": 6194,
+    "provisional_test_rows": 22,
+    "deferred_rows": 6172,
+    "evaluated": false,
+    "source_dataset": "used-cars-v1-cefc90b244c173b6"
+  },
+  "caveats": [
+    "All headline metrics are on same 4496 Validation reused repeatedly for tuning, not independent Test results.",
+    "Current 2371-row Test is retrospective from previous development data, and is not independent. No new Test scoring in these optimization experiments.",
+    "Older 6970-row Test was evaluated on older dataset/run 20261211T092604_3c86b8ba; do not compare it as Test result of latest models.",
+    "46 exact forest depths completed (56..100 and 49), not exhaustive depths 1..100; 50..55 incomplete.",
+    "Random-feature forest pruning is not equivalent to independent fitting at shallower depth. Use exact sweep results for headline.",
+    "Gradient counts from spectral acceleration are equivalent updates, not physically executed iterations.",
+    "Some quality.json limitation text is historical dataset-preparation metadata, not present model status.",
+    "Some README/report no-artifact-on-Git notes are outdated; latest full-project-data-20261213 pushed artifacts via Git LFS.",
+    "Mileage high outliers remain (max 97680000 km), including 90 mileage_high_review, and price max 66000000000 VND; no claim entire input is clean verified.",
+    "Grouped IDs and candidate grouping do not rule out all reposts or cross-site duplicates.",
+    "External technical references used for 25 engine capacities are inferred matches, not vehicle VIN verification."
+  ],
+  "forest_search": {
+    "completed_depths": [
+      49,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "completed_configurations": 4600,
+    "exact_result_files": 44,
+    "source_paths": [
+      "reports/forest_exact_depths_50_99_20261213/results/",
+      "reports/forest_depth100_20261213/summary.json",
+      "reports/forest_100_20261213/forest_d49_f50_leaf2/summary.json"
+    ],
+    "best": {
+      "depth": 60,
+      "n_estimators": 51,
+      "validation": {
+        "mae_million_vnd": 93.41433737459276,
+        "mae_vnd": 93414337.37459277,
+        "mse_vnd2": 5.642393229907131e+17,
+        "n_samples": 4496,
+        "nonpositive_predictions": 0,
+        "r2": 0.7073214490789719,
+        "r2_undefined_reason": null,
+        "rmse_million_vnd": 751.1586536749165,
+        "rmse_vnd": 751158653.6749165
+      }
+    },
+    "status": "complete_narrowed",
+    "depth56_best": {
+      "mae_million_vnd": 95.45031064775208,
+      "mae_vnd": 95450310.64775208,
+      "mse_vnd2": 5.91045193283752e+17,
+      "n_samples": 4496,
+      "nonpositive_predictions": 0,
+      "r2": 0.6934168824281417,
+      "r2_undefined_reason": null,
+      "rmse_million_vnd": 768.7946366122437,
+      "rmse_vnd": 768794636.6122438
+    },
+    "not_fully_evaluated_depths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ]
+  },
+  "historical_test": {
+    "dataset_id": "used-cars-v1-dec485021d010071",
+    "split_id": "group-a8b86ddc17b8a764",
+    "run_id": "20261211T092604_3c86b8ba",
+    "n_samples": 6970,
+    "model": "decision_tree",
+    "mae_million_vnd": 263.32,
+    "rmse_million_vnd": 554.36,
+    "r2": 0.7292,
+    "note": "Already scored once on older dataset/run; never label as latest model Test performance.",
+    "source": "README.md Dataset DATA ng?y 11/12/2026 section"
+  }
+}

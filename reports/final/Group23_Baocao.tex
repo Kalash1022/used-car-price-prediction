@@ -1,0 +1,542 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=20mm,bottom=19mm,left=21mm,right=20mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.86]
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem,xcolor,fancyhdr,ragged2e,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl,hyperref,listings,lastpage}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{008995}
+\definecolor{muted}{HTML}{526273}
+\definecolor{pale}{HTML}{EFF5F8}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,pdftitle={Group23 - Phân tích và dự đoán giá xe ô tô cũ},pdfauthor={Nhóm 23}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}NHÓM 23\quad |\quad BÁO CÁO BÀI TẬP LỚN}
+\fancyhead[R]{\small\color{muted}HỌC MÁY}
+\fancyfoot[L]{\small\color{muted}Phân tích và dự đoán giá xe ô tô cũ}
+\fancyfoot[R]{\small\color{muted}\thepage/\pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.17}
+\setlist[itemize]{leftmargin=5mm,itemsep=3pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=6mm,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\psection}[1]{\clearpage{\Large\bfseries\color{navy}#1\par}\vspace{6pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\bfseries\color{teal}#1\par}\vspace{2pt}}
+\newcommand{\note}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\callout}[1]{\par\smallskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}\color{navy}#1\vspace{4pt}}}\par\smallskip}
+\newcommand{\source}[1]{\note{Nguồn: \path{#1}.}}
+\newcommand{\ds}{\texttt{used-cars-v1-d35c47b5b4f3a7ac}}
+\newcommand{\sid}{\texttt{group-3a65f6f44dbb8282}}
+\input{metrics_macros.tex}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{pale},backgroundcolor=\color{pale},showstringspaces=false,xleftmargin=2mm,xrightmargin=2mm}
+\begin{document}
+\raggedright
+\setlength{\emergencystretch}{3em}
+\thispagestyle{empty}
+\vspace*{13mm}
+{\large\color{teal}\bfseries BÁO CÁO BÀI TẬP LỚN MÔN HỌC MÁY\par}
+\vspace{13mm}
+{\fontsize{30}{37}\selectfont\bfseries\color{navy}Phân tích và dự đoán\par giá xe ô tô cũ\par}
+\vspace{5mm}
+{\Large\color{muted}Hồi quy giá rao bán từ dữ liệu tin đăng tại Việt Nam\par}
+\vspace{13mm}
+{\Large\bfseries\color{teal}Nhóm 23\par}
+\vspace{4mm}
+\begin{tabularx}{\linewidth}{@{}Y r@{}}
+\toprule\textbf{Thành viên}&\textbf{Mã sinh viên}\\\midrule
+Hoàng Văn Bình&20235664\\
+Lê Quang Lợi&20235767\\
+Ngô Thanh Thảo&20235837\\
+Nguyễn Minh Tiệp&20235845\\
+Nguyễn Thị Khánh Vân&20235869\\\bottomrule
+\end{tabularx}
+\vspace{11mm}
+\callout{\textbf{Phạm vi:} xe đã qua sử dụng, 4--9 chỗ.\par
+\textbf{Phương pháp:} tự cài thuật toán cốt lõi bằng Python và NumPy.\par
+\textbf{Sản phẩm:} crawler, dữ liệu có truy vết, tiền xử lý, huấn luyện, đánh giá và dự đoán.}
+\vfill
+\textbf{Mã nguồn và notebook của nhóm:}\par
+{\small\url{https://colab.research.google.com/drive/13R2ukwseLZwsLlc3v3GgwMae88LEeljs?usp=sharing}}
+\vspace{4mm}
+
+\psection{Tóm tắt và định hướng bài toán}
+Nhóm xây dựng quy trình học máy dự đoán \textbf{giá rao bán xe ô tô cũ tại Việt Nam}, giới hạn xe 4--9 chỗ. Các thuộc tính đầu vào gồm hãng, dòng xe, phiên bản, tuổi xe tại thời điểm quan sát, kilomet, động cơ, nhiên liệu, hộp số, kiểu thân xe, số chỗ, xuất xứ, khu vực và loại người bán. Giá rao bán là nhãn học có giám sát; giá giao dịch thực tế chưa được thu thập.
+
+Từ dữ liệu Bonbanh, Chợ Tốt và nguồn Oto, phiên bản đang sử dụng có \textbf{39.431 tin hợp lệ theo chính sách lọc}, cùng 1.564 tin bị loại hoặc cách ly. Phân vai hiện tại gồm \textbf{32.564 Train, 4.496 Validation và 2.371 Test hồi cứu}. Các phép biến đổi có tham số được học từ Train; mọi lần dự đoán sử dụng lại trạng thái đã lưu.
+
+Nhóm cài đặt hai baseline trung vị, hồi quy tuyến tính đa biến không điều chuẩn, Ridge, cây quyết định hồi quy CART, Random Forest và KNN hồi quy. Thuật toán cốt lõi dùng Python/NumPy; không dùng Scikit-learn, TensorFlow, PyTorch, XGBoost, LightGBM hoặc CatBoost để thay thế phần cài đặt thuật toán. Matplotlib phục vụ biểu đồ, Requests/Beautiful Soup phục vụ thu thập dữ liệu.
+
+Trên cùng 4.496 mẫu Validation, cấu hình tốt nhất theo MAE trong các thử nghiệm đã lưu là \textbf{Random Forest 51 cây, độ sâu tối đa 60}, MAE \textbf{93,414 triệu VND}, RMSE 751,159 triệu VND và R² 0,7073. KNN trọng số có MAE cao hơn nhưng RMSE thấp hơn, thể hiện sự đánh đổi giữa hai tiêu chí sai số.
+
+\callout{\textbf{Giới hạn diễn giải:} Validation đã được sử dụng nhiều lần để chọn cấu hình. Test hồi cứu cũng có lịch sử tham gia phát triển dữ liệu. Vì vậy, các con số hiện tại mô tả kết quả thực nghiệm đã quan sát; chưa thay thế đánh giá trên một Test độc lập mới.}
+
+\sub{Nội dung báo cáo}
+\begin{tabularx}{\linewidth}{@{}Y r@{}}
+\toprule\textbf{Nội dung}&\textbf{Trang}\\\midrule
+Bài toán, dữ liệu, làm sạch và khảo sát&3--6\\
+Chia tập, tiền xử lý và thước đo&7--9\\
+Công thức và cài đặt các thuật toán&10--14\\
+Thiết kế thực nghiệm, kết quả và phân tích sai số&15--18\\
+Kiến trúc, tái lập, giới hạn và tài liệu tham khảo&19--21\\\bottomrule
+\end{tabularx}
+\note{Các thống kê và hình được dựng từ artifact cục bộ đã lưu; lần lập báo cáo này không huấn luyện thêm mô hình và không chấm Test.}
+
+\psection{1. Bài toán và quy trình hoạt động}
+\sub{1.1. Phát biểu bài toán}
+Mỗi tin đăng cung cấp cặp $(x_i,y_i)$, trong đó $x_i$ là thông tin xe và $y_i>0$ là giá rao bán bằng VND. Cần xây dựng hàm hồi quy $f_\theta$ để ước lượng:
+\[
+\widehat y_i=f_\theta(x_i),\qquad
+\theta\text{ được học từ dữ liệu Train.}
+\]
+Mục tiêu lựa chọn cấu hình là giảm MAE trên Validation. Khi đánh giá cuối, cần dùng tập xe chưa tham gia chọn thuật toán, làm sạch có chủ đích theo sai số hoặc điều chỉnh siêu tham số.
+
+\sub{1.2. Phạm vi và các giả định}
+\begin{itemize}
+\item Xe đã qua sử dụng, từ 4 đến 9 chỗ; xe mới và xe khách ngoài phạm vi bị loại.
+\item Thông tin tại thời điểm quan sát được dùng để tạo đặc trưng; tuổi xe tính theo UTC+7. Khi định giá mới, dùng thời điểm định giá do người dùng nhập.
+\item Nhãn phản ánh kỳ vọng của người bán. Các yếu tố chưa có như lịch sử tai nạn, ngập nước, bảo dưỡng, số chủ và kiểm định có thể gây chênh lệch giá.
+\item Tin cùng ID không đại diện chắc chắn cho cùng một chiếc xe ngoài thực tế; tin đăng lại có thể xuất hiện dưới ID hoặc nguồn khác.
+\end{itemize}
+
+\sub{1.3. Luồng xử lý}
+\begin{center}
+\begin{tikzpicture}[node distance=6mm,box/.style={draw=teal,rounded corners,fill=pale,text width=12.3cm,align=center,minimum height=10mm,font=\small},>=Stealth]
+\node[box](a){Thu thập tin đăng → lưu raw, HTML/JSON, thời điểm và checkpoint};
+\node[box,below=of a](b){Chuẩn hóa → lọc phạm vi → kiểm tra xung đột → cách ly và lưu chứng cứ};
+\node[box,below=of b](c){Dataset có phiên bản → chia nhóm → fit tiền xử lý trên Train};
+\node[box,below=of c](d){Huấn luyện → chọn theo Validation → lưu model, cấu hình và dự đoán};
+\node[box,below=of d](e){Đánh giá có kiểm soát → dự đoán xe mới bằng trạng thái đã lưu};
+\draw[->](a)--(b);\draw[->](b)--(c);\draw[->](c)--(d);\draw[->](d)--(e);
+\end{tikzpicture}
+\end{center}
+\source{car_crawler/core/; car_price_ml/data.py; training.py; prediction.py}
+
+\psection{2. Dữ liệu và từ điển trường}
+\sub{2.1. Nguồn và phiên bản dữ liệu}
+Dataset \ds\ có 39.431 quan sát được giữ, gồm 18.118 Bonbanh, 16.318 Chợ Tốt và 4.995 Oto. Tên \texttt{oto} là nhãn nguồn trong dữ liệu. Quan sát trải từ 12/11 đến 10/12/2026 theo UTC+7; độ rộng thời gian này còn ngắn để đánh giá biến động thị trường dài hạn.
+
+Crawler lưu raw, phản hồi nguồn và checkpoint để có thể tiếp tục. Với các lượt crawl được cấu hình trong dự án, giới hạn tối đa 100 URL/lượt, delay ít nhất 2 giây, tuân thủ robots, retry/rate limit và dừng khi nguồn chặn. Dữ liệu mở rộng nhập từ dự án DATA được giữ thông tin nguồn để truy vết; không giả định mọi dòng đều do cùng một adapter thu thập.
+
+\sub{2.2. Các nhóm thông tin}
+\begin{tabularx}{\linewidth}{@{}p{29mm}Y Y@{}}
+\toprule\textbf{Nhóm}&\textbf{Trường chính}&\textbf{Vai trò}\\\midrule
+Định danh&\texttt{source, listing\_id, group\_id, observation\_id}&Chia tập, loại trùng, truy vết; không đưa vào đặc trưng.\\
+Nhãn&\texttt{price}&Giá rao bán VND; không được đưa vào đầu vào.\\
+Danh tính xe&\texttt{brand, model, trim}&Đặc trưng phân loại về hãng, dòng và phiên bản.\\
+Tuổi và sử dụng&\texttt{year, mileage, crawl\_time}&Tạo tuổi xe, kilomet và kilomet/năm.\\
+Kỹ thuật&\texttt{fuel, transmission, body\_type, seats, engine\_capacity\_l}&Đặc trưng kỹ thuật; phân biệt thiếu và không áp dụng.\\
+Bối cảnh&\texttt{origin, location, seller\_type}&Xuất xứ, khu vực và người bán.\\
+Phạm vi&\texttt{condition}&Điều kiện lọc xe cũ; không dùng như biến dự báo khi mọi mẫu đều xe cũ.\\
+Chứng cứ&\texttt{quality\_flags, source\_file, response\_file, url}&Phục vụ audit; URL/ảnh/mô tả không nằm trực tiếp trong ma trận học.\\\bottomrule
+\end{tabularx}
+
+\sub{2.3. Quản lý phiên bản}
+Mỗi dataset có \texttt{manifest.json}, hash SHA-256 của đầu vào và đầu ra, snapshot nguồn, chính sách và danh sách bị loại. Phiên bản dẫn xuất được tạo riêng để giữ dữ liệu gốc. Giá trị bổ sung có trạng thái và căn cứ; không ghi đè raw như thể đó là thông tin người bán đã xác nhận.
+\source{data/ml/used-cars-v1-d35c47b5b4f3a7ac/manifest.json; quality.json}
+
+\psection{3. Làm sạch và bổ sung thông tin}
+\sub{3.1. Chính sách làm sạch}
+Quá trình chuẩn hóa sử dụng Unicode NFC và bảng alias cụ thể cho danh mục. Các quy tắc được đóng băng trong preprocessing để dùng nhất quán khi train, validation và dự đoán. Những mẫu ngoài phạm vi, có xung đột quan trọng hoặc nghi trùng chéo tập được đưa sang danh sách loại/cách ly có lý do.
+
+\begin{tabularx}{\linewidth}{@{}Y r@{}}
+\toprule\textbf{Lý do loại/cách ly nổi bật}&\textbf{Số quan sát gắn lý do}\\\midrule
+Giá xung đột với mô tả&583\\
+Số chỗ xung đột với mô tả&427\\
+Ứng viên trùng chéo tập chưa xác minh&370\\
+Năm sản xuất xung đột với mô tả&178\\
+Giá mơ hồ trong mô tả&31\\\bottomrule
+\end{tabularx}
+\note{Tổng 1.564 quan sát bị loại/cách ly. Một quan sát có thể có nhiều lý do; không cộng các dòng trên để suy ra số tin riêng biệt.}
+
+\sub{3.2. Kilomet và giá trị thiếu}
+Kilomet thiếu khác kilomet bằng 0. Các trường hợp \texttt{conflict} hoặc \texttt{zero\_unverified} được chuyển sang thiếu để tránh đưa giá trị chưa được xác nhận vào đặc trưng như số đo thật. Giá trị gốc và cờ được giữ. Không tự nhân các giá trị kilomet nhỏ với 1.000. Trung vị được học ở bước tiền xử lý từ Train, không điền trước bằng dữ liệu toàn bộ.
+
+\sub{3.3. Bổ sung số chỗ và dung tích}
+Số chỗ có thể được bổ sung khi bằng chứng mô tả/thông số đủ rõ. Với động cơ, dataset hiện tại bổ sung \textbf{25 tin} từ tài liệu tham chiếu, yêu cầu khớp hãng, dòng, đời xe, phiên bản và các điều kiện liên quan; không suy ra chỉ từ năm sản xuất. URL, bản chụp nguồn, quy tắc và hash được lưu. Giá trị \texttt{reference\_inference} vẫn là suy luận theo tài liệu, chưa xác minh VIN của từng xe.
+
+\sub{3.4. Những gì còn cần kiểm tra}
+Còn 90 tin có cờ kilomet cao, với giá trị lớn nhất 97.680.000 km. Cờ \texttt{mileage\_high\_review} hiện chỉ đánh dấu, chưa tự loại hoặc chặn khỏi model. Giá cao nhất 66 tỷ đồng cũng cần đối chiếu chứng cứ. Không đủ căn cứ để gọi mọi bản ghi đã sạch hoàn toàn hoặc kết luận mọi giá trị cực đoan là sai.
+\source{car_price_ml/feature_policy_20261211.py; preprocessing.py; data/ml/.../engine_enrichments.csv}
+
+\psection{4. Khảo sát và chất lượng dữ liệu}
+\includegraphics[width=\linewidth]{figures/data_sources_prices.pdf}
+\note{Hình 1. Phân bố nguồn và giá của 39.431 quan sát được giữ. Trục giá log giúp quan sát phần đuôi dài; không thay thế việc kiểm tra ngoại lệ.}
+\includegraphics[width=\linewidth]{figures/data_missing_brands.pdf}
+\note{Hình 2. Các trường còn thiếu và hãng có nhiều mẫu nhất. Nhãn hãng trong thống kê nguồn chưa tương đương số hãng chuẩn hóa ngoài thực tế.}
+
+\begin{tabularx}{\linewidth}{@{}Y r Y@{}}
+\toprule\textbf{Chỉ tiêu}&\textbf{Giá trị}&\textbf{Hàm ý}\\\midrule
+Trung vị giá / trung bình giá&489 / 785,17 triệu&Phân bố lệch phải, nhạy với xe đắt.\\
+Tuổi xe trung vị / lớn nhất&6 / 44 năm&Các đời xe xa nhau có thể khác cấu hình.\\
+Kilomet thiếu&5.176 (13,13\%)&Cần điền Train median và giữ cờ thiếu.\\
+Dung tích để trống&21.304&Trong đó 1.604 xe điện không áp dụng; 19.700 thiếu ở xe còn lại.\\\bottomrule
+\end{tabularx}
+\note{Các tỷ lệ và biểu đồ ở trang này dùng toàn bộ dataset để mô tả dữ liệu; không sử dụng thống kê toàn bộ để fit tiền xử lý.}
+
+\psection{5. Chia tập và kiểm soát rò rỉ dữ liệu}
+\sub{5.1. Phân vai thực nghiệm hiện tại}
+\begin{tabularx}{\linewidth}{@{}Y r r Y@{}}
+\toprule\textbf{Tập}&\textbf{Số mẫu}&\textbf{Tỷ lệ}&\textbf{Mục đích}\\\midrule
+Train&32.564&82,58\%&Học preprocessing và tham số model.\\
+Validation&4.496&11,40\%&Chọn thuật toán và siêu tham số.\\
+Test hồi cứu&2.371&6,01\%&Dành riêng; chưa chấm trong tối ưu mới.\\\bottomrule
+\end{tabularx}
+Split được định danh bằng \sid. Tỷ lệ trên được kế thừa sau quá trình giữ Train và tổ chức lại dữ liệu Validation lịch sử; \textbf{không phải một phép chia 70/15/15 mới}. Tỷ lệ 70/15/15, seed 42 là mặc định của công cụ chia tập ở giai đoạn đầu.
+
+\sub{5.2. Bảo vệ nhóm và lịch sử sử dụng}
+Các nhóm được giữ cùng một tập; danh sách ID và vai trò được lưu. Usage ledger giúp chặn nhóm Test lịch sử đi vào huấn luyện. Các ứng viên nghi cùng xe cần được xem xét hoặc cách ly theo chính sách, tránh cùng xe xuất hiện hai bên dù khác ID. Tuy nhiên, nhận dạng trùng xe chưa đầy đủ và không thể được bảo đảm chỉ bằng \texttt{source/listing\_id}.
+
+\sub{5.3. Lịch sử ảnh hưởng đến tính độc lập}
+\begin{itemize}
+\item Validation hiện tại đã được dùng lặp lại để thử k, độ sâu, số cây, điều chuẩn và biến đổi mục tiêu. Kết quả chọn tốt nhất có thể lạc quan.
+\item 2.371 mẫu Test hồi cứu được hình thành từ dữ liệu Validation lịch sử đã có ảnh hưởng tới phát triển. Dù không nằm trong fit hiện tại, chúng không phải Test độc lập hoàn toàn.
+\item Các Test lịch sử khác đã được xem. Không chuyển kết quả từ model/dataset cũ sang gán cho Forest tốt nhất mới.
+\item Bộ ứng viên dự phòng chưa chấm không được tự gọi là Test độc lập nếu chưa có chính sách chốt trước và kiểm tra chồng nhóm.
+\end{itemize}
+\callout{Quy trình đánh giá tiếp theo: chốt cấu hình và chính sách trước khi thu thập dữ liệu mới; loại nhóm từng thấy, fit theo phần dữ liệu được phép rồi đánh giá Test mới một lần.}
+\source{data/partitions/group-3a65f6f44dbb8282-retrospective-v3/manifest.json; car_price_ml/usage.py}
+
+\psection{6. Tiền xử lý và tạo đặc trưng}
+\sub{6.1. Đặc trưng số}
+Pipeline dùng năm đặc trưng số: tuổi xe, kilomet, kilomet/năm, dung tích động cơ và số chỗ. Tuổi được tính theo năm lịch:
+\[
+\operatorname{age}=\operatorname{year}(t_{\text{UTC+7}})-\operatorname{year}_{\text{sản xuất}}.
+\]
+Đây không phải tuổi chính xác đến ngày. Nếu kilomet có và tuổi dương thì $\operatorname{km/year}=\operatorname{km}/\operatorname{age}$; với tuổi 0, kilomet/năm được để thiếu để tránh chia cho 0.
+
+Với mỗi cột số $j$, học trung vị $m_j$ từ Train. Dùng $\widetilde x_{ij}=m_j$ nếu thiếu, ngược lại giữ $x_{ij}$, đồng thời thêm cờ $q_{ij}=1$ khi đầu vào thiếu. Sau đó:
+\[
+z_{ij}=\frac{\widetilde x_{ij}-\mu_j}{\sigma_j},\qquad
+\mu_j,\sigma_j\text{ chỉ tính trên Train đã điền thiếu.}
+\]
+Độ lệch chuẩn dùng \texttt{ddof=0}; cột có độ lệch chuẩn bằng 0 dùng mẫu số 1. Cột không có giá trị quan sát nào dùng fallback 0. Với model KNN hiện lưu, trung vị kilomet Train là \textbf{62.000 km}; đây là giá trị điền thống kê, không phải kilomet thật của xe thiếu dữ liệu.
+
+\sub{6.2. Đặc trưng phân loại}
+Mười trường phân loại gồm hãng, dòng, phiên bản, nhiên liệu, hộp số, thân xe, xuất xứ, khu vực, loại người bán và trạng thái dung tích. One-hot có ba trạng thái riêng: \texttt{MISSING} cho thiếu, \texttt{OTHER} cho giá trị đã gặp nhưng dưới 50 mẫu Train trong các thực nghiệm này, và \texttt{UNKNOWN} cho danh mục chưa gặp khi fit. Xe điện có trạng thái dung tích \texttt{not\_applicable}.
+
+\sub{6.3. Kích thước và chống rò rỉ}
+Ở thực nghiệm hiện tại, preprocessing tạo \textbf{359 cột đặc trưng}. Số cột phụ thuộc từ vựng Train, không cố định cho mọi dataset. Giá, ID, URL, ảnh và nội dung mô tả không được đưa trực tiếp vào ma trận học. Mô tả chỉ có thể cung cấp thông tin phục vụ quy tắc làm sạch có truy vết.
+
+Trong cross-validation, mỗi fold học median, scaler và vocabulary riêng từ phần Train của fold. Sau khi tải model, phải dùng trạng thái preprocessing đã lưu; không fit lại bằng xe đang dự đoán hoặc toàn tập đánh giá.
+\source{car_price_ml/preprocessing.py; feature_policy_20261211.py}
+
+\psection{7. Baseline và thước đo đánh giá}
+\sub{7.1. Hai baseline trung vị}
+Baseline toàn cục trả cùng một giá trị cho mọi xe:
+\[
+\widehat y=\operatorname{median}\{y_i:i\in\text{Train}\}.
+\]
+Baseline nhóm dùng trung vị giá theo cặp (hãng, dòng xe) khi có ít nhất 20 mẫu Train; nếu không đủ, fallback sang hãng có ít nhất 20 mẫu, rồi trung vị toàn Train. Các baseline là mốc so sánh để xác định mô hình phức tạp có cải thiện so với một quy tắc đơn giản hay không.
+
+\sub{7.2. Các chỉ số}
+Với $n$ mẫu đánh giá, giá thật $y_i$, giá dự đoán $\widehat y_i$ và $\overline y$ là giá trung bình của chính tập đánh giá:
+\begin{align*}
+\operatorname{MAE}&=\frac1n\sum_{i=1}^n|y_i-\widehat y_i|,\\
+\operatorname{RMSE}&=\sqrt{\frac1n\sum_{i=1}^n(y_i-\widehat y_i)^2},\\
+R^2&=1-\frac{\sum_i(y_i-\widehat y_i)^2}{\sum_i(y_i-\overline y)^2}.
+\end{align*}
+\begin{itemize}
+\item \textbf{MAE là tiêu chí chính}: dễ diễn giải thành mức sai lệch tiền trung bình; ít nhạy với sai số cực lớn hơn RMSE.
+\item \textbf{RMSE}: phạt mạnh các trường hợp dự đoán lệch rất lớn, hữu ích để nhận ra rủi ro ở xe đắt hoặc nhãn bất thường.
+\item \textbf{R²}: so phần dư bình phương với dự đoán trung bình của tập đánh giá. Có thể âm; không phải tỷ lệ phần trăm dự đoán đúng.
+\end{itemize}
+Metric được tính trên giá VND gốc; bảng trình bày MAE/RMSE theo triệu VND. R² không xác định khi mẫu quá ít hoặc nhãn hằng. Các dự đoán tuyến tính không dương được giữ trong metric, không tự kẹp về 0 để làm đẹp kết quả.
+
+\sub{7.3. Chỉ số chẩn đoán bổ sung}
+Median sai số tuyệt đối mô tả trường hợp điển hình; P90 cho biết mức mà 90\% sai số tuyệt đối không vượt quá. Tỷ lệ trong $\pm20\%$ giá rao được tính bằng $\#\{|y_i-\widehat y_i|\leq0{,}2y_i\}/n$. Đây là tiêu chí dung sai cụ thể, không được gọi thay thế là accuracy của hồi quy.
+\source{car_price_ml/models/baseline/model.py; evaluation.py}
+
+\psection{8. Hồi quy tuyến tính đa biến và Ridge}
+\sub{8.1. Mô hình và hàm mất mát}
+Sau tiền xử lý, mỗi xe có vector $x_i\in\mathbb R^p$. Mô hình tuyến tính đa biến có dạng $\widehat y_i=x_i^\top w+b$. Hai biến thể khác nhau bởi hệ số điều chuẩn $\lambda$:
+\[
+J(w,b)=\frac1n\|Xw+b\mathbf1-y\|_2^2+\lambda\|w\|_2^2.
+\]
+Không Ridge dùng $\lambda=0$; Ridge dùng $\lambda>0$ để giảm độ lớn trọng số [4]. Intercept $b$ không bị phạt. Hàm mục tiêu trong code không có hệ số $1/2$, do đó gradient chứa hệ số 2.
+
+\sub{8.2. Batch Gradient Descent tự cài}
+Đặt $e=Xw+b\mathbf1-y$, gradient là:
+\[
+\nabla_wJ=\frac2nX^\top e+2\lambda w,\qquad
+\frac{\partial J}{\partial b}=\frac2n\sum_i e_i.
+\]
+Mỗi vòng cập nhật toàn bộ Train:
+\[
+w\leftarrow w-\eta\nabla_wJ,\qquad
+b\leftarrow b-\eta\frac{\partial J}{\partial b}.
+\]
+Ở các thực nghiệm được báo cáo, $\eta=0{,}03$ và điều kiện hội tụ là chuẩn Euclid của cả gradient trọng số và intercept không vượt $10^{-6}$. Huấn luyện giá gốc dùng $y_{\rm triệu}=y_{\rm VND}/10^6$ để hạn chế độ lớn số học. Code khởi tạo bằng cách tách trung bình nhãn rồi cộng lại intercept khi lưu.
+
+\sub{8.3. Điều chuẩn có ý nghĩa gì?}
+One-hot hãng, dòng, phiên bản và các thuộc tính liên quan có thể tạo cột tương quan hoặc thiếu hạng. Ridge làm nghiệm ổn định hơn, đổi lại có thể tăng bias. Giá trị $\lambda$ phù hợp phụ thuộc scale đặc trưng, cách viết objective và dữ liệu; không thể kết luận Ridge luôn tốt hơn hoặc kém hơn chỉ từ một cấu hình.
+
+\sub{8.4. Giới hạn}
+Quan hệ tuyến tính cộng có thể không mô tả đủ tương tác hãng--dòng--tuổi xe và mức giảm giá khác nhau giữa các phân khúc. Với mục tiêu giá gốc, một số dự đoán không dương và sai số còn cao dù thuật toán đã hội tụ; hội tụ tối ưu hóa không đồng nghĩa dự đoán tốt.
+\source{car_price_ml/models/linear/model.py; models/linear/ordinary/; models/linear/ridge/}
+
+\psection{9. Biến đổi log giá và kiểm tra hội tụ}
+\sub{9.1. Học trên log giá}
+Vì giá có đuôi dài, thử biến đổi nhãn:
+\[
+u_i=\log(y_{i,\rm VND}/10^6),\qquad
+\widehat y_{i,\rm VND}=10^6\exp(x_i^\top w+b).
+\]
+Học bình phương sai số trên log giảm ảnh hưởng tương đối của những giá rất lớn và bảo đảm dự đoán dương sau phép exp. Cách này thay đổi hàm mục tiêu; nghịch biến đổi trực tiếp không có hiệu chỉnh bias để ước lượng kỳ vọng giá. Mọi metric trong báo cáo vẫn tính trên VND sau nghịch biến đổi.
+
+\sub{9.2. Tính nhiều bước GD tương đương}
+Objective tuyến tính là hàm bậc hai. Với vector tham số gộp $\theta$ và Hessian $H=Q\Lambda Q^\top$, nhiều cập nhật GD có thể được tính trong cơ sở riêng nhờ thừa số $(1-\eta\lambda_j)^k$. Nhóm tự cài tăng tốc này bằng \texttt{numpy.linalg.eigh}, rồi tính lại gradient đầy đủ trên Train để xác nhận điều kiện dừng.
+
+\callout{Các số hàng triệu bước dưới đây là \textbf{số cập nhật GD tương đương}, không phải đã thực thi từng vòng lặp. Đây là tăng tốc giải bài toán bậc hai, không phải bằng chứng model tổng quát tốt hơn.}
+
+\begin{tabularx}{\linewidth}{@{}Y r r@{}}
+\toprule\textbf{Cấu hình hội tụ}&\textbf{MAE Val}&\textbf{Chuẩn gradient cuối}\\\midrule
+Giá gốc, không Ridge&263,537&$2{,}353\times10^{-10}$\\
+Giá gốc, Ridge 0,01&330,342&$6{,}055\times10^{-7}$\\
+Log giá, không Ridge&154,283&$9{,}037\times10^{-7}$\\
+Log giá, Ridge $10^{-5}$&154,354&$5{,}851\times10^{-7}$\\\bottomrule
+\end{tabularx}
+\note{MAE: triệu VND. Log không Ridge và Ridge $10^{-5}$ đạt ngưỡng sau 1.048.576 cập nhật tương đương từ khởi tạo. Giá gốc không Ridge đã chạy 10.000 vòng thật trước khi tiếp tục thêm 4.194.304 cập nhật tương đương.}
+
+\sub{9.3. Trạng thái sử dụng}
+Hai model giá gốc đã có bundle CLI; biến thể log là thực nghiệm riêng, chưa tích hợp đầy đủ vào lệnh \texttt{predict}. Cần nối phép log/exp và kiểm tra save--load trước khi chọn làm model triển khai.
+\source{reports/linear_convergence_20261213/summary.json; reports/log_linear_converged_20261213/summary.json}
+
+\psection{10. Cây quyết định hồi quy CART}
+\sub{10.1. Tiêu chuẩn chọn phép chia}
+CART có thể giải cả phân loại và hồi quy [1]; dự án dùng \textbf{cây hồi quy}. Với tập mẫu ở nút $S$, giá trung bình là $\overline y_S$ và tổng sai số bình phương:
+\[
+\operatorname{SSE}(S)=\sum_{i\in S}(y_i-\overline y_S)^2.
+\]
+Thử đặc trưng $j$ và ngưỡng $t$ để tạo $S_L=\{i:x_{ij}\leq t\}$, $S_R=S\setminus S_L$. Chọn:
+\[
+(j^*,t^*)=\arg\min_{j,t}\left[\operatorname{SSE}(S_L)+\operatorname{SSE}(S_R)\right].
+\]
+Tại lá, dự đoán là trung bình giá Train trong lá. Vì vậy, nhiều xe đi tới cùng một lá sẽ nhận cùng giá dù kilomet hoặc năm được chỉnh nhưng chưa vượt điều kiện tách nút.
+
+\sub{10.2. Cài đặt và điều kiện dừng}
+Code sắp xếp ổn định từng cột, xét ngưỡng giữa hai giá trị khác nhau, dùng tổng tích lũy để tính SSE nhanh và center nhãn theo trung bình nút để giảm mất chính xác số học. Cây dừng khi đạt độ sâu tối đa, thiếu mẫu tách, không đủ mẫu ở lá con, nhãn đồng nhất hoặc mức cải thiện quá nhỏ.
+
+Trong dự án, ngưỡng cải thiện được định nghĩa:
+\[
+\Delta(S)=\frac{\operatorname{SSE}(S)-\operatorname{SSE}(S_L)-\operatorname{SSE}(S_R)}{|S|}.
+\]
+Vì nhãn huấn luyện là triệu VND, \texttt{min\_impurity\_decrease=100} có đơn vị $(\text{triệu VND})^2$. Đây là cải thiện trung bình tại nút, không nhân thêm tỷ lệ số mẫu nút so với toàn bộ Train.
+
+\sub{10.3. Kết quả và kiểm soát độ phức tạp}
+Cấu hình tốt nhất đã lưu: \texttt{max\_depth=55}, \texttt{min\_samples\_leaf=2}, \texttt{min\_samples\_split=2}, \texttt{max\_features=None}, ngưỡng cải thiện 100 và seed 42. MAE Validation 107,381 triệu VND. Lượt quét cây xác định được dùng cắt cây theo độ sâu; phương pháp được ghi trong artifact và có cấu hình đối chiếu fit độc lập. Không áp dụng suy luận tương đương này tùy ý cho rừng có chọn feature ngẫu nhiên.
+\source{car_price_ml/models/tree/model.py; reports/tree_gain100_depth_1_100_20261213/summary.json}
+
+\psection{11. Rừng ngẫu nhiên hồi quy}
+\sub{11.1. Bootstrap và ngẫu nhiên đặc trưng}
+Random Forest kết hợp nhiều cây CART hồi quy [2]. Mỗi cây lấy một bootstrap gồm $n$ hàng Train có hoàn lại. Tại mỗi nút, cây chỉ xét một tập đặc trưng ngẫu nhiên để giảm sự giống nhau giữa các cây. Dự đoán cuối:
+\[
+\widehat y(x)=\frac1T\sum_{t=1}^{T}h_t(x).
+\]
+Code sử dụng seed kiểm soát bootstrap và lựa chọn ngẫu nhiên. Với $p=359$ và \texttt{max\_features=0.5}, số đặc trưng được xét tại mỗi nút là $\lfloor0{,}5p\rfloor=179$; không chọn một nửa mẫu đầu vào.
+
+\sub{11.2. Cấu hình tốt nhất đã quan sát}
+\begin{tabularx}{\linewidth}{@{}Y Y@{}}
+\toprule\textbf{Tham số}&\textbf{Giá trị}\\\midrule
+\texttt{n\_estimators}&51 cây\\
+\texttt{max\_depth}&60, là trần độ sâu mỗi cây\\
+\texttt{max\_features}&0,5\\
+\texttt{min\_samples\_leaf / min\_samples\_split}&2 / 2\\
+\texttt{min\_impurity\_decrease / seed}&0 / 42\\\bottomrule
+\end{tabularx}
+Kết quả Validation: MAE 93,414 triệu, RMSE 751,159 triệu, R² 0,7073. Không phải mọi cây đều đạt độ sâu 60; nhiều nhánh có thể dừng sớm vì các điều kiện khác.
+
+\sub{11.3. Tối ưu thời gian quét}
+Mỗi độ sâu fit tối đa 100 cây, rồi lấy các tiền tố 1--100 cây để đánh giá mọi số cây mà không fit lại từng rừng. Một cây nguồn chỉ được tái sử dụng chính xác khi độ sâu thực tế nhỏ hơn trần mới; các cây còn lại được fit lại với cùng bootstrap và seed. Không cắt tùy tiện rừng sâu rồi coi là rừng fit độc lập ở mọi độ sâu.
+
+Đã có 46 độ sâu hoàn chỉnh, tương ứng 4.600 tổ hợp số cây--độ sâu. Depth 55 còn một phần; các depth chưa hoàn tất không được coi là đã thử đủ. Cấu hình 51/60 mới lưu kết quả và dự đoán từng cây, \textbf{chưa có full bundle CLI} để triển khai ngay.
+\source{car_price_ml/models/forest/model.py; scripts/sweep_forest_exact_depths_20261213.py}
+
+\psection{12. KNN hồi quy}
+\sub{12.1. Tìm những xe gần nhất}
+KNN lưu ma trận Train sau tiền xử lý và giá tương ứng. Với xe mới $x$, tính khoảng cách Euclid tới mỗi xe Train:
+\[
+d(x,x_i)=\sqrt{\sum_{j=1}^{p}(x_j-x_{ij})^2}.
+\]
+Lấy tập $N_k(x)$ gồm $k$ xe gần nhất. Biến thể trung bình đều dự đoán $\widehat y=\frac1k\sum_{i\in N_k}y_i$. Biến thể trọng số dùng:
+\[
+\widehat y=\frac{\sum_{i\in N_k}a_i y_i}{\sum_{i\in N_k}a_i},\qquad a_i=\frac1{d_i}\quad\text{hoặc}\quad\frac1{d_i^2}.
+\]
+Nếu có mẫu cách 0 trong các lân cận đã chọn, chỉ lấy trung bình giá của các mẫu cách 0, tránh chia cho 0. Các trường hợp đồng khoảng cách được xử lý theo thứ tự hàng Train để tái lập.
+
+\sub{12.2. Chuẩn hóa và ý nghĩa của khoảng cách}
+Kilomet và số chỗ có đơn vị rất khác nhau nên cần chuẩn hóa. One-hot cho phép tính khoảng cách trên biến phân loại, nhưng nhiều cột phân loại và tương quan hãng--dòng--phiên bản có thể làm sai ý nghĩa tương đồng. Khoảng cách nhỏ trong ma trận không bảo đảm hai xe tương đương về tình trạng thực tế.
+
+\sub{12.3. Lựa chọn k và weighting}
+Quét trung bình đều $k=1,2,\ldots,100$ cho kết quả tốt nhất theo MAE ở $k=2$: 118,369 triệu VND. Khi thử $k=1,\ldots,20$ với trọng số $1/d$ và $1/d^2$, cấu hình tốt nhất là \textbf{$k=5$, trọng số $1/d$}: MAE 110,120 triệu, RMSE 706,055 triệu và R² 0,7414. Vì weighting thay đổi, hai giá trị $k$ không mâu thuẫn nhau.
+
+\sub{12.4. Chi phí và trạng thái triển khai}
+KNN gần như không tối ưu tham số ở bước fit nhưng phải giữ Train. Dự đoán exact có chi phí xấp xỉ $O(n_{\rm query}n_{\rm train}p)$; code chia batch truy vấn 32 hàng để giới hạn RAM tạm. KNN trọng số đã được lưu thành model CLI ở run \texttt{20261212T182027\_70d68c46}. Nguyên lý lân cận gần có nguồn gốc từ các nghiên cứu nearest neighbor [3]; kết quả lý thuyết phân loại không được dùng để khẳng định sai số hồi quy của dự án.
+\source{car_price_ml/models/knn/model.py; reports/knn_weighted_20261213/summary.json}
+
+\psection{13. Thiết kế thực nghiệm}
+\sub{13.1. Điều kiện so sánh}
+Các kết quả chính dùng cùng dataset \ds, split \sid, 32.564 Train và 4.496 Validation. Preprocessing có 359 cột, được học trên Train. Không fit preprocessing lại bằng Validation; không chấm 2.371 Test hồi cứu trong các lượt tối ưu mới.
+
+\begin{tabularx}{\linewidth}{@{}p{31mm}Y@{}}
+\toprule\textbf{Họ mô hình}&\textbf{Các hướng đã thử và phạm vi liên quan}\\\midrule
+Baseline&Trung vị toàn cục; trung vị theo hãng/dòng, tối thiểu 20 mẫu và fallback.\\
+Linear/Ridge&Giá gốc và log giá; learning rate; Ridge; tiếp tục đến ngưỡng gradient $10^{-6}$. Lượt log hội tụ thử $\lambda\in\{0,10^{-5},10^{-4},10^{-3},10^{-2}\}$.\\
+Decision Tree&Độ sâu 1--100 trong các lượt quét; số mẫu lá; ngưỡng cải thiện. Báo cáo chọn cây gain 100 ở depth 55.\\
+Random Forest&46 mức sâu hoàn chỉnh: 49 và 56--100; ở mỗi mức có 1--100 cây. Những cấu hình khác về feature fraction/leaf có báo cáo riêng.\\
+KNN&Trung bình đều k=1--100; weighting $1/d$, $1/d^2$ với k=1--20.\\\bottomrule
+\end{tabularx}
+
+\sub{13.2. Quy tắc lựa chọn}
+Chọn cấu hình có MAE Validation thấp nhất trong những cấu hình đã chạy. RMSE và R² được giữ để nhận ra các đánh đổi. Không dùng tiêu chí số vòng hội tụ để xếp hạng cây hoặc KNN: các mô hình này không tối ưu bằng gradient như Linear Regression.
+
+\sub{13.3. Tái lập và kiểm tra triển khai}
+Artifact lưu dataset fingerprint, split ID, source hash, seed, cấu hình, preprocessing, model hoặc dự đoán và metric. Khi dựng báo cáo, các dự đoán Forest 51/60 và KNN trọng số được đối chiếu với kết quả đã lưu; không fit lại. Cài đặt có các kiểm thử gradient, metric tính tay, nhóm không chồng, preprocessing Train-only, split cây và save--load. Mốc 107 test pass trong checkpoint là lịch sử; không được coi là số test vừa chạy lại cho toàn bộ phiên bản hiện tại.
+
+\source{reports/final/report_evidence.json; reports/final/evidence_results.json; tests/}
+
+\psection{14. Kết quả so sánh mô hình}
+\begin{tabularx}{\linewidth}{@{}Y r r r@{}}
+\toprule\textbf{Mô hình}&\textbf{MAE}&\textbf{RMSE}&\textbf{R²}\\\midrule
+Trung vị toàn cục&499,723&1.424,476&$-0,0525$\\
+Trung vị nhóm&263,319&1.132,201&0,3351\\
+Linear giá gốc, không Ridge&263,537&1.055,968&0,4216\\
+Ridge giá gốc, $\lambda=0,01$&330,342&1.091,549&0,3820\\
+Linear log, không Ridge&154,283&1.034,590&0,4448\\
+Ridge log, $\lambda=10^{-5}$&154,354&1.034,655&0,4447\\
+KNN trọng số, k=5&110,120&\textbf{706,055}&\textbf{0,7414}\\
+Decision Tree, depth 55&107,381&798,398&0,6694\\
+\textbf{Random Forest, 51 cây/depth 60}&\textbf{93,414}&751,159&0,7073\\\bottomrule
+\end{tabularx}
+\note{Cùng 4.496 Validation; MAE/RMSE: triệu VND. Đậm biểu thị tốt nhất trong các dòng được trình bày theo từng metric. Không phải bảng kết quả Test độc lập.}
+
+\includegraphics[width=\linewidth]{figures/model_mae.pdf}
+\note{Hình 3. So sánh MAE của các cấu hình chọn theo MAE và baseline nhóm. Hai mô hình tuyến tính log là biến thể thử nghiệm.}
+
+\sub{14.1. Diễn giải}
+Forest giảm MAE khoảng \textbf{64,52\%} so với baseline nhóm trên cùng Validation. KNN có RMSE thấp hơn Forest dù MAE cao hơn; do đó lựa chọn phụ thuộc mức ưu tiên sai lệch trung bình hay sai lệch rất lớn. Bảng này chọn một cấu hình mỗi họ theo MAE, không khẳng định KNN k=5 có RMSE nhỏ nhất trong mọi cấu hình KNN: k=1 trung bình đều từng đạt RMSE 653,633 triệu.
+
+\sub{14.2. Ý nghĩa thực tế}
+MAE 93,414 triệu là trung bình trên phân bố hiện có, không phải cam kết mỗi xe lệch không quá 93 triệu. Tập có giá đuôi dài và một số nhãn cần audit, nên phải xem thêm sai số theo phân khúc và dữ liệu ngoài mẫu phát triển.
+
+\psection{15. Kết quả tối ưu siêu tham số}
+\includegraphics[width=\linewidth]{figures/forest_sweep.pdf}
+\note{Hình 4. MAE Forest theo số cây và theo trần độ sâu. Mỗi điểm sâu ở hình phải là kết quả thấp nhất trong 1--100 cây tại độ sâu đó.}
+
+\sub{15.1. Random Forest}
+Trong 4.600 tổ hợp đã hoàn tất, 51 cây/depth 60 cho MAE nhỏ nhất. Tăng độ sâu hoặc số cây không làm sai số giảm đều. Depth 56 tốt nhất tại 87 cây, MAE 95,450; depth 62 tốt nhất tại 51 cây, MAE 93,727; depth 100 tốt nhất tại 98 cây, MAE 93,926 triệu. Các độ sâu 1--48 và 50--55 chưa hoàn tất đủ nên không tuyên bố tối ưu trên toàn dải 1--100.
+
+Cấu hình 49 cây/depth 60 có MAE 93,414535 triệu, chỉ cao hơn cấu hình 51 cây khoảng \textbf{198 đồng}. Khoảng cách này nhỏ hơn rất nhiều mức sai số của bài toán và chưa chứng minh khác biệt có ý nghĩa trên dữ liệu mới. Việc chọn 51 cây hiện là lựa chọn theo điểm số quan sát, chưa phải kết luận thống kê.
+
+\sub{15.2. Cây và KNN}
+Decision Tree gain 100 chọn depth 55, leaf 2; cây nguồn đầy đủ có độ sâu thực tế 70. Trần lớn hơn chưa chắc có thêm tách nút hữu ích. Với KNN, k nhỏ giữ tính cục bộ nhưng nhạy với xe bất thường; k lớn có thể trộn các phân khúc và kéo dự đoán về giá trung bình. Dữ liệu hiện tại cho thấy k=2 tốt nhất với trung bình đều, k=5 tốt nhất khi dùng trọng số khoảng cách.
+
+\includegraphics[width=\linewidth]{figures/knn_linear_tuning.pdf}
+\note{Hình 5. KNN thay đổi theo k/weighting; Linear log giảm chuẩn gradient theo số bước tương đương. Hội tụ số học và lựa chọn siêu tham số là hai vấn đề khác nhau.}
+
+\psection{16. Phân tích sai số trên Validation}
+\includegraphics[width=\linewidth]{figures/error_analysis.pdf}
+\note{Hình 6. Phân tích từ các dự đoán đã lưu của Forest 51/60 và KNN trọng số k=5; không fit thêm và không chấm Test. Đường đứt là dự đoán bằng giá quan sát.}
+
+\begin{tabularx}{\linewidth}{@{}Y r r r@{}}
+\toprule\textbf{Nhóm giá quan sát}&\textbf{n}&\textbf{MAE Forest}&\textbf{MAE KNN}\\\midrule
+Dưới 500 triệu&2.234&38,112&48,374\\
+500 triệu đến dưới 1 tỷ&1.426&\BandMiddleForest{}&\BandMiddleKNN{}\\
+Từ 1 tỷ trở lên&836&\BandHighForest{}&\BandHighKNN{}\\\bottomrule
+\end{tabularx}
+\note{Đơn vị: triệu VND. Phân nhóm theo nhãn thật chỉ phục vụ chẩn đoán; không được dùng để định tuyến model khi chưa biết giá xe mới.}
+
+\sub{16.1. Sai số điển hình và phần đuôi}
+Forest có median sai số tuyệt đối \textbf{31,130 triệu}, P90 \textbf{176,899 triệu}; khoảng \textbf{84,81\%} mẫu nằm trong $\pm20\%$ giá rao. KNN tương ứng 38,788 triệu, 208,304 triệu và 79,96\%. RMSE lớn hơn MAE nhiều cho thấy có một số sai số lớn; xe đắt và nhãn bất thường cần audit riêng, không tự loại chỉ vì model dự đoán kém.
+
+\sub{16.2. Dữ liệu thiếu và khả năng tổng quát}
+Validation có 462 mẫu thiếu kilomet và 4.034 mẫu có kilomet. MAE Forest ở hai nhóm là \MissingForest{} và \ObservedForest{} triệu; đây là khác biệt quan sát, không đủ chứng minh thiếu kilomet là nguyên nhân trực tiếp. Cần kiểm tra thêm phân bố hãng, giá và đời xe. Các danh mục hiếm hoặc chưa gặp cũng có thể làm giảm chất lượng.
+
+\source{reports/final/report_evidence.json; reports/knn_weighted_20261213/validation_predictions.csv}
+
+\psection{17. Kiến trúc phần mềm và cách tái lập}
+\begin{tabularx}{\linewidth}{@{}p{36mm}Y@{}}
+\toprule\textbf{Thành phần}&\textbf{Nhiệm vụ}\\\midrule
+\texttt{car\_crawler/}&Spider/parser; HTTP, scheduler, retry và checkpoint.\\
+\texttt{car\_price\_ml/}&Dữ liệu, cleaning policy, preprocessing, split, train/evaluate/predict và ledger.\\
+\texttt{models/}&Các thư mục baseline, linear/ordinary, linear/ridge, tree, forest, knn.\\
+\texttt{data/}&Raw, dữ liệu dẫn xuất, split, quality, nguồn tham chiếu.\\
+\texttt{experiments/}&Manifest, split, config, dự đoán và kết quả từng run.\\
+\texttt{saved\_models/}&Bundle model, preprocessing và chính sách đầu vào.\\
+\texttt{reports/; notebooks/}&Bảng kết quả, hình, báo cáo và notebook chia sẻ.\\\bottomrule
+\end{tabularx}
+
+\sub{17.1. Khôi phục môi trường và dự đoán}
+Nhánh \texttt{full-project-data-20261213} chứa source, dữ liệu và artifact; sáu file lớn sử dụng Git LFS. Máy nhận cần quyền repository và Git LFS để tải đầy đủ. Python 3.11 và các phiên bản khóa trong \texttt{requirements-ml.lock.txt} phục vụ tái lập. Ví dụ PowerShell, chạy từ thư mục gốc đã tải đầy đủ:
+\begin{lstlisting}
+python -m venv .venv
+& '.\.venv\Scripts\python.exe' -m pip install -r requirements-ml.lock.txt
+& '.\.venv\Scripts\python.exe' -m car_price_ml predict --run-id 20261212T182027_70d68c46 --input examples/predict_car.json
+\end{lstlisting}
+Đầu vào JSON khai báo tình trạng, thông số xe và \texttt{valuation\_time}; kilomet thiếu dùng \texttt{null}, khác 0. JSON không có chú thích \texttt{//}. Lệnh trên dùng KNN trọng số đã lưu; không tự thay sang winner Forest chưa được đóng bundle.
+
+\sub{17.2. Tái tạo hình trong báo cáo}
+\begin{lstlisting}
+& '.\.venv\Scripts\python.exe' reports/final/build_assets.py
+\end{lstlisting}
+Script chỉ đọc dữ liệu và dự đoán Validation đã lưu, đối chiếu metric và dựng hình. File \texttt{report\_evidence.json} ghi nguồn/hash. Không cần huấn luyện lại hàng nghìn cấu hình để xem các kết quả báo cáo.
+
+\sub{17.3. Notebook Colab}
+Liên kết mã nguồn nhóm nằm trên trang bìa và trang 21. Notebook là snapshot chia sẻ, không tự đồng bộ với thay đổi local/Git; chưa xác minh nội dung Drive hiện khớp nhánh kết quả mới. Cần cấp quyền xem cho giảng viên và kiểm tra runtime chứa đúng dữ liệu/model cần demo. Việc mở link không đồng nghĩa mọi artifact lớn đã được nhúng sẵn.
+
+\psection{18. Giới hạn, kết luận và hướng phát triển}
+\sub{18.1. Kết quả đã đạt}
+Nhóm đã xây dựng quy trình từ thu thập tin đăng, chuẩn hóa, quản lý dữ liệu có phiên bản, chia tập và tiền xử lý đến huấn luyện, đánh giá và dự đoán. Các thuật toán chính được tự cài bằng Python/NumPy. Quy mô dữ liệu tăng từ prototype Bonbanh nhỏ trong báo cáo tiến độ lên 39.431 tin đa nguồn, trong khi bài toán vẫn nhất quán là hồi quy giá rao bán xe cũ 4--9 chỗ.
+
+Trên cùng Validation, Forest 51 cây/depth 60 có MAE thấp nhất trong cấu hình đã thử; KNN trọng số là lựa chọn có RMSE thấp hơn cấu hình Forest đó và đã có bundle sử dụng. Linear log cải thiện rõ so với Linear giá gốc trong các thử nghiệm hiện tại, nhưng còn cần hoàn thiện luồng dự đoán.
+
+\sub{18.2. Các giới hạn chưa giải quyết}
+\begin{enumerate}
+\item \textbf{Đánh giá:} Validation đã được dùng nhiều lần; Test hồi cứu có lịch sử development exposure. Chưa có điểm Test độc lập cho Forest tốt nhất mới.
+\item \textbf{Nhãn và thông tin xe:} giá rao khác giá giao dịch; thiếu thông tin tình trạng thực tế. Kilomet/dung tích suy luận hoặc điền thiếu không thay thế xác minh xe.
+\item \textbf{Dữ liệu và ngoại lệ:} thiếu phiên bản, người bán, dung tích còn nhiều; một số kilomet cực cao chỉ được gắn cờ và vẫn có thể tác động scaler/model. Các alias/đăng lại chéo nguồn chưa được xử lý hoàn toàn.
+\item \textbf{Độ phủ và thời gian:} thu thập trong khoảng ngắn, phân bố nguồn/hãng/khu vực không đồng đều. Chưa chứng minh dự báo được thay đổi thị trường dài hạn.
+\item \textbf{Bàn giao:} winner Forest chưa có bundle CLI; notebook Drive chưa được xác minh đồng bộ. Một số README/report cũ là snapshot lịch sử, cần đọc đúng artifact phiên bản.
+\end{enumerate}
+
+\sub{18.3. Các bước ưu tiên}
+Trước hết audit các kilomet cực lớn, giá bất thường và ứng viên trùng bằng chứng nguồn; chốt chính sách xử lý trước lần train tiếp theo. Sau đó thu thập Test mới với cutoff thời gian và nhóm chưa thấy, đóng cấu hình trước đánh giá. Hoàn thiện bundle Forest và log-linear, kiểm tra save--load, đồng bộ notebook dùng chung. Khi có lịch sử đủ dài, bổ sung đánh giá theo thời gian, sai số theo phân khúc và độ bất định dự đoán.
+
+\callout{Kết quả hiện tại phục vụ nghiên cứu, so sánh thuật toán và demo pipeline. Một giá dự đoán cần được xem cùng chất lượng đầu vào, nhóm xe và sai số đã quan sát; chưa phải định giá giao dịch được xác nhận.}
+
+\psection{Tài liệu tham khảo và liên kết kết quả}
+\sub{Tài liệu tham khảo}
+{\small
+[1] L. Breiman, J. H. Friedman, R. A. Olshen và C. J. Stone (1984). \textit{Classification and Regression Trees}. Chapman \& Hall/CRC. \href{https://api.pageplace.de/preview/DT0400.9781351460491_A31471984/preview-9781351460491_A31471984.pdf}{Bản xem trước của nhà xuất bản}.
+
+[2] L. Breiman (2001). ``Random Forests.'' \textit{Machine Learning}, 45, 5--32. DOI: \href{https://doi.org/10.1023/A:1010933404324}{10.1023/A:1010933404324}. \href{https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf}{Bản PDF tác giả}.
+
+[3] T. M. Cover và P. E. Hart (1967). ``Nearest Neighbor Pattern Classification.'' \textit{IEEE Transactions on Information Theory}, 13(1), 21--27. \href{https://isl.stanford.edu/~cover/papers/transIT/0021cove.pdf}{PDF trên trang tác giả}. Tham khảo nguyên lý nearest neighbor; bài gốc nghiên cứu phân loại.
+
+[4] A. E. Hoerl và R. W. Kennard (1970). ``Ridge Regression: Biased Estimation for Nonorthogonal Problems.'' \textit{Technometrics}, 12(1), 55--67. DOI: \href{https://doi.org/10.1080/00401706.1970.10488634}{10.1080/00401706.1970.10488634}. \href{https://homepages.math.uic.edu/~lreyzin/papers/ridge.pdf}{Bản bài gốc}.
+
+[5] NumPy Developers. \textit{numpy.linalg.lstsq -- NumPy Manual}. \url{https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html}. Tham khảo đối chiếu nghiệm bình phương tối thiểu; không dùng để thay thế cài đặt Batch GD trong pipeline.
+}
+
+\sub{Mã nguồn và notebook nhóm}
+{\small\url{https://colab.research.google.com/drive/13R2ukwseLZwsLlc3v3GgwMae88LEeljs?usp=sharing}}
+\note{Liên kết do nhóm cung cấp; notebook là bản snapshot. Quyền xem và khả năng chạy bằng tài khoản người nhận cần được nhóm kiểm tra trước nộp.}
+
+\sub{Kết quả thực nghiệm và dữ liệu đã lưu}
+{\small\url{https://github.com/Kalash1022/used-car-price-prediction/tree/full-project-data-20261213/reports}}
+\note{Artifact nguồn đối chiếu tại commit \texttt{c0fdc31}; không bao gồm các file báo cáo cuối kỳ mới tạo nếu chúng chưa được upload. Repository cần quyền truy cập theo cấu hình của chủ sở hữu.}
+{\small
+\begin{tabularx}{\linewidth}{@{}p{26mm}Y@{}}
+\toprule\textbf{Nội dung}&\textbf{Đường dẫn tương đối trong repository}\\\midrule
+Forest&\path{reports/forest_exact_depths_50_99_20261213/results/depth_060.json}\\
+Tree&\path{reports/tree_gain100_depth_1_100_20261213/summary.json}\\
+KNN&\path{reports/knn_weighted_20261213/summary.json}\\
+Linear log&\path{reports/log_linear_converged_20261213/summary.json}\\
+Linear giá gốc&\path{reports/linear_convergence_20261213/summary.json}\\
+Dữ liệu&\path{data/ml/used-cars-v1-d35c47b5b4f3a7ac/}\\
+Split&\path{data/partitions/group-3a65f6f44dbb8282-retrospective-v3/}\\\bottomrule
+\end{tabularx}}
+\end{document}

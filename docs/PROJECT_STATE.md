@@ -984,3 +984,21 @@ cd D:\ML\car-crawler
 
 - Đã push thành công commit `88ca5f522dd1adaf148f12e56859444a3056d833` lên `origin/full-project-data-20261213` và đối chiếu SHA trên remote; Git LFS tải xong 6/6 artifact (khoảng 907 MB). GitHub cảnh báo một số file Git thông thường lớn hơn mức khuyến nghị 50 MiB nhưng chấp nhận push. Trên nhánh có 11.509 file `data/`, 206 file `experiments/`, 13 file `saved_models/`, 3.575 file `reports/`; `.venv/` và cache Python không đưa lên. Máy nhận cần cài Git LFS để tải 6 artifact. Lệnh `git status` sạch trước khi ghi mục này; cần commit/push cập nhật điểm neo và xác nhận SHA cuối.
 
+## Báo cáo và slide cuối kỳ Nhóm 23 — 14/12/2026
+
+- Yêu cầu: báo cáo `Group23_Baocao.pdf` tối đa 25 trang; slide `Group23_Slide.pdf` tối đa 15 slide, trình bày 10 phút; có liên kết mã nguồn và kết quả thực nghiệm.
+- Đã tạo tại `reports/final/`: **báo cáo 21 trang A4**, **14 slide 16:9**, bản nguồn `.tex`, 11 biểu đồ (PDF/PNG), `Group23_ThuyetTrinh.md` có lịch 600 giây và 5 câu hỏi đáp. Giữ nguyên đề tài/thành viên Nhóm 23 từ báo cáo tiến độ; bổ sung công thức, dữ liệu đa nguồn, cleaning, split, preprocessing, thuật toán, kết quả, sai số, tái lập và giới hạn.
+- Dữ liệu báo cáo: `used-cars-v1-d35c47b5b4f3a7ac`, 39.431 accepted và 1.564 loại/cách ly riêng; split `group-3a65f6f44dbb8282`: Train 32.564 / Validation 4.496 / Test hồi cứu 2.371. Không ghi nhầm tỷ lệ hiện tại thành 70/15/15. Preprocessing thực nghiệm dùng **ngưỡng category 50**, 359 feature; trung vị km Train 62.000.
+- Đã đối chiếu artifact: Forest 51 cây/depth 60 MAE Validation 93,414337 triệu; Tree depth55/leaf2/gain100 MAE107,380838; KNN k5/distance MAE110,119521; linear log không Ridge154,283386/Ridge1e-5 154,354293. Forest giảm MAE **64,52%** so baseline nhóm263,319092. Có 46 depth hoàn chỉnh/4.600 tổ hợp; depth55 partial không tính hoàn tất.
+- `build_assets.py` khôi phục dự đoán Forest từ prediction từng cây (dùng lại source depth100 đúng các cây không đổi) và KNN weighted theo observation_id, khớp MAE/RMSE đã lưu. Dựng thêm phân tích Validation theo nhóm giá/km thiếu, median/P90/tỷ lệ ±20%; **không fit model và không chấm Test**. `report_evidence.json` ghi số và hash nguồn; `evidence_results.json` ghi audit artifact.
+- Kiểm tra tài liệu: `build_documents.py` dựng hình, XeLaTeX hai lượt/PDF rồi `verify_documents.py`; **đạt** giới hạn số trang, đủ 5 thành viên/MSSV, số liệu, hyperlink Colab/kết quả, không có overfull hoặc missing glyph. Đã render xem trước toàn bộ trang/slide và xem phóng to trang công thức/slide dữ liệu. Bằng chứng `reports/final/verification.json`. Không chạy lại test suite crawler/ML.
+- Liên kết chính mã nguồn vẫn là Colab Drive của nhóm; liên kết kết quả trỏ `.../tree/full-project-data-20261213/reports`. Thử truy cập remote không thành công từ môi trường này nên **chưa xác minh quyền xem/đồng bộ notebook Drive**. PDF có hyperlink thật, không khẳng định notebook đã chứa mọi artifact mới.
+- Giới hạn ghi rõ: Validation dùng nhiều lần, Test hồi cứu không độc lập, km cao chỉ gắn cờ (max97.680.000km), giá max66tỷ cần audit, Forest winner chưa có full CLI bundle, log-linear chưa vào predict. KNN weighted có run CLI `20261212T182027_70d68c46`.
+- Lệnh tái lập từ repo: `& '.\.venv\Scripts\python.exe' reports\final\build_documents.py`; cần XeLaTeX/Arial và Poppler (`pdfinfo`, `pdftotext`). Chỉ kiểm tra PDF: `& '.\.venv\Scripts\python.exe' reports\final\verify_documents.py`.
+- Git lúc bắt đầu sạch, HEAD `c0fdc31dc34e9ced17bd04951f49435614d29cfc` trên `full-project-data-20261213`. Báo cáo/slide mới và điểm neo **chưa commit/push** trong lượt này. Tiếp theo: người dùng đọc hai PDF, kiểm tra quyền xem Colab/kết quả bằng tài khoản giảng viên và tập trình bày theo lời dẫn. Không có tiến trình train/crawl được khởi động trong lượt lập báo cáo.
+
+### Push bộ báo cáo — 14/12/2026
+
+- Người dùng yêu cầu push lên Git; dùng nhánh hiện tại `full-project-data-20261213`, remote `Kalash1022/used-car-price-prediction`. Phạm vi thay đổi là `reports/final/` và điểm neo; không sửa model/dataset.
+- Đã kiểm tra hash hai PDF khớp `verification.json`, toàn bộ artifact mới khoảng 2,41 MB, không có file trên 100 MiB. Cache Matplotlib, previews, log và file trung gian LaTeX được ignore. Đang commit/push, phải đối chiếu SHA remote trước khi kết luận đã xong; không chạy lại huấn luyện hoặc test suite trong lượt push.
+
