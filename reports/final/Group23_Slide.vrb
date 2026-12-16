@@ -1,0 +1,16 @@
+\frametitle{12. Demo dự đoán và cách xem mã nguồn/kết quả}
+\textbf{Luồng:} JSON xe + thời điểm định giá → preprocessing đã lưu → model → giá và cảnh báo danh mục mới.
+\medskip
+\begin{beamercolorbox}[sep=3mm,wd=\linewidth]{block body}
+\footnotesize\ttfamily
+python -m car\_price\_ml predict\par
+\quad --run-id 20261212T182027\_70d68c46\par
+\quad --input examples/predict\_car.json
+\end{beamercolorbox}
+\begin{itemize}
+\item Dùng KNN trọng số k=5 đã lưu; km thiếu nhập \texttt{null}.
+\item Forest 51/60 chưa có bundle CLI; log-linear còn là thực nghiệm.
+\end{itemize}
+\small\href{https://colab.research.google.com/drive/13R2ukwseLZwsLlc3v3GgwMae88LEeljs?usp=sharing}{Mở Colab mã nguồn nhóm}\quad |\quad
+\href{https://github.com/Kalash1022/used-car-price-prediction/tree/full-project-data-20261213/reports}{Mở kết quả thực nghiệm}
+\medskip\smallnote{Colab là snapshot, cần kiểm tra đồng bộ và quyền xem. Repo dữ liệu lớn dùng Git LFS và có thể cần quyền truy cập.}

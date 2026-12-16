@@ -1,254 +1,254 @@
-\documentclass[aspectratio=169,11pt]{beamer}
+\documentclass[aspectratio=169,12pt]{beamer}
 \usepackage{fontspec}
-\setsansfont{Arial}\setmainfont{Arial}\setmonofont{Consolas}[Scale=.85]
-\usepackage{amsmath,booktabs,tabularx,tikz,graphicx}
-\usetikzlibrary{positioning,arrows.meta}
-\definecolor{navy}{HTML}{17324D}
-\definecolor{teal}{HTML}{008995}
-\definecolor{muted}{HTML}{526273}
-\definecolor{pale}{HTML}{EFF5F8}
-\definecolor{orange}{HTML}{DD8B39}
-\setbeamercolor{normal text}{fg=navy,bg=white}
-\setbeamercolor{structure}{fg=teal}
-\setbeamercolor{frametitle}{fg=navy,bg=white}
-\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
-\setbeamercolor{block title}{fg=white,bg=teal}
-\setbeamercolor{block body}{fg=navy,bg=pale}
+\setsansfont{Arial}
+\setmainfont{Arial}
+\usepackage{amsmath,amssymb,booktabs,tabularx,tikz,graphicx}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{hustred}{HTML}{B4121B}
+\definecolor{dark}{HTML}{252525}
+\definecolor{muted}{HTML}{626262}
+\definecolor{lightred}{HTML}{FAEEEE}
+\setbeamercolor{normal text}{fg=dark,bg=white}
+\setbeamercolor{structure}{fg=hustred}
+\setbeamercolor{frametitle}{fg=white,bg=hustred}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{itemize items}{\color{teal}\small$\bullet$}
+\setbeamertemplate{itemize items}{\color{hustred}$\bullet$}
 \setbeamersize{text margin left=9mm,text margin right=9mm}
-\setbeamertemplate{footline}{\hspace{9mm}\color{muted}\scriptsize NHÓM 23\quad |\quad PHÂN TÍCH VÀ DỰ ĐOÁN GIÁ XE Ô TÔ CŨ\hfill\insertframenumber/14\hspace{9mm}\vspace{3mm}}
-\hypersetup{colorlinks=true,urlcolor=teal,pdftitle={Group23 Slide - Phân tích và dự đoán giá xe ô tô cũ},pdfauthor={Nhóm 23}}
-\title{Phân tích và dự đoán giá xe ô tô cũ}
-\author{Nhóm 23}
-\newcommand{\smallnote}[1]{\par{\scriptsize\color{muted}#1\par}}
-\newcommand{\takeaway}[1]{\begin{beamercolorbox}[sep=2mm,wd=\linewidth]{block body}\small\bfseries #1\end{beamercolorbox}}
+\setbeamertemplate{frametitle}{%
+  \vspace{-0.5mm}\noindent{\usebeamerfont{frametitle}\color{white}\insertframetitle\par}\vspace{4mm}}
+\setbeamertemplate{footline}{%
+  \hfill{\color{muted}\scriptsize\insertframenumber/\inserttotalframenumber}\hspace{9mm}\vspace{2mm}}
+\hypersetup{colorlinks=true,urlcolor=hustred,pdftitle={Group23 Slide - Phân tích và dự đoán giá xe ô tô cũ},pdfauthor={Nhóm 23}}
+\newcommand{\keybox}[1]{\begin{beamercolorbox}[wd=\linewidth,sep=2.5mm]{keymessage}#1\end{beamercolorbox}}
+\setbeamercolor{keymessage}{fg=dark,bg=lightred}
 \begin{document}
 
+{\usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{hust_template_assets/image7.png}}
 \begin{frame}[plain]
-\vspace{4mm}
-{\color{teal}\bfseries BÀI TẬP LỚN MÔN HỌC MÁY\par}
-\vspace{6mm}
-{\fontsize{27}{33}\selectfont\bfseries Phân tích và dự đoán\par giá xe ô tô cũ\par}
+\hspace*{.30\paperwidth}
+\begin{minipage}{.58\paperwidth}
+\centering
+{\large\bfseries BÁO CÁO BÀI TẬP LỚN\par}
+\vspace{1mm}
+{\small IT3190 -- NHẬP MÔN HỌC MÁY\\ VÀ KHAI PHÁ DỮ LIỆU\par}
 \vspace{3mm}
-{\large\color{muted}Tự cài thuật toán bằng Python và NumPy\par}
-\vspace{6mm}
-{\bfseries\color{teal}NHÓM 23}\par
-{\small Hoàng Văn Bình -- 20235664\quad Lê Quang Lợi -- 20235767\par
-Ngô Thanh Thảo -- 20235837\quad Nguyễn Minh Tiệp -- 20235845\par
-Nguyễn Thị Khánh Vân -- 20235869}
-\vspace{5mm}
-\takeaway{39.431 tin đa nguồn\quad →\quad 5 hướng mô hình\quad →\quad đánh giá hồi quy}
-\smallnote{Linear, Ridge, Tree, Forest, KNN; hai baseline trung vị làm mốc so sánh.}
+{\Large\bfseries\color{hustred} PHÂN TÍCH VÀ DỰ ĐOÁN\\ GIÁ XE Ô TÔ CŨ\par}
+\vspace{3mm}
+{\large\bfseries NHÓM 23\par}
+\vspace{1mm}
+{\small
+Hoàng Văn Bình -- 20235664\\
+Lê Quang Lợi -- 20235767\\
+Ngô Thanh Thảo -- 20235837\\
+Nguyễn Minh Tiệp -- 20235845\\
+Nguyễn Thị Khánh Vân -- 20235869\par}
+\end{minipage}
 \end{frame}
+}
 
-\begin{frame}{1. Dự đoán giá rao bán xe cũ 4--9 chỗ}
-\begin{columns}[T]
-\column{.57\textwidth}
+\usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{hust_template_assets/image3.png}}
+
+\begin{frame}{1. Bài toán và đặc điểm dữ liệu}
+\begin{columns}[T,onlytextwidth]
+\column{.51\textwidth}
+{\large\bfseries Đầu vào: thông tin xe}
 \begin{itemize}
-\item \textbf{Đầu vào:} hãng/dòng, phiên bản, tuổi, km, thông số và khu vực.
-\item \textbf{Đầu ra:} giá ước tính bằng VND.
-\item \textbf{Bài toán:} hồi quy có giám sát.
-\item \textbf{Tiêu chí chính:} MAE; bổ sung RMSE và R².
-\end{itemize}
-\column{.39\textwidth}
-\begin{block}{Phạm vi đã chốt}
-Xe đã qua sử dụng tại Việt Nam.\par\medskip
-Giá rao là nhãn quan sát; giá giao dịch chưa được thu thập.
-\end{block}
-\end{columns}
-\vspace{5mm}
-\takeaway{Tự cài ML cốt lõi bằng Python/NumPy; không dùng thư viện ML để thay thế thuật toán.}
-\end{frame}
-
-\begin{frame}{2. Dữ liệu đa nguồn, có phiên bản và truy vết}
-\begin{columns}[T]
-\column{.35\textwidth}
-{\fontsize{32}{36}\selectfont\bfseries\color{teal}39.431}\par
-tin được giữ\par\medskip
-\begin{tabular}{@{}lr@{}}
-Bonbanh&18.118\\
-Chợ Tốt&16.318\\
-Oto&4.995\\\midrule
-Loại/cách ly&1.564
-\end{tabular}
-\medskip\smallnote{Raw + snapshot + manifest + hash.}
-\column{.62\textwidth}
-\includegraphics[width=\linewidth,height=34mm,keepaspectratio]{figures/sources_slide.pdf}
-\smallnote{Giá trung vị: 489 triệu VND; có phần đuôi dài.\par Quan sát trong khoảng 12/11--10/12/2026, UTC+7.}
-\end{columns}
-\vspace{3mm}\takeaway{Lưu thông tin nguồn và lý do loại để giải thích được mỗi phiên bản dữ liệu.}
-\end{frame}
-
-\begin{frame}{3. Làm sạch có căn cứ; dữ liệu vẫn còn giới hạn}
-\begin{columns}[T]
-\column{.50\textwidth}
-\textbf{Đã thực hiện}
-\begin{itemize}
-\item Lọc xe cũ 4--9 chỗ, chuẩn hóa danh mục.
-\item Cách ly xung đột giá/năm/số chỗ và ứng viên trùng.
-\item Bổ sung 25 dung tích từ tài liệu, giữ bằng chứng.
-\item Km chưa xác minh → thiếu; giữ giá trị gốc và cờ.
+\item Hãng, dòng, phiên bản, năm sản xuất
+\item Số km, nhiên liệu, hộp số, số chỗ, dung tích
+\item Kiểu thân xe, xuất xứ, khu vực, người bán
 \end{itemize}
 \column{.46\textwidth}
-\textbf{Còn phải kiểm tra}
-\begin{itemize}
-\item Km thiếu: \textbf{13,13\%}.
-\item Phiên bản thiếu: \textbf{45,38\%}.
-\item 90 cờ km cao; cực đại 97,68 triệu km.
-\item Giá cực đại 66 tỷ cần đối chiếu nguồn.
-\end{itemize}
-\end{columns}
-\vspace{3mm}\takeaway{Trung vị là cách điền thống kê; thông số tham chiếu chưa xác minh từng xe bằng VIN.}
-\smallnote{Cờ kilomet cao hiện chưa loại/mask khỏi model. Không coi toàn bộ dữ liệu đã sạch tuyệt đối.}
-\end{frame}
-
-\begin{frame}{4. Chia tập và bảo vệ dữ liệu đánh giá}
-\begin{center}
-\begin{tabular}{lrrl}
-\toprule\textbf{Tập}&\textbf{Mẫu}&\textbf{Tỷ lệ}&\textbf{Vai trò}\\\midrule
-Train&32.564&82,58\%&Fit tiền xử lý và model\\
-Validation&4.496&11,40\%&Chọn cấu hình\\
-Test hồi cứu&2.371&6,01\%&Chưa chấm trong tối ưu mới\\\bottomrule
-\end{tabular}
-\end{center}
-\begin{itemize}
-\item Giữ nhóm cùng tập; lưu split ID và lịch sử sử dụng.
-\item Validation đã được dùng nhiều lần để tuning.
-\item Test hồi cứu từng thuộc dữ liệu phát triển lịch sử.
-\end{itemize}
-\takeaway{Kết quả chính là Validation; cần Test độc lập mới để kết luận khả năng tổng quát.}
-\smallnote{Tỷ lệ hiện tại kế thừa lịch sử; không phải phép chia mới 70/15/15. Split ID được ghi trong báo cáo.}
-\end{frame}
-
-\begin{frame}{5. Tiền xử lý chỉ học từ Train}
-\begin{columns}[T]
-\column{.52\textwidth}
-\textbf{Biến số + cờ thiếu}
-\begin{itemize}
-\item Tuổi, km, km/năm, dung tích, số chỗ.
-\item Tuổi = năm quan sát UTC+7 − năm sản xuất.
-\item Điền median Train: km = \textbf{62.000}.
-\item Chuẩn hóa bằng mean/std Train.
-\end{itemize}
-\column{.44\textwidth}
-\textbf{Biến phân loại}
-\begin{itemize}
-\item One-hot 10 trường.
-\item Thiếu / hiếm / chưa gặp tách riêng.
-\item Ngưỡng hiếm: dưới 50 mẫu Train trong thực nghiệm này.
-\item Tổng: \textbf{359 đặc trưng}.
-\end{itemize}
+{\large\bfseries Nhãn cần dự đoán}
+\vspace{2mm}
+\keybox{\large\textbf{Giá rao bán} xe cũ 4--9 chỗ}
+\vspace{3mm}
+\small 39.431 tin được giữ từ Bonbanh, Xe Chợ Tốt và Oto.com.vn.
 \end{columns}
 \vspace{4mm}
+{\small Đây là bài toán hồi quy; giá rao bán có thể khác giá giao dịch thực tế.}
+\end{frame}
+
+\begin{frame}{2. Xử lý dữ liệu}
+\begin{enumerate}\large
+\setlength{\itemsep}{2mm}
+\item Chuẩn hóa cách viết hãng, dòng và các trường xe.
+\item Lọc xe cũ 4--9 chỗ; cách ly tin mâu thuẫn hoặc nghi trùng.
+\item Bổ sung số chỗ, dung tích khi có căn cứ; ghi lại nguồn.
+\item Học tham số điền thiếu và chuẩn hóa từ Train.
+\end{enumerate}
+\vspace{3mm}
+{\small Ví dụ: một quan sát thiếu trường km được điền trung vị học từ Train và thêm dấu hiệu thiếu.}
+\end{frame}
+
+\begin{frame}{3. Chia tập và tiền xử lý}
+\begin{itemize}
+\item \textbf{Train: 32.564 mẫu} -- học tiền xử lý và mô hình.
+\item \textbf{Validation: 4.496 mẫu} -- so sánh, chọn cấu hình.
+\item \textbf{Test tách lại: 2.371 mẫu} -- để riêng trong lượt tối ưu mới.
+\end{itemize}
+\vspace{2mm}
+{\small Trung vị, chuẩn hóa và danh mục được xác định từ Train. Test tách lại lấy từ Validation cũ, vốn đã được dùng nhiều lần khi phát triển mô hình.}
+\end{frame}
+
+\begin{frame}{4. Các phương pháp và baseline}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+{\large\bfseries Baseline trung vị}
+\begin{itemize}
+\item Toàn cục: trung vị giá của Train.
+\item Theo nhóm: trung vị hãng/dòng; cần ít nhất 20 mẫu.
+\item Dùng làm mốc để so sánh.
+\end{itemize}
+\column{.48\textwidth}
+{\large\bfseries Các mô hình}
+\begin{itemize}
+\item Linear Regression và Ridge
+\item Decision Tree và Random Forest
+\item KNN hồi quy
+\end{itemize}
+\end{columns}
+\vspace{3mm}
+{\small Thuật toán cốt lõi được tự cài bằng Python và NumPy.}
+\end{frame}
+
+\begin{frame}{5. Luồng huấn luyện và đánh giá}
+\begin{center}
+\resizebox{.96\linewidth}{!}{%
+\begin{tikzpicture}[box/.style={draw=hustred,rounded corners,fill=lightred,align=center,minimum height=6mm,font=\small},>=Stealth]
+\node[box,text width=10.7cm] (split) at (0,0) {Dữ liệu đã xử lý $\rightarrow$ chia Train, Validation, Test};
+\node[box,text width=10.7cm] (prep) at (0,-1) {Học tiền xử lý trên Train; biến đổi Train và Validation};
+\node[box,text width=10.7cm] (fit) at (0,-2) {Huấn luyện hoặc lưu dữ liệu cho từng phương pháp};
+\node[box,text width=1.50cm] (b) at (-5,-3) {Baseline};
+\node[box,text width=1.35cm] (l) at (-3,-3) {Linear};
+\node[box,text width=1.35cm] (r) at (-1,-3) {Ridge};
+\node[box,text width=1.35cm] (t) at (1,-3) {Tree};
+\node[box,text width=1.35cm] (f) at (3,-3) {Forest};
+\node[box,text width=1.35cm] (k) at (5,-3) {KNN};
+\node[box,text width=10.7cm] (val) at (0,-4.1) {Dự đoán Validation $\rightarrow$ MAE, RMSE, R² $\rightarrow$ chọn cấu hình};
+\draw[->](split)--(prep);\draw[->](prep)--(fit);
+\foreach \n in {b,l,r,t,f,k} {\draw[->](fit.south)--++(0,-2mm)-|(\n.north); \draw[->](\n.south)--++(0,-2mm)-|(val.north);}
+\end{tikzpicture}}
+\end{center}
+\end{frame}
+
+\begin{frame}{6. Linear Regression}
+{\large\bfseries Nguyên lý}
+\begin{itemize}
+\item Dự đoán giá bằng tổng có trọng số của các đặc trưng.
+\item Batch Gradient Descent cập nhật trọng số từ toàn bộ Train.
+\end{itemize}
 \[
-z=\frac{x_{\text{đã điền}}-\mu_{\text{Train}}}{\sigma_{\text{Train}}}
+\widehat y = x^\top w+b, \qquad
+J(w,b)=\frac{1}{n}\|Xw+b\mathbf1-y\|_2^2
 \]
-\takeaway{Validation và xe mới dùng lại preprocessing đã lưu; không fit lại trên đầu vào dự đoán.}
+{\small $x$: đặc trưng xe; $w,b$: tham số học từ Train. Với log giá, kết quả được đổi ngược về giá.}
+\vspace{2mm}
+\keybox{\large Thử nghiệm log giá: MAE Validation \textbf{154,283 triệu đồng}.}
 \end{frame}
 
-\begin{frame}{6. Các thuật toán tự cài và công thức cốt lõi}
-\small
-\begin{tabularx}{\textwidth}{@{}p{31mm}X@{}}
-\toprule\textbf{Thuật toán}&\textbf{Cơ chế}\\\midrule
-Baseline&Trung vị toàn Train hoặc theo hãng/dòng, nhóm tối thiểu 20 mẫu.\\[2mm]
-Linear / Ridge&$\widehat y=x^\top w+b$; $J=\operatorname{MSE}+\lambda\|w\|^2$.\par Batch GD; $\lambda=0$ hoặc $\lambda>0$, không phạt intercept.\\[2mm]
-CART hồi quy&Chia để giảm SSE; lá trả trung bình giá Train.\\[2mm]
-Random Forest&Bootstrap + random features; $\widehat y=T^{-1}\sum_t h_t(x)$.\\[2mm]
-KNN hồi quy&Euclid; $\widehat y=\sum_i a_i y_i/\sum_i a_i$, với $a_i=1/d_i$.\\\bottomrule
-\end{tabularx}
-\vspace{4mm}\takeaway{Cây quyết định cũng giải hồi quy: lá dự đoán một giá trị liên tục.}
-\end{frame}
-
-\begin{frame}{7. Thực nghiệm cùng dữ liệu và cùng tiêu chí}
+\begin{frame}{7. Ridge Regression}
+{\large\bfseries Nguyên lý}
 \begin{itemize}
-\item \textbf{Cố định:} Train 32.564, Validation 4.496, preprocessing Train-only.
-\item \textbf{KNN:} k=1--100 trung bình đều; k=1--20 cho $1/d$ và $1/d^2$.
-\item \textbf{Tree:} độ sâu, số mẫu lá và ngưỡng cải thiện.
-\item \textbf{Forest:} 46 độ sâu hoàn chỉnh × 100 số cây = \textbf{4.600 cấu hình}.
-\item \textbf{Linear/Ridge:} giá gốc và log giá; xác nhận gradient $\leq10^{-6}$.
+\item Linear Regression bổ sung điều chuẩn để hạn chế độ lớn trọng số.
+\item Hữu ích để khảo sát khi các đặc trưng có thể tương quan.
 \end{itemize}
-\vspace{3mm}\takeaway{Chọn theo MAE Validation, lưu cấu hình/split/hash và dự đoán để đối chiếu.}
-\smallnote{Không phải quét đủ 10.000 cấu hình Forest; các depth chưa hoàn tất không tính là đã thử.}
+\[
+J(w,b)=\frac{1}{n}\|Xw+b\mathbf1-y\|_2^2
++\lambda\|w\|_2^2
+\]
+{\small $\lambda$ điều chỉnh mức phạt; hệ số chặn $b$ không bị phạt.}
+\vspace{2mm}
+\keybox{\large Log giá, $\lambda=10^{-5}$: MAE Validation \textbf{154,354 triệu đồng}.}
 \end{frame}
 
-\begin{frame}{8. Forest có MAE thấp nhất trong cấu hình đã thử}
-\includegraphics[width=\textwidth,height=47mm,keepaspectratio]{figures/mae_slide.pdf}
-\smallnote{Cùng 4.496 Validation; triệu VND. RMSE: Forest 751,16; KNN 706,06.}
-\vspace{2mm}\takeaway{Forest giảm MAE 64,52\% so với baseline nhóm; KNN có RMSE thấp hơn Forest đã chọn.}
-\smallnote{KNN k=1 từng có RMSE thấp hơn nữa; bảng chọn một cấu hình mỗi họ theo MAE. R² không phải accuracy.}
+\begin{frame}{8. Decision Tree hồi quy}
+\begin{columns}[c,onlytextwidth]
+\column{.54\textwidth}
+{\large\bfseries Nguyên lý}
+\begin{itemize}
+\item Chia dữ liệu theo đặc trưng và ngưỡng làm giảm sai số bình phương.
+\item Giá dự đoán là giá trung bình của các mẫu Train trong lá.
+\end{itemize}
+\column{.43\textwidth}
+\keybox{\large \textbf{Cấu hình đã chọn}\\[2mm]
+Độ sâu tối đa: 55\\
+Ít nhất 2 mẫu/lá\\
+Ngưỡng giảm sai số: 100}
+\end{columns}
+\vspace{4mm}
+{\large MAE Validation: \textbf{107,381 triệu đồng}.}
 \end{frame}
 
-\begin{frame}{9. Tăng số cây hoặc độ sâu không luôn tốt hơn}
-\includegraphics[width=\textwidth,height=43mm,keepaspectratio]{figures/forest_slide.pdf}
-\begin{columns}[T]
+\begin{frame}{9. Random Forest hồi quy}
+{\large\bfseries Nguyên lý}
+\begin{itemize}
+\item Mỗi cây học từ mẫu bootstrap và xét tập đặc trưng ngẫu nhiên.
+\item Dự đoán cuối là trung bình dự đoán của các cây.
+\end{itemize}
+\[
+\widehat y(x)=\frac{1}{T}\sum_{t=1}^{T}h_t(x)
+\]
+\keybox{\large \textbf{51 cây}, sâu tối đa \textbf{60}; xét 50\% đặc trưng mỗi nút.\\
+MAE Validation: \textbf{93,414 triệu đồng}.}
+\end{frame}
+
+\begin{frame}{10. KNN hồi quy}
+{\large\bfseries Nguyên lý}
+\begin{itemize}
+\item Tìm $k$ xe Train gần nhất theo khoảng cách giữa các đặc trưng đã xử lý.
+\item Dự đoán là trung bình giá có trọng số của các xe lân cận.
+\end{itemize}
+\[
+\widehat y=\frac{\sum_{i\in N_k}y_i/d_i}{\sum_{i\in N_k}1/d_i}
+\]
+{\small $d_i$: khoảng cách đến xe thứ $i$; nếu có khoảng cách 0, dùng trung bình các xe trùng đặc trưng.}
+\vspace{2mm}
+\keybox{\large $k=5$, trọng số $1/d$: MAE Validation \textbf{110,120 triệu đồng}.}
+\end{frame}
+
+\begin{frame}{11. Kết quả trên Validation}
+\begin{center}
+\includegraphics[width=.96\linewidth,height=65mm,keepaspectratio]{figures/validation_all_models_slide.pdf}
+\end{center}
+\end{frame}
+
+\begin{frame}{12. Sai số theo nhóm giá}
+\begin{center}
+\includegraphics[width=.93\linewidth,height=54mm,keepaspectratio]{figures/error_all_models_slide.pdf}
+\end{center}
+\vspace{-1mm}
+{\footnotesize MAE (triệu đồng); màu đậm: sai số lớn. Nhóm giá chỉ dùng để phân tích.}
+\end{frame}
+
+\begin{frame}{13. Kết luận và hướng phát triển}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+{\large\bfseries Kết quả}
+\begin{itemize}
+\item Tự cài và so sánh các phương pháp hồi quy trên cùng Validation.
+\item Forest có MAE thấp nhất trong các cấu hình đã thử; KNN có RMSE thấp hơn.
+\end{itemize}
 \column{.49\textwidth}
-\textbf{Forest:} 51 cây, depth 60,\par 50\% features/nút, leaf tối thiểu 2.
-\column{.47\textwidth}
-\textbf{Tree:} depth 55, leaf 2,\par ngưỡng cải thiện SSE/n = 100.
-\end{columns}
-\vspace{3mm}\takeaway{49 cây và 51 cây ở depth 60 chỉ chênh khoảng 198 đồng MAE; chưa chứng minh khác biệt tổng quát.}
-\end{frame}
-
-\begin{frame}{10. KNN và Linear: khoảng cách, mục tiêu, hội tụ}
-\includegraphics[width=\textwidth,height=42mm,keepaspectratio]{figures/knn_slide.pdf}
-\begin{columns}[T]
-\column{.49\textwidth}
-\small\textbf{KNN:} k=2 tốt nhất khi trung bình đều; k=5 tốt nhất với trọng số $1/d$.
-\column{.47\textwidth}
-\small\textbf{Linear log:} giảm MAE; triệu bước là GD tương đương bằng phổ, không chạy từng vòng.
-\end{columns}
-\vspace{3mm}\takeaway{Hội tụ thuật toán không bảo đảm sai số dự đoán nhỏ; vẫn phải đánh giá ngoài Train.}
-\end{frame}
-
-\begin{frame}{11. Xe đắt có sai số lớn hơn; cần xem phần đuôi}
-\includegraphics[width=\textwidth,height=43mm,keepaspectratio]{figures/error_slide.pdf}
-\begin{columns}[T]
-\column{.32\textwidth}\centering\textbf{31,13 triệu}\par\small Median sai số Forest
-\column{.32\textwidth}\centering\textbf{176,90 triệu}\par\small P90 sai số Forest
-\column{.32\textwidth}\centering\textbf{84,81\%}\par\small Trong $\pm20\%$ giá rao
-\end{columns}
-\vspace{3mm}\smallnote{Chỉ chẩn đoán từ dự đoán Validation đã lưu. Không thể suy ra từng xe đều lệch ít hơn MAE.}
-\end{frame}
-
-\begin{frame}[fragile]{12. Demo dự đoán và cách xem mã nguồn/kết quả}
-\textbf{Luồng:} JSON xe + thời điểm định giá → preprocessing đã lưu → model → giá và cảnh báo danh mục mới.
-\medskip
-\begin{beamercolorbox}[sep=3mm,wd=\linewidth]{block body}
-\footnotesize\ttfamily
-python -m car\_price\_ml predict\par
-\quad --run-id 20261212T182027\_70d68c46\par
-\quad --input examples/predict\_car.json
-\end{beamercolorbox}
+{\large\bfseries Hướng phát triển}
 \begin{itemize}
-\item Dùng KNN trọng số k=5 đã lưu; km thiếu nhập \texttt{null}.
-\item Forest 51/60 chưa có bundle CLI; log-linear còn là thực nghiệm.
-\end{itemize}
-\small\href{https://colab.research.google.com/drive/13R2ukwseLZwsLlc3v3GgwMae88LEeljs?usp=sharing}{Mở Colab mã nguồn nhóm}\quad |\quad
-\href{https://github.com/Kalash1022/used-car-price-prediction/tree/full-project-data-20261213/reports}{Mở kết quả thực nghiệm}
-\medskip\smallnote{Colab là snapshot, cần kiểm tra đồng bộ và quyền xem. Repo dữ liệu lớn dùng Git LFS và có thể cần quyền truy cập.}
-\end{frame}
-
-\begin{frame}{13. Kết quả đạt được và việc cần hoàn thiện}
-\begin{columns}[T]
-\column{.49\textwidth}
-\textbf{Đã đạt}
-\begin{itemize}
-\item Pipeline thu thập → dự đoán.
-\item Dữ liệu đa nguồn, có truy vết.
-\item Thuật toán Python/NumPy tự cài.
-\item Forest: MAE Validation 93,41 triệu; KNN đã có CLI.
-\end{itemize}
-\column{.47\textwidth}
-\textbf{Ưu tiên tiếp theo}
-\begin{itemize}
-\item Audit ngoại lệ và xe đăng lại.
-\item Chốt model rồi thu Test mới.
-\item Đóng bundle Forest/log-linear.
-\item Đồng bộ notebook và đo theo thời gian.
+\item Rà soát tin bất thường, tin trùng và bổ sung thông tin xe.
+\item Đánh giá trên Test mới độc lập; hoàn thiện mô hình và notebook.
 \end{itemize}
 \end{columns}
-\vspace{3mm}\takeaway{Cấu hình tốt nhất hiện biết đã được xác định trên Validation; khả năng tổng quát cần Test độc lập.}
-\vspace{3mm}\smallnote{Tài liệu thuật toán: CART (Breiman và cs., 1984); Random Forests (Breiman, 2001); nearest neighbor (Cover--Hart, 1967); Ridge (Hoerl--Kennard, 1970). Liên kết đầy đủ trong báo cáo.}
+\vspace{3mm}
+{\small\href{https://colab.research.google.com/drive/13R2ukwseLZwsLlc3v3GgwMae88LEeljs?usp=sharing}{Google Colab}
+\quad | \quad
+\href{https://github.com/Kalash1022/used-car-price-prediction/tree/full-project-data-20261213}{GitHub: mã nguồn và dữ liệu}
+\quad | \quad
+\href{https://github.com/Kalash1022/used-car-price-prediction/tree/full-project-data-20261213/reports}{Kết quả thực nghiệm}}
 \end{frame}
+
+{\usebackgroundtemplate{}
+\begin{frame}[plain]
+\begin{center}
+{\LARGE\bfseries\color{hustred}Xin cảm ơn thầy và các bạn!}
+\end{center}
+\end{frame}
+}
 \end{document}

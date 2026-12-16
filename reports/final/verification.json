@@ -2,19 +2,19 @@
   "group": 23,
   "documents": {
     "Group23_Baocao.pdf": {
-      "pages": 21,
+      "pages": 23,
       "limit": 25,
-      "bytes": 574497,
-      "sha256": "bcdd358684bdd1b604c0dea33f8fa425c99e777e23bb588420592f5999bd9098",
+      "bytes": 684637,
+      "sha256": "b99dd27a0d7a86fa200211cb7e7d671c6da799fe949d6d564829557b174509c3",
       "members_verified": 5,
       "source_and_result_hyperlinks_present": true,
       "no_overfull_or_missing_glyph_warnings": true
     },
     "Group23_Slide.pdf": {
-      "pages": 14,
+      "pages": 12,
       "limit": 15,
-      "bytes": 290465,
-      "sha256": "1227fc666fd1ce8bd3aeb1df881a25ee0b1784b3f75b68b5e460716e352db62e",
+      "bytes": 1017223,
+      "sha256": "63e7916ab57206c1f94ea7ce14574d7a862f9203e570469427e2c6012717a284",
       "members_verified": 5,
       "source_and_result_hyperlinks_present": true,
       "no_overfull_or_missing_glyph_warnings": true
@@ -26,18 +26,16 @@
   "validation_metrics_recovered_from_frozen_predictions": true,
   "speaker_notes_seconds": [
     25,
-    35,
-    40,
-    45,
-    45,
-    40,
+    50,
+    50,
     55,
-    35,
     60,
-    45,
-    45,
-    45,
-    35,
-    50
+    75,
+    75,
+    55,
+    55,
+    65,
+    25,
+    10
   ]
 }

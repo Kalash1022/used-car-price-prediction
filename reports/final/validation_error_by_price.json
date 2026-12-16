@@ -1,0 +1,91 @@
+{
+  "dataset": "used-cars-v1-d35c47b5b4f3a7ac",
+  "split_run": "20261211T154918_44c9e632",
+  "partition": "validation",
+  "observations": 4496,
+  "band_counts": [
+    2234,
+    1426,
+    836
+  ],
+  "unit": "million VND",
+  "methods": {
+    "baselines": "Recomputed train medians using the saved baseline rules; compared with recorded overall MAE.",
+    "linear_raw": "Predictions reconstructed from saved model and preprocessing.",
+    "other_models": "Predictions loaded from saved validation CSVs or per-tree prediction arrays."
+  },
+  "models": {
+    "Baseline toàn cục": {
+      "mae": 499.7228572540036,
+      "mae_by_band": [
+        182.83952382050134,
+        208.97983870897616,
+        1842.4464354066986
+      ]
+    },
+    "Baseline nhóm": {
+      "mae": 263.3190919700845,
+      "mae_by_band": [
+        134.8424832110564,
+        148.83222300420758,
+        801.9255741626795
+      ]
+    },
+    "Linear giá gốc": {
+      "mae": 263.53688713223744,
+      "mae_by_band": [
+        186.87460347043574,
+        166.90937786805077,
+        633.2191477915616
+      ]
+    },
+    "Ridge giá gốc": {
+      "mae": 330.3419644190445,
+      "mae_by_band": [
+        236.95612435735106,
+        217.3128627555947,
+        772.6906075648608
+      ]
+    },
+    "Linear log": {
+      "mae": 154.2833857611975,
+      "mae_by_band": [
+        48.02334558420506,
+        88.01718993484921,
+        551.2696596891567
+      ]
+    },
+    "Ridge log": {
+      "mae": 154.3542931209321,
+      "mae_by_band": [
+        48.01270295886282,
+        87.91403697502976,
+        551.8553908316015
+      ]
+    },
+    "Decision Tree": {
+      "mae": 107.38083762861116,
+      "mae_by_band": [
+        43.870560696576966,
+        78.60907700643003,
+        326.17328896042295
+      ]
+    },
+    "KNN trọng số": {
+      "mae": 110.11952057628643,
+      "mae_by_band": [
+        48.374152913946915,
+        74.95923057762666,
+        335.09287571474977
+      ]
+    },
+    "Random Forest": {
+      "mae": 93.41433737459276,
+      "mae_by_band": [
+        38.11170966954068,
+        61.97635485321796,
+        294.82179355708894
+      ]
+    }
+  }
+}

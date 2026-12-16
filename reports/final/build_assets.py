@@ -23,7 +23,8 @@ sys.path.insert(0, str(ROOT))
 from car_price_ml.splitting import partition_rows
 
 OUT = Path(__file__).resolve().parent
-FIG = OUT / "figures"
+REPORT_ONLY = os.environ.get("CAR_REPORT_FIGURES_ONLY") == "1"
+FIG = OUT / ("figures_report_times" if REPORT_ONLY else "figures")
 FIG.mkdir(exist_ok=True)
 DATASET = "used-cars-v1-d35c47b5b4f3a7ac"
 DATA = ROOT / "data/ml" / DATASET
@@ -44,6 +45,9 @@ def read_csv(relative):
 
 
 def save(name):
+    if REPORT_ONLY and name.endswith("_slide"):
+        plt.close()
+        return
     plt.savefig(FIG / (name + ".pdf"), bbox_inches="tight", facecolor="white")
     plt.savefig(FIG / (name + ".png"), bbox_inches="tight", facecolor="white", dpi=170)
     plt.close()
@@ -62,8 +66,8 @@ def metrics(actual, predicted):
     }
 
 
-font_manager.fontManager.addfont("C:/Windows/Fonts/arial.ttf")
-plt.rcParams.update({"font.family": "Arial", "font.size": 10,
+font_manager.fontManager.addfont("C:/Windows/Fonts/times.ttf" if REPORT_ONLY else "C:/Windows/Fonts/arial.ttf")
+plt.rcParams.update({"font.family": "Times New Roman" if REPORT_ONLY else "Arial", "font.size": 11 if REPORT_ONLY else 10,
                      "axes.spines.top": False, "axes.spines.right": False,
                      "axes.labelcolor": "#31445A", "text.color": "#17324D",
                      "xtick.color": "#526273", "ytick.color": "#526273",
@@ -147,7 +151,7 @@ axes[1].hist(prices, bins=np.geomspace(prices.min(), prices.max(), 45), color=NA
 axes[1].set_xscale("log")
 axes[1].set_xlabel("Giá rao bán (triệu VND, trục log)")
 axes[1].set_ylabel("Số quan sát")
-axes[1].set_title("Giá lệch phải, có đuôi dài")
+axes[1].set_title("Phân bố giá rao bán")
 axes[1].axvline(np.median(prices), color=ORANGE, linestyle="--", label="Trung vị 489 triệu")
 axes[1].legend(frameon=False, fontsize=9)
 fig.tight_layout(w_pad=3)
@@ -159,8 +163,8 @@ missing_pct = [100 * sum(not r[key] for r in rows) / len(rows) for key, _ in fie
 axes[0].barh([x[1] for x in fields][::-1], missing_pct[::-1], color=ORANGE)
 for i, value in enumerate(missing_pct[::-1]): axes[0].text(value + .8, i, f"{value:.1f}%", va="center")
 axes[0].set_xlim(0, 65)
-axes[0].set_xlabel("Tỷ lệ thiếu (%)")
-axes[0].set_title("Dữ liệu còn thiếu sau xử lý")
+axes[0].set_xlabel("Tỷ lệ ô để trống (%)")
+axes[0].set_title("Giá trị để trống sau xử lý")
 brands = Counter(r["brand"] for r in rows).most_common(8)
 axes[1].barh([x[0] for x in brands][::-1], [x[1] for x in brands][::-1], color=TEAL)
 axes[1].set_xlabel("Số quan sát")

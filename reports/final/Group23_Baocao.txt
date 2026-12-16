@@ -1,0 +1,1058 @@
+      ĐẠI HỌC BÁCH KHOA HÀ NỘI
+
+
+
+
+   BÁO CÁO BÀI TẬP LỚN
+              MÔN HỌC: IT3190
+NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+                  TÊN ĐỀ TÀI
+
+    PHÂN TÍCH VÀ DỰ ĐOÁN
+       GIÁ XE Ô TÔ CŨ
+
+                   NHÓM 23
+     Sinh viên thực hiện        Mã sinh viên
+     Hoàng Văn Bình                 20235664
+     Lê Quang Lợi                   20235767
+     Ngô Thanh Thảo                 20235837
+     Nguyễn Minh Tiệp               20235845
+     Nguyễn Thị Khánh Vân           20235869
+
+
+
+
+                 Hà Nội, năm 2026
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN            IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+Tóm tắt và định hướng bài toán
+
+Phạm vi: xe đã qua sử dụng, 4–9 chỗ.
+Phương pháp: tự cài thuật toán cốt lõi bằng Python và NumPy.
+Sản phẩm: chương trình thu thập tin, dữ liệu có thể đối chiếu nguồn, công cụ huấn luyện, đánh giá
+và dự đoán.
+
+• Bài toán: Dự đoán giá rao bán xe ô tô cũ tại Việt Nam từ thông tin xe và khu vực. Giá giao dịch
+  thực tế chưa được thu thập.
+• Dữ liệu: Thu thập tin đăng từ Bonbanh, Xe Chợ Tốt và Oto.com.vn. Sau khi lọc, có 39.431 tin
+  được giữ và 1.564 tin bị loại hoặc cách ly. Tập hiện tại gồm 32.564 Train, 4.496 Validation và
+  2.371 Test tách lại từ dữ liệu lịch sử.
+• Mô hình: Hai baseline trung vị, Linear Regression, Ridge, Decision Tree, Random Forest và
+  KNN.
+• Kết quả hiện tại: Trên Validation, Random Forest 51 cây và độ sâu tối đa 60 đạt MAE 93,414
+  triệu VND, RMSE 751,159 triệu VND và R² 0,7073. KNN trọng số có MAE cao hơn nhưng
+  RMSE thấp hơn.
+• Giới hạn: Nhóm đã dùng Validation nhiều lần để chọn cấu hình nên kết quả trên tập này có thể
+  lạc quan. Tập Test 2.371 tin được tách từ dữ liệu Validation cũ đã dùng trong quá trình phát triển.
+  Cần đánh giá thêm bằng dữ liệu mới, độc lập để kiểm tra khả năng dự đoán của mô hình.
+
+Liên kết dự án:
+Google Colab: xem và chạy notebook của nhóm
+GitHub: mã nguồn và dữ liệu dự án
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                             2/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN   IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+Mục lục
+Nội dung                                                                     Trang
+PHẦN I. BÀI TOÁN
+ 1. Bài toán và quy trình hoạt động                                              4
+PHẦN II. THU THẬP VÀ XỬ LÝ DỮ LIỆU
+ 2. Dữ liệu và mô tả các trường                                                  5
+ 3. Làm sạch và bổ sung thông tin                                                6
+ 4. Khảo sát và chất lượng dữ liệu                                               8
+ 5. Chia tập và kiểm soát rò rỉ dữ liệu                                          9
+ 6. Tiền xử lý và tạo đặc trưng                                                 10
+PHẦN III. XÂY DỰNG VÀ ĐÁNH GIÁ MÔ HÌNH
+ 7. Baseline và thước đo đánh giá                                               11
+ 8. Hồi quy tuyến tính đa biến và Ridge                                         12
+ 9. Biến đổi log giá và kiểm tra hội tụ                                         13
+ 10. Cây quyết định hồi quy CART                                                14
+ 11. Rừng ngẫu nhiên hồi quy                                                    15
+ 12. KNN hồi quy                                                                16
+PHẦN IV. THIẾT KẾ THỰC NGHIỆM
+ 13. Thiết kế thực nghiệm                                                       17
+PHẦN V. KẾT QUẢ VÀ PHÂN TÍCH
+ 14. Kết quả so sánh mô hình                                                    18
+ 15. Kết quả tối ưu siêu tham số                                                19
+ 16. Phân tích sai số trên Validation                                           20
+PHẦN VI. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+ 17. Kết luận và hướng phát triển                                               21
+PHỤ LỤC VÀ TÀI LIỆU THAM KHẢO
+ Phụ lục. Kiến trúc và hướng dẫn tái lập                                        22
+ Tài liệu tham khảo và liên kết kết quả                                         23
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                            3/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN               IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+PHẦN I. BÀI TOÁN
+1. Bài toán và quy trình hoạt động
+1.1. Phát biểu bài toán
+Mỗi tin đăng cung cấp cặp (xi , yi ), trong đó xi là thông tin xe và yi > 0 là giá rao bán bằng VND.
+Cần xây dựng hàm hồi quy fθ để ước lượng:
+
+                             ybi = fθ (xi ),   θ được học từ dữ liệu Train.
+
+Nhóm chọn cấu hình dựa trên MAE của tập Validation. Tập Test cuối không được dùng để chọn
+thuật toán, điều chỉnh siêu tham số hoặc xây dựng quy tắc làm sạch dựa trên sai số của chính tập đó.
+1.2. Phạm vi và các giả định
+
+• Xe đã qua sử dụng, từ 4 đến 9 chỗ; xe mới và xe khách ngoài phạm vi bị loại.
+• Thông tin tại thời điểm quan sát được dùng để tạo đặc trưng; tuổi xe tính theo UTC+7. Khi định
+  giá mới, dùng thời điểm định giá do người dùng nhập.
+• Giá trong dữ liệu là giá người bán đưa ra trong tin đăng, có thể khác giá giao dịch thực tế. Những
+  thông tin chưa thu thập được, như lịch sử tai nạn, ngập nước hoặc bảo dưỡng, cũng có thể ảnh
+  hưởng đến giá xe.
+• Mỗi tin đăng có mã riêng, nhưng một chiếc xe có thể được đăng nhiều lần hoặc trên nhiều trang
+  web với các mã khác nhau. Vì vậy, chỉ dựa vào mã tin chưa đủ để xác định chắc chắn các tin có
+  nói về cùng một chiếc xe hay không.
+
+1.3. Luồng xử lý
+
+
+                  Thu thập tin đăng → lưu dữ liệu gốc, thời điểm và trạng thái thu thập
+
+
+
+                 Chuẩn hóa và lọc dữ liệu → gắn cờ bất thường → cách ly mẫu xung đột
+
+
+
+                   Tạo phiên bản dữ liệu → chia nhóm → xác định tiền xử lý từ Train
+
+
+
+                   Huấn luyện mô hình → chọn cấu hình trên Validation → lưu kết quả
+
+
+
+                     Đánh giá trên Validation → phân tích sai số → dự đoán xe mới
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                               4/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN             IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+PHẦN II. THU THẬP VÀ XỬ LÝ DỮ LIỆU
+2. Dữ liệu và mô tả các trường
+2.1. Nguồn và phiên bản dữ liệu
+Sau khi lọc, tập dữ liệu có 39.431 tin đăng, được thu thập từ ba trang web:
+• Bonbanh: 18.118 tin – bonbanh.com.
+• Xe Chợ Tốt: 16.318 tin – xe.chotot.com.
+• Oto.com.vn: 4.995 tin – oto.com.vn.
+Các tin được thu thập từ ngày 12/11 đến ngày 10/12/2026 theo UTC+7. Kết quả phản ánh các tin
+đăng trong giai đoạn thu thập này; chưa đủ cơ sở để kết luận về biến động giá trong nhiều tháng
+hoặc nhiều năm.
+2.2. Các nhóm thông tin
+
+Nhóm                 Trường chính                            Vai trò
+Định danh            source, listing_id, group_id,           Chia tập, loại trùng, truy vết; không
+                     observation_id                          đưa vào đặc trưng.
+Nhãn                 price                                   Giá rao bán (VND) cần dự đoán;
+                                                             không dùng làm đầu vào.
+Hãng và dòng xe brand, model, trim                           Xác định hãng, dòng, phiên bản; mã
+                                                             hóa thành đặc trưng phân loại.
+Năm và số km         year, mileage, crawl_time               Tính tuổi xe từ năm sản xuất và thời
+                                                             điểm thu thập; dùng số km và km/năm
+                                                             làm đặc trưng.
+Kỹ thuật             fuel, transmission, body_type,          Thông số xe. Dung tích thiếu nghĩa là
+                     seats, engine_capacity_l,               chưa biết; xe điện không áp dụng dung
+                     engine_capacity_status                  tích động cơ đốt trong.
+Bối cảnh             origin, location, seller_type           Xuất xứ, khu vực và người bán.
+Tình trạng xe        condition                               Cho biết xe mới hay đã qua sử dụng;
+                                                             chỉ giữ xe cũ để huấn luyện.
+Truy vết dữ liệu     quality_flags, source_file,             Ghi dấu hiệu cần kiểm tra, thông tin đã
+                     response_file, url                      bổ sung và vị trí dữ liệu gốc; không
+                                                             đưa trực tiếp vào ma trận đặc trưng.
+
+2.3. Quản lý phiên bản
+Dữ liệu gốc được lưu lại để có thể đối chiếu. Khi thay đổi quy tắc làm sạch hoặc bổ sung thông tin,
+nhóm tạo một phiên bản dẫn xuất mới và lưu riêng cùng mã nhận diện. File manifest.json ghi
+phiên bản nguồn, quy tắc xử lý và mã băm SHA-256 của các file liên quan. Khi sử dụng lại, chương
+trình đối chiếu mã băm để phát hiện file bị thay đổi; danh sách loại và thông tin nguồn giúp kiểm tra
+cách tạo ra tập dữ liệu.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                             5/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN                IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+3. Làm sạch và bổ sung thông tin
+3.1. Luồng làm sạch và bổ sung thông tin
+Chương trình áp dụng các quy tắc cho từng tin, đồng thời lưu dữ liệu gốc và thông tin xử lý để đối
+chiếu. Các bước chính gồm:
+1. Chuẩn hóa: thống nhất cách biểu diễn chữ và những tên đã có trong bảng đối chiếu; ví dụ
+   “CX-5” thành “CX5” với hãng Mazda.
+2. Bổ sung khi có căn cứ: tìm số chỗ trong nội dung tin đăng hoặc dung tích từ tài liệu phù hợp;
+   nếu chưa đủ căn cứ thì để trống.
+3. Lọc và kiểm tra: chọn xe cũ 4–9 chỗ, cách ly tin có mâu thuẫn quan trọng hoặc nghi trùng giữa
+   các tập; ghi lại lý do và đánh dấu các giá trị cần xem lại.
+4. Chuẩn bị đầu vào mô hình: sau khi xác định các tập, học trung vị và các tham số tiền xử lý từ
+   Train; dùng các tham số này cho Validation, Test và dự đoán.
+Việc rà soát bổ sung được thực hiện trên các tập lịch sử và giữ nguyên vai trò Train, Validation, Test.
+Các quy tắc và thông tin thay đổi được ghi lại để đối chiếu; tham số tiền xử lý học từ Train được lưu
+cùng mô hình. Mục 3.2–3.5 giải thích các trường hợp cần chú ý.
+3.2. Quy tắc lọc, cách ly và lý do
+Xe mới, xe ngoài khoảng 4–9 chỗ hoặc chưa xác định được thông tin cần thiết không được đưa vào
+tập này. Với các tin có giá, năm hoặc số chỗ mâu thuẫn với mô tả, chương trình ghi lý do và cách ly
+theo quy tắc tương ứng. Tin nghi trùng giữa các tập cũng được cách ly để kiểm tra, chưa kết luận
+chắc chắn là cùng một xe.
+Lý do loại/cách ly nổi bật                                                          Số quan sát gắn lý do
+Giá xung đột với mô tả                                                                                  583
+Số chỗ xung đột với mô tả                                                                               427
+Ứng viên trùng chéo tập chưa xác minh                                                                   370
+Năm sản xuất xung đột với mô tả                                                                         178
+Giá mơ hồ trong mô tả                                                                                    31
+Tổng 1.564 quan sát bị loại/cách ly. Một quan sát có thể có nhiều lý do; không cộng các dòng trên để suy ra
+số tin riêng biệt.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                                     6/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN            IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+3.3. Kilomet và giá trị thiếu
+Kilomet thiếu khác kilomet bằng 0. Số kilomet không thống nhất giữa các thông tin của tin đăng
+(conflict) hoặc bằng 0 nhưng chưa xác minh (zero_unverified) được để thiếu ở đầu vào mô hình;
+giá trị gốc và dấu hiệu cần kiểm tra vẫn được giữ. Ví dụ, “25 km” không tự đổi thành 25.000 km.
+Khi tạo đầu vào, giá trị thiếu được thay bằng trung vị học từ Train và có thêm biến cho biết ban đầu
+giá trị bị thiếu; đây là giá trị thay thế, không phải số kilomet thực tế.
+3.4. Quy tắc bổ sung thông tin
+Số chỗ có thể được bổ sung khi thông tin từ mô tả hoặc nguồn thông số đủ rõ. Với động cơ, tập hiện
+tại bổ sung 25 tin từ tài liệu tham chiếu, yêu cầu khớp hãng, dòng, đời xe, phiên bản và các điều
+kiện liên quan; không suy ra chỉ từ năm sản xuất. Chẳng hạn, biết xe sản xuất năm 2019 chưa đủ để
+gán dung tích. Đường dẫn, bản chụp nguồn và quy tắc được lưu; giá trị bổ sung vẫn là suy luận theo
+tài liệu, chưa xác minh từng xe qua số VIN.
+3.5. Những gì còn cần kiểm tra
+Còn 90 tin được đánh dấu kilomet cao, với giá trị lớn nhất 97.680.000 km. Dấu này chỉ cho biết tin
+cần kiểm tra, chương trình chưa tự loại tin khỏi tập mô hình. Giá cao nhất 66 tỷ đồng cũng cần đối
+chiếu với nguồn. Chưa đủ căn cứ để kết luận mọi bản ghi đã được làm sạch hoàn toàn hoặc mọi giá
+trị cực đoan đều sai.
+Nguồn:
+car_price_ml/feature_policy_20261211.py;preprocessing.py;data/ml/.../engine_enrichments.csv.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                            7/23
+NHÓM 23             |   BÁO CÁO BÀI TẬP LỚN                                       IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+4. Khảo sát và chất lượng dữ liệu
+                                     Ba nguồn dữ liệu                                                                 Giá lệch phải, có đuôi dài
+                                                                                                                                                       Trung vị 489 triệu
+ Bonbanh                                                               18,118                      4000
+
+
+
+
+                                                                                     Số quan sát
+                                                                                                   3000
+ Chợ Tốt                                                         16,318
+                                                                                                   2000
+
+
+     Oto                     4,995                                                                 1000
+
+                                                                                                      0
+           0            5000             10000          15000             20000                            101        102              103            104               105
+                                      Số quan sát được giữ                                                            Giá rao bán (triệu VND, trục log)
+
+
+Hình 1. Phân bố nguồn và giá của 39.431 quan sát được giữ. Trục giá log giúp quan sát cả xe giá thấp và xe
+giá rất cao; vẫn cần kiểm tra các giá trị bất thường.
+                                Giá trị để trống sau xử lý                                                           Tám nhãn hãng có nhiều mẫu nhất
+
+   Dung tích                                                              54.0%                       Toyota
+                                                                                                     Hyundai
+  Người bán                                                        48.3%
+                                                                                                          Ford
+   Phiên bản                                                     45.4%                                    Kia
+
+     Xuất xứ                    14.9%                                                Mercedes Benz
+                                                                                                   Mitsubishi
+     Kilomet                  13.1%
+                                                                                                      Mazda
+ Kiểu thân xe            9.1%                                                                        VinFast
+
+                0       10           20         30         40     50         60                                  0    2000           4000           6000             8000
+                                          Tỷ lệ ô để trống (%)                                                                      Số quan sát
+
+
+Hình 2. Tỷ lệ ô để trống và hãng có nhiều mẫu nhất. Ô dung tích trống gồm cả xe điện không áp dụng; tên
+hãng có thể khác nhau tùy cách viết trong dữ liệu nguồn.
+
+Chỉ tiêu                                                                             Giá trị Hàm ý
+Trung vị giá / trung bình giá                                             489 / 785,17 triệu Giá trung bình bị kéo lên bởi một số xe
+                                                                                             giá cao.
+Tuổi xe trung vị / lớn nhất                                                      6 / 44 năm Các đời xe xa nhau có thể khác cấu
+                                                                                             hình.
+Kilomet thiếu                                                               5.176 (13,13%) Điền bằng trung vị Train và ghi nhận
+                                                                                             giá trị ban đầu bị thiếu.
+Dung tích để trống                                                                   21.304 Trong đó 1.604 xe điện không áp
+                                                                                             dụng; 19.700 thiếu ở xe còn lại.
+Các tỷ lệ và biểu đồ ở trang này dùng toàn bộ tập dữ liệu để mô tả; không dùng thống kê toàn bộ để học tham
+số tiền xử lý.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                                                                                                   8/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN            IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+5. Chia tập và kiểm soát rò rỉ dữ liệu
+5.1. Phân vai thực nghiệm hiện tại
+
+Tập                                      Số mẫu      Tỷ lệ Mục đích
+Train                                     32.564 82,58% Học tham số tiền xử lý và mô hình.
+Validation                                 4.496 11,40% Chọn thuật toán và siêu tham số.
+Test tách lại                              2.371 6,01% Dành riêng; chưa dùng để đánh giá
+                                                        trong lượt tối ưu mới.
+Cách chia tập có mã group‐3a65f6f44dbb8282. Nhóm gọi đây là tập Test tách lại: 2.371 mẫu được
+lấy từ tập Validation cũ, không phải tập Test mới được thu thập độc lập. Tỷ lệ trên có được do giữ
+nguyên Train và tổ chức lại Validation cũ; không phải một phép chia 70/15/15 mới. Tỷ lệ
+70/15/15 và seed 42 là mặc định của công cụ chia tập ở giai đoạn đầu.
+5.2. Bảo vệ nhóm và lịch sử sử dụng
+Các tin cùng nhóm được giữ trong một tập; danh sách mã và vai trò được lưu lại. Sổ theo dõi hỗ trợ
+kiểm tra trước khi huấn luyện, dựa trên các nhóm Test đã được ghi nhận. Các tin nghi nói về cùng
+xe cần được xem xét hoặc cách ly để tránh xuất hiện ở nhiều tập. Tuy nhiên, chỉ dựa vào
+source/listing_id chưa thể nhận diện đầy đủ các tin trùng xe.
+
+5.3. Lịch sử ảnh hưởng đến tính độc lập
+
+• Validation hiện tại đã được dùng lặp lại để thử k, độ sâu, số cây, điều chuẩn và biến đổi mục tiêu.
+  Kết quả chọn tốt nhất có thể lạc quan.
+• 2.371 mẫu Test tách lại được hình thành từ dữ liệu Validation lịch sử đã có ảnh hưởng tới phát
+  triển. Dù không được dùng để huấn luyện hiện tại, chúng không phải Test độc lập hoàn toàn.
+• Nhóm đã từng xem kết quả trên một số tập Test trước đây. Không dùng kết quả của mô hình và
+  dữ liệu cũ để khẳng định chất lượng của Forest mới.
+• Bộ dữ liệu dự phòng chưa được đánh giá chỉ có thể dùng làm Test độc lập sau khi chốt chính sách
+  và kiểm tra các nhóm trùng.
+
+Quy trình đánh giá tiếp theo: chốt cấu hình và chính sách trước khi thu thập dữ liệu mới; loại nhóm
+từng thấy, huấn luyện trên phần dữ liệu được phép rồi đánh giá Test mới một lần.
+
+Nguồn:
+data/partitions/group‐3a65f6f44dbb8282‐retrospective‐v3/manifest.json;car_price_ml/usage.py.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                             9/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN               IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+6. Tiền xử lý và tạo đặc trưng
+6.1. Đặc trưng số
+Quy trình dùng năm đặc trưng số: tuổi xe, kilomet, kilomet/năm, dung tích động cơ và số chỗ. Tuổi
+được tính theo năm lịch:
+                                age = year(tUTC+7 ) − yearsản xuất .
+Đây không phải tuổi chính xác đến ngày. Nếu kilomet có và tuổi dương thì km/year = km / age; với
+tuổi 0, kilomet/năm được để thiếu để tránh chia cho 0.
+                                                 eij = mj nếu thiếu, ngược lại giữ xij , đồng thời
+Với mỗi cột số j, học trung vị mj từ Train. Dùng x
+thêm cờ qij = 1 khi đầu vào thiếu. Sau đó:
+
+                              eij − µj
+                              x
+                      zij =            ,   µj , σj chỉ tính trên Train đã điền thiếu.
+                                 σj
+
+Độ lệch chuẩn dùng ddof=0; cột có độ lệch chuẩn bằng 0 dùng mẫu số 1. Cột không có giá trị quan
+sát nào dùng giá trị mặc định 0. Với mô hình KNN hiện lưu, trung vị kilomet Train là 62.000 km;
+đây là giá trị điền thống kê, không phải kilomet thật của xe thiếu dữ liệu.
+6.2. Đặc trưng phân loại
+Mười trường phân loại gồm hãng, dòng, phiên bản, nhiên liệu, hộp số, thân xe, xuất xứ, khu vực,
+loại người bán và trạng thái dung tích. Mã hóa one-hot biểu diễn các giá trị phân loại bằng các cột
+0/1. Có ba trạng thái riêng: MISSING cho thiếu, OTHER cho giá trị đã gặp nhưng dưới 50 mẫu Train
+trong các thực nghiệm này, và UNKNOWN cho giá trị chưa gặp trong Train. Xe điện có trạng thái dung
+tích not_applicable (không áp dụng).
+6.3. Số cột đặc trưng và chống rò rỉ dữ liệu
+Trong thực nghiệm hiện tại, sau tiền xử lý, mỗi xe được biểu diễn bằng 359 cột đặc trưng. Số cột
+này gồm các đặc trưng số, dấu hiệu thiếu và các cột one-hot. Với trường hãng xe, mỗi hãng xuất
+hiện ít nhất 50 lần trong Train có một cột riêng; các hãng hiếm được đưa vào OTHER. Nếu dùng tập
+Train khác, số hãng hoặc giá trị đủ ngưỡng có thể thay đổi, nên số cột cũng có thể khác. Giá trị chưa
+gặp trong Train được đưa vào UNKNOWN, không tạo thêm cột khi dự đoán.
+Chống rò rỉ dữ liệu: nếu dùng Validation hoặc Test để tính trung vị, chuẩn hóa hay chọn các giá trị
+tạo cột, thông tin của tập đánh giá sẽ ảnh hưởng đến quá trình xây dựng mô hình và kết quả có thể
+lạc quan. Vì vậy, các giá trị này chỉ được xác định từ Train; Validation, Test và xe mới dùng lại cùng
+bộ tiền xử lý đã lưu. Trong kiểm định chéo, mỗi lượt chỉ học tiền xử lý từ phần huấn luyện của lượt
+đó. Giá rao là nhãn cần dự đoán, không được dùng làm đầu vào; ID, URL, ảnh và mô tả cũng không
+đưa trực tiếp vào mô hình. Mô tả có thể được dùng để làm sạch dữ liệu và lưu căn cứ đối chiếu.
+Nguồn: car_price_ml/preprocessing.py;feature_policy_20261211.py.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                             10/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN               IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+PHẦN III. XÂY DỰNG VÀ ĐÁNH GIÁ MÔ HÌNH
+7. Baseline và thước đo đánh giá
+7.1. Hai baseline trung vị
+Baseline toàn cục trả cùng một giá trị cho mọi xe:
+
+                                      yb = median{yi : i ∈ Train}.
+
+Baseline nhóm dùng trung vị giá theo cặp (hãng, dòng xe) khi có ít nhất 20 mẫu Train; nếu không
+đủ, dùng trung vị hãng có ít nhất 20 mẫu, sau đó là trung vị toàn Train. Các baseline là mốc so sánh
+để xác định mô hình phức tạp có cải thiện so với một quy tắc đơn giản hay không.
+7.2. Các chỉ số
+Với n mẫu đánh giá, yi là giá rao được ghi nhận, ybi là giá dự đoán và y là giá rao trung bình của tập
+đánh giá:
+
+                                             1X
+                                                    n
+                                       MAE =       |yi − ybi |,
+                                             n i=1
+                                             v
+                                             u n
+                                             u1 X
+                                      RMSE = t        (yi − ybi )2 ,
+                                               n i=1
+                                                 P
+                                                     (yi − ybi )2
+                                        R = 1 − Pi
+                                         2
+                                                                  .
+                                                    i (yi − y)
+                                                                2
+
+
+• MAE là tiêu chí chính: dễ diễn giải thành mức sai lệch tiền trung bình; ít nhạy với sai số cực lớn
+  hơn RMSE.
+• RMSE: phạt mạnh các trường hợp dự đoán lệch rất lớn, hữu ích để nhận ra rủi ro ở xe đắt hoặc
+  nhãn bất thường.
+• R²: so phần dư bình phương với dự đoán trung bình của tập đánh giá. Có thể âm; không phải tỷ
+  lệ phần trăm dự đoán đúng.
+Các chỉ số được tính trên giá VND gốc; bảng trình bày MAE/RMSE theo triệu VND. R² không xác
+định khi mẫu quá ít hoặc giá rao của các mẫu đều như nhau. Các dự đoán tuyến tính không dương
+được giữ khi tính chỉ số, không tự động thay bằng 0.
+7.3. Chỉ số chẩn đoán bổ sung
+Trung vị sai số tuyệt đối mô tả mức sai số ở giữa; P90 là mức mà 90% sai số tuyệt đối không vượt
+quá. Tỷ lệ trong ±20% giá rao được tính bằng #{|yi − ybi | ≤ 0,2yi }/n. Đây là tỷ lệ dự đoán nằm
+trong khoảng sai lệch quy định.
+Nguồn: car_price_ml/models/baseline/model.py;evaluation.py.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                              11/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN               IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+8. Hồi quy tuyến tính đa biến và Ridge
+8.1. Mô hình và hàm mất mát
+Sau tiền xử lý, mỗi xe có vector xi ∈ Rp . Mô hình có dạng ybi = x⊤
+                                                                  i w + b, với w là các trọng số và b
+là hệ số chặn. Hai biến thể khác nhau bởi hệ số điều chuẩn λ:
+                                            1
+                                J(w, b) =     ∥Xw + b1 − y∥22 + λ∥w∥22 .
+                                            n
+Không Ridge dùng λ = 0; Ridge dùng λ > 0 để hạn chế độ lớn của các trọng số w. Phương pháp
+Ridge được trình bày trong tài liệu tham khảo [4]. Hệ số chặn b không chịu điều chuẩn. Hàm mục
+tiêu trong chương trình không có hệ số 1/2, do đó gradient chứa hệ số 2.
+8.2. Batch Gradient Descent tự cài
+Đặt e = Xw + b1 − y, gradient là:
+                                       2 ⊤                 ∂J   2X
+                              ∇w J =     X e + 2λw,           =     ei .
+                                       n                   ∂b   n i
+
+Mỗi vòng cập nhật toàn bộ Train:
+                                                                  ∂J
+                                  w ← w − η∇w J,        b←b−η        .
+                                                                  ∂b
+Trong các thực nghiệm, η = 0,03 và điều kiện hội tụ là chuẩn Euclid của gradient trọng số và hệ số
+chặn không vượt 10−6 . Huấn luyện giá gốc dùng ytriệu = yVND /106 để hạn chế độ lớn số học. Khi
+khởi tạo, chương trình tách trung bình giá rồi cộng lại vào hệ số chặn khi lưu.
+8.3. Điều chuẩn có ý nghĩa gì?
+Mã hóa hãng, dòng, phiên bản và các thuộc tính liên quan có thể tạo các cột tương quan hoặc phụ
+thuộc tuyến tính. Ridge có thể làm nghiệm ổn định hơn, nhưng cũng có thể tăng sai lệch của mô
+hình. Giá trị λ phù hợp phụ thuộc thang đo đặc trưng, hàm mục tiêu và dữ liệu; không thể kết luận
+Ridge luôn tốt hơn hoặc kém hơn chỉ từ một cấu hình.
+8.4. Giới hạn
+Quan hệ tuyến tính cộng có thể không mô tả đủ tương tác hãng–dòng–tuổi xe và mức giảm giá khác
+nhau giữa các phân khúc. Với mục tiêu giá gốc, một số dự đoán không dương và sai số còn cao dù
+thuật toán đã hội tụ; hội tụ tối ưu hóa không đồng nghĩa dự đoán tốt.
+Nguồn: car_price_ml/models/linear/model.py;models/linear/ordinary/;models/linear/ridge/.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                            12/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN               IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+9. Biến đổi log giá và kiểm tra hội tụ
+9.1. Học trên log giá
+Do một số xe có giá rất cao so với phần lớn còn lại, nhóm thử biến đổi giá rao:
+
+                        ui = log(yi,VND /106 ),     ybi,VND = 106 exp(x⊤
+                                                                       i w + b).
+
+Học bình phương sai số trên log giảm ảnh hưởng tương đối của những giá rất lớn và bảo đảm dự
+đoán dương sau phép exp. Cách này thay đổi hàm mục tiêu; sau khi đổi ngược từ log sang giá,
+nhóm chưa hiệu chỉnh sai lệch khi ước lượng giá trung bình. Các chỉ số vẫn được tính bằng VND
+sau khi đổi ngược.
+9.2. Tính nhiều bước GD tương đương
+Hàm mục tiêu là hàm bậc hai, nên có thể tính kết quả tương đương nhiều lần cập nhật mà không
+chạy tuần tự từng bước. Với vector tham số gộp θ và ma trận Hessian H = QΛQ⊤ , phép tính dùng
+thừa số (1 − ηλj )k . Nhóm tự cài cách tăng tốc này bằng numpy.linalg.eigh, rồi tính lại gradient
+trên Train để kiểm tra điều kiện dừng.
+
+Các số hàng triệu bước dưới đây là số cập nhật GD tương đương; chương trình không thực thi
+từng vòng lặp. Đây là cách tăng tốc tính toán, không chứng minh mô hình dự đoán tốt hơn trên dữ
+liệu mới.
+
+Cấu hình hội tụ                                                       MAE Val Chuẩn gradient cuối
+Giá gốc, không Ridge                                                    263,537           2,353 × 10−10
+Giá gốc, Ridge 0,01                                                     330,342            6,055 × 10−7
+Log giá, không Ridge                                                    154,283            9,037 × 10−7
+Log giá, Ridge 10−5                                                     154,354            5,851 × 10−7
+MAE: triệu VND. Log không Ridge và Ridge 10−5 đạt ngưỡng tại mốc kiểm tra 1.048.576 cập nhật tương
+đương từ khởi tạo. Giá gốc không Ridge đã chạy 10.000 vòng thật trước khi tiếp tục thêm 4.194.304 cập nhật
+tương đương.
+
+9.3. Trạng thái sử dụng
+Hai mô hình giá gốc đã được lưu để dùng qua dòng lệnh; biến thể log là thực nghiệm riêng, chưa
+tích hợp đầy đủ vào lệnh predict. Cần nối phép log/exp và kiểm tra lưu–tải trước khi triển khai.
+Nguồn: reports/linear_convergence_20261213/summary.json;reports/log_linear_converged_202612
+13/summary.json.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                                 13/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN                  IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+10. Cây quyết định hồi quy CART
+10.1. Tiêu chuẩn chọn phép chia
+CART có thể giải cả phân loại và hồi quy [1]; dự án dùng cây hồi quy. Với tập mẫu ở nút S, giá
+trung bình là y S và tổng sai số bình phương:
+                                                X
+                                       SSE(S) =    (yi − y S )2 .
+                                                     i∈S
+
+
+Thử đặc trưng j và ngưỡng t để tạo SL = {i : xij ≤ t}, SR = S \ SL . Chọn:
+
+                               (j ∗ , t∗ ) = arg min [SSE(SL ) + SSE(SR )] .
+                                               j,t
+
+
+Tại lá, dự đoán là trung bình giá Train trong lá. Vì vậy, nhiều xe đi tới cùng một lá sẽ nhận cùng giá
+dù kilomet hoặc năm được chỉnh nhưng chưa vượt điều kiện tách nút.
+10.2. Cài đặt và điều kiện dừng
+Chương trình sắp xếp từng cột, xét ngưỡng giữa hai giá trị khác nhau và dùng tổng tích lũy để tính
+SSE nhanh. Giá trung bình tại nút được trừ khỏi các nhãn để giảm sai số số học. Cây dừng khi đạt
+độ sâu tối đa, thiếu mẫu để chia, không đủ mẫu ở lá con, các nhãn bằng nhau hoặc mức cải thiện quá
+nhỏ.
+Trong dự án, ngưỡng cải thiện được định nghĩa:
+
+                                        SSE(S) − SSE(SL ) − SSE(SR )
+                               ∆(S) =                                .
+                                                    |S|
+
+Vì nhãn huấn luyện là triệu VND, min_impurity_decrease=100 có đơn vị (triệu VND)2 . Đây là cải
+thiện trung bình tại nút, không nhân thêm tỷ lệ số mẫu nút so với toàn bộ Train.
+10.3. Kết quả và kiểm soát độ phức tạp
+Cấu hình tốt nhất đã lưu: max_depth=55, min_samples_leaf=2, min_samples_split=2,
+max_features=None, ngưỡng cải thiện 100 và seed 42. MAE Validation 107,381 triệu VND. Lượt
+quét cắt cây xác định theo độ sâu; phương pháp được ghi trong kết quả đã lưu và có cấu hình được
+đối chiếu bằng cách huấn luyện độc lập. Không áp dụng suy luận tương đương này tùy ý cho rừng
+có chọn đặc trưng ngẫu nhiên.
+Nguồn:
+car_price_ml/models/tree/model.py;reports/tree_gain100_depth_1_100_20261213/summary.json.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                             14/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN            IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+11. Rừng ngẫu nhiên hồi quy
+11.1. Bootstrap và ngẫu nhiên đặc trưng
+Random Forest kết hợp nhiều cây CART hồi quy [2]. Mỗi cây lấy n mẫu Train có hoàn lại: một tin
+có thể được chọn nhiều lần và một số tin không được chọn. Tại mỗi nút, cây chỉ xét một tập đặc
+trưng ngẫu nhiên để giảm sự giống nhau giữa các cây. Dự đoán cuối:
+
+                                               1X
+                                                  T
+                                       yb(x) =       ht (x).
+                                               T t=1
+
+Chương trình dùng seed (giá trị khởi tạo ngẫu nhiên) để tái lập cách lấy mẫu và chọn đặc trưng. Với
+p = 359 và max_features=0.5, số đặc trưng được xét tại mỗi nút là ⌊0,5p⌋ = 179; không chọn một
+nửa mẫu đầu vào.
+11.2. Cấu hình tốt nhất đã quan sát
+
+Tham số                                           Giá trị
+n_estimators                                      51 cây
+max_depth                                         60, là trần độ sâu mỗi cây
+max_features                                      0,5
+min_samples_leaf / min_samples_split              2/2
+min_impurity_decrease / seed                      0 / 42
+Kết quả Validation: MAE 93,414 triệu, RMSE 751,159 triệu, R² 0,7073. Không phải mọi cây đều
+đạt độ sâu 60; nhiều nhánh có thể dừng sớm vì các điều kiện khác.
+11.3. Tối ưu thời gian quét
+Tại mỗi độ sâu, huấn luyện tối đa 100 cây, rồi lấy lần lượt 1–100 cây đầu tiên để đánh giá mọi số
+cây mà không huấn luyện lại từng rừng. Một cây nguồn chỉ được tái sử dụng chính xác khi độ sâu
+thực tế nhỏ hơn trần mới; các cây còn lại được huấn luyện lại với cùng mẫu bootstrap và seed.
+Không cắt tùy tiện rừng sâu rồi coi là rừng được huấn luyện độc lập ở mọi độ sâu.
+Đã có 46 độ sâu hoàn chỉnh, tương ứng 4.600 tổ hợp số cây–độ sâu. Độ sâu 55 mới chạy một phần;
+các độ sâu chưa hoàn tất không được coi là đã thử đủ. Cấu hình 51/60 mới lưu kết quả và dự đoán
+từng cây, chưa có gói mô hình đầy đủ để dùng qua lệnh dự đoán.
+Nguồn: car_price_ml/models/forest/model.py;scripts/sweep_forest_exact_depths_20261213.py.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                          15/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN            IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+12. KNN hồi quy
+12.1. Tìm những xe gần nhất
+KNN lưu ma trận Train sau tiền xử lý và giá tương ứng. Với xe mới x, tính khoảng cách Euclid tới
+mỗi xe Train:                                 v
+                                              uX
+                                              u p
+                                  d(x, xi ) = t (xj − xij )2 .
+                                                 j=1
+                                                                            P
+Lấy tập Nk (x) gồm k xe gần nhất. Biến thể trung bình đều dự đoán yb = k1       i∈Nk yi . Biến thể trọng
+số dùng:                       P
+                                  i∈N ai yi            1            1
+                           yb = P k         ,     ai =     hoặc        .
+                                   i∈Nk ai             di          d2i
+Nếu có mẫu có khoảng cách bằng 0 trong các lân cận đã chọn, chỉ lấy trung bình giá của các mẫu đó
+để tránh chia cho 0. Các trường hợp cùng khoảng cách được xử lý theo thứ tự mẫu Train để có thể
+tái lập kết quả.
+12.2. Chuẩn hóa và ý nghĩa của khoảng cách
+Kilomet và số chỗ có đơn vị rất khác nhau nên cần chuẩn hóa. One-hot cho phép tính khoảng cách
+trên biến phân loại, nhưng nhiều cột phân loại và tương quan hãng–dòng–phiên bản có thể làm sai ý
+nghĩa tương đồng. Khoảng cách nhỏ trong ma trận không bảo đảm hai xe tương đương về tình trạng
+thực tế.
+12.3. Lựa chọn k và cách gán trọng số
+Quét trung bình đều k = 1, 2, . . . , 100 cho kết quả tốt nhất theo MAE ở k = 2: 118,369 triệu VND.
+Khi thử k = 1, . . . , 20 với trọng số 1/d và 1/d2 , cấu hình tốt nhất là k = 5, trọng số 1/d: MAE
+110,120 triệu, RMSE 706,055 triệu và R² 0,7414. Vì cách gán trọng số thay đổi, hai giá trị k không
+mâu thuẫn nhau.
+12.4. Chi phí và trạng thái triển khai
+KNN gần như không tối ưu tham số ở bước huấn luyện nhưng phải giữ dữ liệu Train. Dự đoán bằng
+tìm kiếm chính xác có chi phí xấp xỉ O(nquery ntrain p); chương trình chia các xe cần dự đoán thành
+nhóm tối đa 32 xe để giới hạn RAM tạm. KNN trọng số đã được lưu để dùng qua dòng lệnh trong
+lượt chạy 20261212T182027_70d68c46. Nguyên lý lân cận gần có nguồn gốc từ các nghiên cứu
+nearest neighbor [3]; kết quả lý thuyết phân loại không được dùng để khẳng định sai số hồi quy của
+dự án.
+Nguồn: car_price_ml/models/knn/model.py;reports/knn_weighted_20261213/summary.json.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                                16/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN              IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+PHẦN IV. THIẾT KẾ THỰC NGHIỆM
+13. Thiết kế thực nghiệm
+13.1. Điều kiện so sánh
+Các kết quả chính dùng cùng phiên bản dữ liệu used‐cars‐v1‐d35c47b5b4f3a7ac, cách chia tập
+group‐3a65f6f44dbb8282, 32.564 mẫu Train và 4.496 mẫu Validation. Các tham số tiền xử lý được
+xác định từ Train; sau biến đổi, mỗi mẫu có 359 cột đặc trưng. Nhóm không học lại tham số bằng
+Validation và không đánh giá trên 2.371 mẫu Test tách lại trong các lượt tối ưu mới.
+Họ mô hình            Các hướng đã thử và phạm vi liên quan
+Baseline              Trung vị toàn cục; trung vị theo hãng/dòng, tối thiểu 20 mẫu và phương án dự
+                      phòng.
+Linear/Ridge          Giá gốc và log giá; tốc độ học; Ridge; tiếp tục đến ngưỡng gradient 10−6 . Lượt
+                      log hội tụ thử λ ∈ {0, 10−5 , 10−4 , 10−3 , 10−2 }.
+Decision Tree         Độ sâu 1–100 trong các lượt quét; số mẫu ở lá; ngưỡng cải thiện. Cây được
+                      chọn có ngưỡng giảm sai số 100 và độ sâu tối đa 55.
+Random Forest         46 mức sâu hoàn chỉnh: 49 và 56–100; ở mỗi mức có 1–100 cây. Các tỷ lệ đặc
+                      trưng và số mẫu ở lá khác có báo cáo riêng.
+KNN                   Trung bình đều k=1–100; trọng số 1/d, 1/d2 với k=1–20.
+
+13.2. Quy tắc lựa chọn
+Chọn cấu hình có MAE Validation thấp nhất trong những cấu hình đã chạy. Đồng thời xem RMSE
+và R² để so sánh sai số lớn và mức độ giải thích biến thiên giá. Không dùng số vòng hội tụ để xếp
+hạng cây hoặc KNN: các mô hình này không tối ưu bằng gradient như Linear Regression.
+13.3. Tái lập và kiểm tra triển khai
+Các tệp kết quả lưu mã nhận diện dữ liệu, cách chia tập, mã băm nguồn, seed, cấu hình, bộ tiền xử
+lý, mô hình hoặc dự đoán và các chỉ số. Khi dựng báo cáo, các dự đoán Forest 51/60 và KNN trọng
+số được đối chiếu với kết quả đã lưu; không huấn luyện lại. Bộ kiểm thử có kiểm tra gradient, chỉ
+số, nhóm không chồng, tiền xử lý chỉ học từ Train, phép chia cây và lưu–tải mô hình. Mốc 107 kiểm
+thử đạt là kết quả lịch sử, không phải số kiểm thử vừa chạy lại trên phiên bản hiện tại.
+Nguồn: reports/final/report_evidence.json;reports/final/evidence_results.json;tests/.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                             17/23
+NHÓM 23       |       BÁO CÁO BÀI TẬP LỚN                 IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+PHẦN V. KẾT QUẢ VÀ PHÂN TÍCH
+14. Kết quả so sánh mô hình
+
+Mô hình                                                                                  MAE     RMSE             R²
+Trung vị toàn cục                                                                    499,723   1.424,476 −0, 0525
+Trung vị nhóm                                                                        263,319   1.132,201  0,3351
+Linear giá gốc, không Ridge                                                          263,537   1.055,968  0,4216
+Ridge giá gốc, λ = 0, 01                                                             330,342   1.091,549  0,3820
+Linear log, không Ridge                                                              154,283   1.034,590  0,4448
+Ridge log, λ = 10−5                                                                  154,354   1.034,655  0,4447
+KNN trọng số, k=5                                                                    110,120     706,055  0,7414
+Decision Tree, depth 55                                                              107,381     798,398  0,6694
+Random Forest, 51 cây/depth 60                                                        93,414     751,159  0,7073
+Cùng 4.496 mẫu Validation; MAE/RMSE: triệu VND. Giá trị in đậm là tốt nhất trong các dòng trình bày theo
+từng chỉ số. Đây không phải kết quả trên Test độc lập.
+
+ Trung vị nhóm                                                                                         263.32
+
+
+     Linear log                                                      154.28
+
+
+     Ridge log                                                       154.35
+
+
+  KNN trọng số                                        110.12
+
+
+  Decision Tree                                      107.38
+
+
+ Random Forest                               93.41
+
+
+                  0             50          100                  150                200          250             300
+                                            MAE Validation (triệu VND) — càng thấp càng tốt
+
+
+Hình 3. So sánh MAE của các cấu hình chọn theo MAE và baseline nhóm. Hai mô hình tuyến tính log là biến
+thể thử nghiệm.
+
+14.1. Diễn giải
+Forest giảm MAE khoảng 64,52% so với baseline nhóm trên cùng Validation. KNN có RMSE thấp
+hơn Forest dù MAE cao hơn; do đó lựa chọn phụ thuộc mức ưu tiên sai lệch trung bình hay sai lệch
+rất lớn. Bảng này chọn một cấu hình mỗi họ theo MAE, không khẳng định KNN k=5 có RMSE nhỏ
+nhất trong mọi cấu hình KNN: k=1 trung bình đều từng đạt RMSE 653,633 triệu.
+14.2. Ý nghĩa thực tế
+MAE 93,414 triệu là sai số trung bình trên tập hiện có, không phải cam kết mỗi xe lệch không quá
+93 triệu. Dữ liệu có một số xe giá rất cao và một số giá rao cần rà soát; cần xem thêm sai số theo
+phân khúc và trên dữ liệu mới.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                                             18/23
+NHÓM 23                                   |    BÁO CÁO BÀI TẬP LỚN                                  IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+15. Kết quả tối ưu siêu tham số
+                                                  Số cây không cải thiện đơn điệu                                                                                 Vùng độ sâu 56–65 đã hoàn tất
+                                                                                                                                       95.5
+                             140                                                        Độ sâu 60
+
+
+
+
+                                                                                                       MAE thấp nhất trong 1–100 cây
+                                                                                        Độ sâu 62
+MAE Validation (triệu VND)
+
+
+
+
+                                                                                        Độ sâu 59
+                             130                                                                                                       95.0
+
+
+                             120                                                                                                       94.5
+
+                             110
+                                                                                                                                       94.0
+
+                             100
+                                                                                                                                       93.5
+
+                                   0             20        40            60        80        100                                                 56    57         58    59      60     61     62     63       64      65
+                                                                Số cây                                                                                                  Độ sâu tối đa của mỗi cây
+
+
+Hình 4. MAE Forest theo số cây và độ sâu tối đa. Mỗi điểm trên biểu đồ bên phải là MAE thấp nhất khi thử
+1–100 cây tại độ sâu đó.
+
+15.1. Random Forest
+Trong 4.600 tổ hợp đã hoàn tất, 51 cây với độ sâu tối đa 60 cho MAE nhỏ nhất. Tăng độ sâu hoặc số
+cây không làm sai số giảm đều. Độ sâu 56 tốt nhất tại 87 cây, MAE 95,450; độ sâu 62 tốt nhất tại 51
+cây, MAE 93,727; độ sâu 100 tốt nhất tại 98 cây, MAE 93,926 triệu. Các độ sâu 1–48 và 50–55
+chưa hoàn tất đủ nên không tuyên bố tối ưu trên toàn dải 1–100.
+Cấu hình 49 cây, độ sâu tối đa 60 có MAE 93,414535 triệu, chỉ cao hơn MAE của cấu hình 51 cây
+khoảng 198 đồng. Chênh lệch này rất nhỏ so với mức sai số của bài toán và chưa chứng minh khác
+biệt có ý nghĩa trên dữ liệu mới. Việc chọn 51 cây dựa trên điểm số quan sát, chưa phải kết luận
+thống kê.
+15.2. Cây và KNN
+Decision Tree được chọn có ngưỡng giảm sai số 100, độ sâu tối đa 55 và ít nhất 2 mẫu ở mỗi lá; cây
+nguồn đầy đủ có độ sâu thực tế 70. Độ sâu tối đa lớn hơn chưa chắc tạo thêm phép chia hữu ích.
+Với KNN, k nhỏ nhạy với các xe bất thường; k lớn có thể trộn các phân khúc và kéo dự đoán về giá
+trung bình. Trên Validation và trong các giá trị đã thử, k=2 tốt nhất với trung bình đều, k=5 tốt nhất
+khi dùng trọng số khoảng cách.
+                                               KNN: lựa chọn k phụ thuộc trọng số                                                                                  Hội tụ số học của Linear log
+                             160         Trung bình đều                                                                                100                                                                    Không Ridge
+                                                                                                                                                                                                              Ridge 10−5
+MAE Validation (triệu VND)
+
+
+
+
+                                         Trọng số 1/d
+                                                                                                      Chuẩn gradient (trục log)
+
+
+
+
+                                                                                                                                            −1
+                                         Trọng số 1/d²
+                                                                                                                                       10
+                             150
+                                                                                                                                       10−2
+                             140
+                                                                                                                                       10−3
+                             130
+                                                                                                                                       10−4
+
+                             120                                                                                                       10−5
+
+                             110                                                                                                       10−6
+
+                                   1 2             5           10             15              20                                                 100        101         102       103      104          105          106
+                                                          k — số xe lân cận                                                                                       Số cập nhật GD tương đương (trục log)
+
+
+Hình 5. KNN thay đổi theo k và cách gán trọng số; Linear log giảm chuẩn gradient theo số bước tương
+đương. Hội tụ số học và lựa chọn siêu tham số là hai vấn đề khác nhau.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                                                                                                                                                19/23
+NHÓM 23                             |   BÁO CÁO BÀI TẬP LỚN                            IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+16. Phân tích sai số trên Validation
+                                                Sai số lớn hơn ở nhóm xe đắt                                                               4.496 dự đoán Validation đã lưu
+                                                                                                                               105
+
+
+
+
+                                                                                         Giá Forest dự đoán (triệu VND, log)
+                                   Random Forest
+                             300
+MAE Validation (triệu VND)
+
+
+
+
+                                   KNN trọng số
+                                                                                                                               104
+
+                             200
+                                                                                                                               103
+
+
+                             100                                                                                               102
+
+
+                                                                                                                               101
+                               0
+                                   <500 triệu           500 triệu–<1 tỷ        ≥1 tỷ                                                 101     102             103               104       105
+                                                                                                                                             Giá rao quan sát (triệu VND, log)
+
+
+Hình 6. Phân tích từ dự đoán đã lưu của Forest 51/60 và KNN trọng số k=5; không huấn luyện thêm hay đánh
+giá Test. Đường đứt biểu thị giá dự đoán bằng giá rao được ghi nhận.
+
+Nhóm giá quan sát                                                                                                                                n MAE Forest MAE KNN
+Dưới 500 triệu                                                                                                                             2.234                38,112                48,374
+500 triệu đến dưới 1 tỷ                                                                                                                    1.426                61,976                74,959
+Từ 1 tỷ trở lên                                                                                                                              836               294,822               335,093
+Đơn vị: triệu VND. Phân nhóm theo giá rao được ghi nhận chỉ phục vụ phân tích sai số; không dùng để chọn
+mô hình khi chưa biết giá xe mới.
+
+16.1. Sai số điển hình và phần đuôi
+Forest có trung vị sai số tuyệt đối 31,130 triệu, P90 176,899 triệu; khoảng 84,81% mẫu nằm trong
+±20% giá rao. KNN tương ứng 38,788 triệu, 208,304 triệu và 79,96%. RMSE lớn hơn MAE nhiều
+cho thấy có một số sai số lớn; xe đắt và nhãn bất thường cần rà soát riêng, không tự loại chỉ vì mô
+hình dự đoán kém.
+16.2. Dữ liệu thiếu và khả năng tổng quát
+Validation có 462 mẫu thiếu kilomet và 4.034 mẫu có kilomet. MAE Forest ở hai nhóm là 169,634
+và 84,685 triệu; chênh lệch quan sát này chưa đủ để kết luận việc thiếu kilomet là nguyên nhân trực
+tiếp. Cần kiểm tra thêm phân bố hãng, giá và đời xe. Các giá trị hiếm hoặc chưa gặp cũng có thể
+làm giảm chất lượng.
+Nguồn:
+reports/final/report_evidence.json;reports/knn_weighted_20261213/validation_predictions.csv.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                                                                                                                    20/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN             IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+PHẦN VI. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+17. Kết luận và hướng phát triển
+17.1. Kết quả đã đạt
+Nhóm đã xây dựng quy trình từ thu thập tin đăng, chuẩn hóa, quản lý phiên bản dữ liệu, chia tập và
+tiền xử lý đến huấn luyện, đánh giá và dự đoán. Các thuật toán chính được tự cài bằng
+Python/NumPy. Từ bộ dữ liệu Bonbanh ban đầu trong báo cáo tiến độ, dữ liệu tăng lên 39.431 tin từ
+nhiều nguồn; bài toán vẫn là dự đoán giá rao bán xe cũ 4–9 chỗ.
+Trên cùng Validation, Forest 51 cây, độ sâu tối đa 60 có MAE thấp nhất trong các cấu hình đã thử;
+KNN trọng số có RMSE thấp hơn cấu hình Forest đó và đã có bộ mô hình để sử dụng. Linear log
+cải thiện rõ so với Linear giá gốc trong các thử nghiệm hiện tại, nhưng còn cần hoàn thiện quy trình
+dự đoán.
+17.2. Các giới hạn chưa giải quyết
+
+1. Đánh giá: Validation đã được dùng nhiều lần; tập Test tách lại từng ảnh hưởng đến quá trình
+   phát triển. Chưa có điểm Test độc lập cho Forest tốt nhất mới.
+2. Giá rao và thông tin xe: giá rao có thể khác giá giao dịch; dữ liệu còn thiếu thông tin tình trạng
+   thực tế. Số kilomet hoặc dung tích được suy luận hay điền thay thế không thay cho việc kiểm tra
+   xe.
+3. Dữ liệu và ngoại lệ: nhiều tin thiếu phiên bản, người bán hoặc dung tích; một số kilomet cực
+   cao chỉ được đánh dấu và vẫn có thể ảnh hưởng đến bộ chuẩn hóa và mô hình. Các cách viết tên
+   khác nhau và tin đăng lại trên nhiều nguồn chưa được xử lý hoàn toàn.
+4. Độ phủ và thời gian: thu thập trong khoảng ngắn, phân bố nguồn/hãng/khu vực không đồng
+   đều. Chưa chứng minh dự báo được thay đổi thị trường dài hạn.
+5. Bàn giao: cấu hình Forest tốt nhất chưa có bộ mô hình dùng qua dòng lệnh; notebook Drive
+   chưa được xác minh đồng bộ. Một số README và báo cáo cũ ghi kết quả lịch sử, cần đọc đúng
+   phiên bản.
+
+17.3. Các bước ưu tiên
+Trước hết rà soát các số kilomet cực lớn, giá bất thường và tin nghi trùng dựa trên thông tin nguồn;
+chốt quy tắc xử lý trước lần huấn luyện tiếp theo. Sau đó thu thập tập Test mới sau thời điểm chốt
+dữ liệu, không trùng nhóm tin với dữ liệu phát triển, và cố định cấu hình trước khi đánh giá. Hoàn
+thiện mô hình Forest và hồi quy tuyến tính log, kiểm tra lưu–tải và đồng bộ notebook dùng chung.
+Khi có lịch sử đủ dài, bổ sung đánh giá theo thời gian, sai số theo phân khúc và độ bất định dự đoán.
+
+Kết quả hiện tại phục vụ nghiên cứu, so sánh thuật toán và minh họa quy trình. Giá dự đoán cần
+được xem cùng chất lượng đầu vào, nhóm xe và sai số đã quan sát; chưa phải giá giao dịch được
+xác nhận.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                            21/23
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN              IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+Phụ lục. Kiến trúc và hướng dẫn tái lập
+Thành phần               Nhiệm vụ
+car_crawler/             Thu thập và phân tích trang; quản lý yêu cầu HTTP, thử lại và điểm tiếp tục.
+car_price_ml/            Làm sạch, tiền xử lý, chia tập, huấn luyện, đánh giá, dự đoán và theo dõi dữ
+                         liệu.
+models/                  Các thư mục baseline, linear/ordinary, linear/ridge, tree, forest, knn.
+data/                    Dữ liệu gốc, dữ liệu dẫn xuất, cách chia tập, chất lượng và nguồn tham chiếu.
+experiments/             Thông tin dữ liệu, cách chia tập, cấu hình, dự đoán và kết quả từng lượt chạy.
+saved_models/            Mô hình, bộ tiền xử lý và quy tắc đầu vào đã lưu.
+reports/;                Bảng kết quả, hình, báo cáo và notebook chia sẻ.
+notebooks/
+
+A.1. Khôi phục môi trường và dự đoán
+Nhánh full‐project‐data‐20261213 chứa mã nguồn, dữ liệu và kết quả đã lưu; sáu tệp lớn sử
+dụng Git LFS. Máy nhận cần quyền truy cập kho mã và Git LFS để tải đầy đủ. Python 3.11 và các
+phiên bản trong requirements‐ml.lock.txt phục vụ tái lập. Ví dụ PowerShell, chạy từ thư mục
+gốc đã tải đầy đủ:
+ python ‐m venv .venv
+ & '.\.venv\Scripts\python.exe' ‐m pip install ‐r requirements‐ml.lock.txt
+ & '.\.venv\Scripts\python.exe' ‐m car_price_ml predict ‐‐run‐id 20261212T182027_70d68c46 ‐‐input
+     examples/predict_car.json
+
+
+Đầu vào JSON khai báo tình trạng, thông số xe và valuation_time; kilomet thiếu dùng null, khác
+0. JSON không có chú thích //. Lệnh trên dùng KNN trọng số đã lưu; cấu hình Forest tốt nhất chưa
+được đóng gói để dùng qua lệnh dự đoán.
+A.2. Tái tạo hình trong báo cáo
+ $env:CAR_REPORT_FIGURES_ONLY = '1'
+ & '.\.venv\Scripts\python.exe' reports/final/build_assets.py
+ Remove‐Item Env:CAR_REPORT_FIGURES_ONLY
+
+
+Chương trình chỉ đọc dữ liệu và dự đoán Validation đã lưu, đối chiếu chỉ số và dựng hình. Tệp
+report_evidence.json ghi nguồn dữ liệu và mã băm. Không cần huấn luyện lại hàng nghìn cấu
+hình để xem các kết quả báo cáo.
+A.3. Notebook Colab
+Liên kết dự án nằm ở trang 2 và trang 23. Notebook là bản chia sẻ, không tự đồng bộ với thay đổi
+trên máy hoặc Git; chưa xác minh nội dung Drive hiện khớp nhánh kết quả mới. Cần cấp quyền
+xem cho giảng viên và kiểm tra môi trường chạy chứa đúng dữ liệu, mô hình cần minh họa. Việc
+mở link không đồng nghĩa mọi kết quả đã lưu đều được nhúng sẵn.
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                              22/23
+NHÓM 23     |    BÁO CÁO BÀI TẬP LỚN               IT3190 – NHẬP MÔN HỌC MÁY VÀ KHAI PHÁ DỮ LIỆU
+
+
+Tài liệu tham khảo và liên kết kết quả
+Tài liệu tham khảo
+[1] L. Breiman, J. H. Friedman, R. A. Olshen và C. J. Stone (1984). Classification and Regression Trees.
+Chapman & Hall/CRC. Bản xem trước của nhà xuất bản.
+[2] L. Breiman (2001). “Random Forests.” Machine Learning, 45, 5–32. DOI: 10.1023/A:1010933404324.
+Bản PDF tác giả.
+[3] T. M. Cover và P. E. Hart (1967). “Nearest Neighbor Pattern Classification.” IEEE Transactions on
+Information Theory, 13(1), 21–27. PDF trên trang tác giả. Tham khảo nguyên lý nearest neighbor; bài gốc
+nghiên cứu phân loại.
+[4] A. E. Hoerl và R. W. Kennard (1970). “Ridge Regression: Biased Estimation for Nonorthogonal
+Problems.” Technometrics, 12(1), 55–67. DOI: 10.1080/00401706.1970.10488634. Bản bài gốc.
+[5] NumPy Developers. numpy.linalg.lstsq – NumPy Manual.
+https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html. Tham khảo đối chiếu
+nghiệm bình phương tối thiểu; không dùng để thay thế cài đặt Batch GD trong pipeline.
+
+Mã nguồn và notebook của nhóm
+Google Colab: notebook của nhóm
+GitHub: mã nguồn và dữ liệu dự án
+Notebook là bản chia sẻ và không tự đồng bộ với GitHub; cần kiểm tra quyền xem và nội dung trước khi nộp.
+
+Kết quả thực nghiệm và dữ liệu đã lưu
+https:
+//github.com/Kalash1022/used‐car‐price‐prediction/tree/full‐project‐data‐20261213/reports
+Kết quả dùng để đối chiếu được lưu tại commit c0fdc31; các thay đổi mới chỉ xuất hiện trên GitHub sau khi
+được đưa lên. Kho mã cần quyền truy cập theo cấu hình của chủ sở hữu.
+
+Nội dung            Đường dẫn tương đối trong repository
+
+Forest              reports/forest_exact_depths_50_99_20261213/results/depth_060.json
+Tree                reports/tree_gain100_depth_1_100_20261213/summary.json
+KNN                 reports/knn_weighted_20261213/summary.json
+Linear log          reports/log_linear_converged_20261213/summary.json
+Linear giá gốc      reports/linear_convergence_20261213/summary.json
+Dữ liệu             data/ml/used‐cars‐v1‐d35c47b5b4f3a7ac/
+Split               data/partitions/group‐3a65f6f44dbb8282‐retrospective‐v3/
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                                    23/23
+

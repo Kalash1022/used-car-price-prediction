@@ -1,0 +1,170 @@
+      BÁO CÁO BÀI TẬP LỚN
+       IT3190 – NHẬP MÔN HỌC MÁY
+           VÀ KHAI PHÁ DỮ LIỆU
+
+
+ PHÂN TÍCH VÀ DỰ ĐOÁN
+    GIÁ XE Ô TÔ CŨ
+                  NHÓM 23
+  Hoàng Văn Bình – 20235664 Lê Quang Lợi – 20235767
+Ngô Thanh Thảo – 20235837 Nguyễn Minh Tiệp – 20235845
+           Nguyễn Thị Khánh Vân – 20235869
+1. Bài toán
+
+
+
+Đầu vào                         Đầu ra
+ • Hãng, dòng và năm sản          Giá rao bán ước tính
+   xuất                           bằng đồng Việt Nam
+ • Số km, động cơ, hộp số
+ • Khu vực và thông tin xe      Xe đã qua sử dụng, 4–9 chỗ.
+
+Bài toán hồi quy; giá giao dịch thực tế chưa được thu thập.
+
+
+                                                              2/12
+2. Dữ liệu
+
+
+
+                              Bonbanh                                   18,118
+39.431
+tin đăng được giữ              Chợ Tốt                                16,318
+
+
+                                   Oto          4,995
+1.564 tin loại hoặc
+cách ly
+                                         0            10.000            20.000
+                                                    Số tin được giữ
+
+Nguồn: dữ liệu dự án sau xử lý, thu thập từ 12/11 đến 10/12/2026.
+
+                                                                                 3/12
+3. Xử lý dữ liệu
+
+
+
+1. Chuẩn hóa tên hãng, dòng xe và thông tin xe.
+2. Lọc xe cũ 4–9 chỗ; tách riêng tin có mâu thuẫn.
+3. Bổ sung thông tin khi có căn cứ; đánh dấu giá trị cần kiểm
+   tra.
+4. Điền giá trị thiếu bằng thống kê từ tập Train.
+
+ Km thiếu khác 0; giá trị điền không phải số đo thực tế.
+
+
+                                                            4/12
+4. Chia tập và tiền xử lý
+
+
+Tập             Số mẫu Mục đích
+Train           32.564 Học tiền xử lý và mô hình
+Validation       4.496 Chọn cấu hình
+Test tách lại    2.371 Chưa dùng trong lượt tối ưu mới
+
+ • Tiền xử lý chỉ học từ Train; hiện tạo 359 cột.
+ • Validation đã dùng nhiều lần; Test tách lại chưa độc lập.
+
+
+                                                               5/12
+5. Các phương pháp được so sánh
+
+
+Phương pháp        Cách dự đoán
+Baseline           Trung vị toàn bộ hoặc theo hãng và dòng
+Linear / Ridge     Tổng đặc trưng nhân với trọng số
+Decision Tree      Dự đoán theo nhóm xe ở cùng lá
+Random Forest      Trung bình dự đoán của nhiều cây
+KNN                Tham khảo giá của các xe gần nhất
+Các thuật toán cốt lõi được tự cài bằng Python và NumPy.
+
+
+                                                           6/12
+6. Kết quả trên Validation
+
+
+    Trung vị nhóm                                          263.32
+        Linear log                          154.28
+        Ridge log                           154.35
+
+    KNN trọng số                   110.12
+    Decision Tree                  107.38
+   Random Forest             93.41
+
+                     0       100                     200        300
+                             MAE Validation (triệu VND)
+
+
+ MAE Forest thấp hơn 64,52% so với baseline nhóm.
+
+                                                                      7/12
+7. Cấu hình Random Forest
+
+
+Thiết lập                 Giá trị
+Số cây                        51    MAE: 93,414 triệu
+Độ sâu tối đa mỗi cây         60    RMSE: 751,159 triệu
+Đặc trưng xét ở mỗi nút     50%     R²: 0,7073
+Số mẫu tối thiểu ở lá          2
+
+MAE thấp nhất trong các cấu hình đã thử trên Validation.
+
+
+                                                           8/12
+8. Sai số theo nhóm giá
+
+
+                          Random Forest
+                    300
+   MAE Validation
+
+
+                          KNN trọng số
+    (triệu VND)
+
+
+
+                    200
+
+
+                    100
+
+
+                      0
+                          <500 triệu      500 triệu–<1 tỷ   ≥1 tỷ
+
+
+MAE cao hơn ở nhóm xe có giá rao từ 1 tỷ đồng.
+Nguồn: dự đoán đã lưu trên 4.496 mẫu Validation.
+
+                                                                    9/12
+9. Kết luận và hướng phát triển
+
+
+
+Đã thực hiện                   Cần tiếp tục
+ • Thu thập và xử lý dữ liệu      • Rà soát tin bất thường, tin
+ • Tự cài và so sánh mô hình        trùng
+ • Forest có MAE thấp nhất        • Đánh giá bằng Test mới
+   trong các cấu hình đã thử        độc lập
+                                  • Hoàn thiện mô hình và
+                                    notebook
+
+
+                                                            10/12
+10. Mã nguồn và kết quả
+
+
+
+         Mời thầy và các bạn xem dự án tại:
+
+       Google Colab – notebook của nhóm
+          GitHub – mã nguồn và dữ liệu
+                Xem kết quả thực nghiệm
+
+
+
+                                              11/12
+Xin cảm ơn thầy và các bạn!
+

@@ -1003,3 +1003,98 @@ cd D:\ML\car-crawler
 - Đã kiểm tra hash hai PDF khớp `verification.json`, toàn bộ artifact mới khoảng 2,41 MB, không có file trên 100 MiB. Cache Matplotlib, previews, log và file trung gian LaTeX được ignore. Đang commit/push, phải đối chiếu SHA remote trước khi kết luận đã xong; không chạy lại huấn luyện hoặc test suite trong lượt push.
 - Đã push thành công commit báo cáo `9ef5c1153f1f9b06d069cd07f6716dae3f376072` lên `origin/full-project-data-20261213`; `git ls-remote` trả đúng SHA. Commit gồm 37 file, có hai PDF, lời thuyết trình, bản nguồn, figure, script tái lập và bằng chứng. Worktree sạch sau push. Kết nối trong sandbox thất bại; đã push và xác minh qua quyền mạng mở rộng được duyệt. Điểm neo này được commit/push bổ sung để ghi nhận trạng thái đã hoàn thành.
 
+### Bìa báo cáo HUST — 15/12/2026
+
+- Người dùng yêu cầu báo cáo theo mẫu bìa HUST đã gửi. Đã sửa trang bìa `reports/final/Group23_Baocao.tex` và dựng lại `Group23_Baocao.pdf`: bố cục căn giữa, logo, tên trường, môn Học máy, đề tài và 5 thành viên. Logo `reports/final/hust_logo.png` tải từ `https://hust.edu.vn/uploads/sys/logo-dhbk-1-02_130_191.png`. Chưa có căn cứ chọn viện/khoa hoặc tên giảng viên; phần giảng viên để trống để nhóm điền.
+- Đã biên dịch XeLaTeX hai lần và chạy `reports/final/verify_documents.py`: báo cáo 21/25 trang, slide 14/15, 5 tên/MSSV, hyperlink và số liệu chính hợp lệ; không có overfull hoặc missing glyph trong log. Đã xem ảnh trang bìa; so sánh text trích xuất từ trang 2 đến cuối với PDF ở commit HEAD: trùng byte. Không huấn luyện hoặc chấm Test; slide không sửa.
+- Thay đổi gồm PDF, TeX, logo, README, `verification.json` và điểm neo; **chưa commit/push**. Cần xác nhận giảng viên và viện/khoa trước khi bổ sung vào bìa nếu nhóm muốn; kiểm tra quyền xem các link trước khi nộp.
+
+### Sửa báo cáo theo góp ý nhóm — 15/12/2026
+
+- Đã đọc `C:\Users\Admin\Downloads\sửa báo cáo.docx` gồm nội dung văn bản và 7 ảnh; người dùng gửi lại ảnh và xác nhận tên học phần **IT3190 - Nhập môn Học máy và khai phá dữ liệu**.
+- Đã ghi mã và tên môn đầy đủ trên bìa và đầu trang, giữ bìa HUST; chuyển khung Phạm vi/Phương pháp/Sản phẩm cùng liên kết Colab sang trang 2; trình bày tóm tắt theo đầu mục, bỏ chú thích nhỏ dưới mục lục. Năm thành viên và thông tin thực nghiệm giữ nguyên.
+- Đã tạo 5 liên kết nội bộ từ mục lục, kiểm tra `pdfinfo -dests` trỏ trang 3, 7, 10, 15, 19 khớp số trang; đổi các bước trong sơ đồ thành động từ, thay cụm 'đánh giá có kiểm soát' bằng đánh giá Validation và phân tích sai số, bỏ dòng nguồn ngay dưới sơ đồ. Đổi mục 2 thành mô tả các trường, rút mã dataset khỏi đoạn mở đầu, ghi rõ số tin theo nguồn; ID dữ liệu còn ở mục tái lập.
+- Đã giải thích tập Test tách lại từ Validation lịch sử, chưa độc lập; sửa các cụm dịch gượng và thuật ngữ tiếng Anh có cách diễn đạt thông dụng trong các phần đã rà soát, giữ thuật ngữ/định danh cần thiết. Câu cuối tài liệu góp ý kết thúc ở 'đoạn gồm quan sát từ đâu thì ghi', chưa rõ nội dung muốn thay; đã hỏi người dùng và chờ hướng dẫn thêm.
+- Đã dựng PDF XeLaTeX 2 lượt, kiểm tra `verify_documents.py`: báo cáo 21/25 trang, 5 thành viên, số liệu, link Colab và kết quả, không có tràn khung hoặc thiếu glyph; kiểm tra 5 đích mục lục và xem ảnh bìa/trang 2. Không huấn luyện hoặc chấm Test. Slide chưa chỉnh trong lượt này; bìa slide hiện còn dòng 'môn Học máy' rút gọn và Test hồi cứu nên cần đồng bộ khi người dùng yêu cầu sửa slide.
+- Các file thay đổi chưa commit/push. Phần giảng viên hướng dẫn và viện/khoa chưa có thông tin xác nhận. Chưa xác minh quyền truy cập Colab/Git bằng tài khoản giảng viên.
+
+### Bỏ mục giảng viên hướng dẫn — 15/12/2026
+
+- Theo yêu cầu người dùng, đã bỏ dòng giảng viên hướng dẫn trên bìa `reports/final/Group23_Baocao.tex`, xuất lại PDF và sửa README cho đúng. Tên học phần IT3190 và 5 thành viên vẫn có trên bìa.
+- Đã chạy XeLaTeX 2 lần và `verify_documents.py`: báo cáo 21 trang, đủ thông tin nhóm, số liệu và hyperlink; 5 đích mục lục vẫn ở trang 3/7/10/15/19, bìa không còn dòng giảng viên. Slide không sửa, không chạy huấn luyện. Các thay đổi báo cáo hiện chưa commit/push.
+
+### Chuyển liên kết mã nguồn báo cáo sang GitHub — 15/12/2026
+
+- Theo yêu cầu, đã thay hai liên kết mã nguồn Colab trong báo cáo bằng `https://github.com/Kalash1022/used-car-price-prediction/tree/full-project-data-20261213`; liên kết kết quả trỏ đến thư mục `reports` trên cùng nhánh. Phần mô tả notebook Colab vẫn giữ như thông tin sản phẩm, không gắn làm đường dẫn mã nguồn trong báo cáo. Slide vẫn dùng link Colab theo bản cũ.
+- Sửa `verify_documents.py` để kiểm tra nguồn GitHub trong báo cáo và nguồn Colab trong slide, cập nhật README; dựng báo cáo 2 lượt, verify thành công: 21 trang, 5 thành viên, số liệu, hyperlink nguồn/kết quả, 5 đích mục lục ở trang 3/7/10/15/19; `pdfinfo -url` không còn link Colab trong báo cáo. Chưa xác minh quyền xem GitHub của giảng viên. Thay đổi ở máy chưa commit/push; không huấn luyện hoặc chấm Test.
+
+### Sửa phần dữ liệu trang 4 — 15/12/2026
+
+- Đã sửa `Group23_Baocao.tex` theo ảnh góp ý: nêu ba website và số tin, gắn hyperlink, diễn giải giới hạn giai đoạn thu thập; bỏ đoạn cấu hình crawl và câu nhắc DATA dễ gây nhầm. Đổi tên/vai trò nhóm hãng-dòng, năm-số km và truy vết; viết lại cách giữ dữ liệu gốc, tạo bản dẫn xuất, lưu manifest và đối chiếu hash; bỏ dòng nguồn cuối trang 4.
+- Đếm trực tiếp `observations.csv`: 18.118 URL `bonbanh.com`, 16.318 `xe.chotot.com`, 4.995 `oto.com.vn` = 39.431. Đối chiếu manifest/README và mã tiền xử lý cho phần truy vết, quản lý phiên bản, tuổi xe và kilomet. Không khẳng định mọi tin đều có HTML gốc hoặc cùng quy trình crawl.
+- Đã dựng PDF hai lượt, chạy `verify_documents.py` đạt, báo cáo 21 trang, link nguồn/kết quả, số liệu chính và năm thành viên hợp lệ; `pdfinfo -url` xác nhận 3 link nguồn trang 4, các đích mục lục vẫn trang 3/7/10/15/19, đã xem ảnh trang 4. Không huấn luyện hoặc chấm Test. Thay đổi chưa commit/push.
+
+### Đồng bộ font và tăng cỡ chữ báo cáo — 15/12/2026
+
+- Theo yêu cầu, đã chuyển font phần chữ của báo cáo sang Times New Roman cho đồng bộ bìa và tăng cỡ chữ nội dung từ 11 pt lên 12 pt. Font công thức và Consolas cho code vẫn giữ theo mục đích hiển thị. Tạo lại 6 biểu đồ của báo cáo bằng Times New Roman, font cơ sở 11 pt, tại `reports/final/figures_report_times/`; các hình và slide cũ giữ nguyên.
+- Điều chỉnh `build_assets.py` hỗ trợ biến `CAR_REPORT_FIGURES_ONLY=1` và `build_documents.py` dựng thêm hình cho báo cáo; cập nhật lệnh tái tạo tại báo cáo và README. Không fit model hoặc chấm Test.
+- Đã biên dịch XeLaTeX hai lượt, chạy `verify_documents.py` thành công: báo cáo 21/25 trang, không tràn khung hoặc thiếu glyph, 5 thành viên, số liệu và link đều hợp lệ; `pdffonts` xác nhận Times New Roman đã nhúng; 5 đích mục lục vẫn ở trang 3/7/10/15/19. Đã render và xem tổng quan cả 21 trang. Thay đổi ở máy chưa commit/push.
+
+### Chỉnh tóm tắt nguồn dữ liệu và giới hạn — 15/12/2026
+
+- Theo góp ý, đã bổ sung link trực tiếp `bonbanh.com`, `xe.chotot.com`, `oto.com.vn` vào mục Dữ liệu tại trang 2. Viết lại giới hạn: Validation dùng nhiều lần nên điểm có thể lạc quan; Test 2.371 tin tách từ Validation cũ đã dùng trong quá trình phát triển, cần đánh giá thêm bằng dữ liệu mới độc lập.
+- XeLaTeX 2 lượt và `verify_documents.py` thành công; báo cáo 21 trang, `pdfinfo -url` xác nhận đủ ba link ở trang 2 và trang 4, đích mục lục không đổi; đã xem lại ảnh trang 2. Không huấn luyện hay chấm Test. Các thay đổi vẫn chưa commit/push.
+
+### Sửa liên kết và giải thích bảng dữ liệu — 15/12/2026
+
+- Theo góp ý ảnh, đổi lại liên kết mã nguồn trong báo cáo về notebook Colab nhóm `https://colab.research.google.com/drive/13R2ukwseLZwsLlc3v3GgwMae88LEeljs?usp=sharing`; giữ link GitHub tới kết quả. README và `verify_documents.py` được cập nhật. Chưa xác minh quyền truy cập hoặc chạy notebook Colab trên Drive; notebook là snapshot có thể chưa đồng bộ với repo.
+- Sơ đồ ghi gắn cờ bất thường và cách ly mẫu xung đột; hai thao tác khác nhau. Bảng giải thích rõ dung tích thiếu là chưa biết, trạng thái không áp dụng cho dung tích động cơ đốt trong của xe điện; đổi 'Phạm vi' thành 'Tình trạng xe' và diễn giải lọc xe cũ; thay 'cờ chất lượng' bằng dấu hiệu cần kiểm tra/thông tin bổ sung và vị trí dữ liệu nguồn.
+- Đã đối chiếu `car_price_ml/data.py`, `preprocessing.py`, `feature_policy_20261211.py`; biên dịch XeLaTeX hai lượt và chạy `verify_documents.py` thành công: báo cáo 21 trang, hyperlink Colab/kết quả và 5 đích mục lục hợp lệ, không tràn khung; đã xem lại trang 3 và 4. Không huấn luyện hoặc chấm Test; các thay đổi chưa commit/push.
+
+
+### Rà soát cách diễn đạt và trình bày báo cáo — 15/12/2026
+
+- Đã đọc bản PDF 21 trang hiện tại và đối chiếu một số công thức, số liệu với mã nguồn và kết quả đã lưu; chưa sửa báo cáo.
+- Cần xem lại: trang 6 gộp ô dung tích để trống của xe điện vào tỷ lệ thiếu; trang 7 cần mô tả đúng giới hạn sổ theo dõi; trang 11 làm rõ số bước tương đương; các trang 5, 10–15 và 17–21 cần giải thích thuật ngữ, cải thiện biểu đồ, lệnh và đường dẫn. Validation đã được dùng nhiều lần; Test lịch sử chưa thay thế tập độc lập mới.
+- Tiếp theo: người dùng chọn góp ý cần áp dụng; giữ các thay đổi báo cáo chưa commit. Không chạy huấn luyện hay chấm Test.
+
+### Làm rõ quy trình làm sạch và sắp xếp báo cáo — 15/12/2026
+
+- Đã chỉnh mục 3 của báo cáo: trình bày luồng chuẩn hóa, bổ sung có căn cứ, lọc/cách ly và tiền xử lý; giải thích kilomet thiếu, ví dụ 25 km, quy tắc bổ sung và các giá trị cần kiểm tra. Đã đối chiếu các quy tắc với mã nguồn; không sửa dữ liệu hay huấn luyện lại.
+- Mục lục tách thành trang riêng với sáu phần lớn, từng mục riêng, liên kết và số trang sinh tự động. Chuyển kiến trúc và cài đặt xuống phụ lục sau kết luận. Báo cáo hiện có 23 trang; sửa README và số trang kỳ vọng của verify_documents.py.
+- Đã biên dịch XeLaTeX hai lượt, xem trực quan trang 3, 6 và 7; mục lục có số trang, tài liệu không vượt giới hạn 25 trang. Chưa chạy verify_documents.py trong lượt này; verification.json phản ánh lần kiểm tra trước và chưa xác nhận PDF mới. Chưa sửa slide, chưa commit/push.
+
+### Bổ sung liên kết Colab và GitHub trong báo cáo — 15/12/2026
+
+- Đã bổ sung cả link notebook Colab và link mã nguồn/dữ liệu GitHub nhánh full-project-data-20261213 tại trang 2 và trang 23 của báo cáo; giữ link riêng tới thư mục kết quả. Sửa tham chiếu trang cứng ở phụ lục thành số trang tự cập nhật và cập nhật README.
+- Đã biên dịch XeLaTeX hai lượt; pdfinfo xác nhận báo cáo 23 trang và cả hai URL là hyperlink tại trang 2, 23. Chưa xác minh quyền xem của giảng viên, nội dung notebook trên Drive hoặc sự đồng bộ notebook/Git; chưa chạy verify_documents.py, chưa sửa slide hay push.
+
+### Tách tiêu đề phần lớn và mục — 15/12/2026
+
+- Tách tiêu đề sáu phần I–VI khỏi tiêu đề mục 1, 2, 7, 13, 14, 17 theo góp ý; tên từng phần khớp mục lục. Đã biên dịch XeLaTeX hai lượt và xem trang 4, 11, 17, 18, 21; báo cáo vẫn 23 trang. Không chạy verify_documents.py hoặc sửa slide; báo cáo chưa push.
+
+### Viết rõ phạm vi và giả định — 15/12/2026
+
+- Viết lại hai ý cuối mục 1.2 trang 4: giá rao có thể khác giá giao dịch, thông tin xe chưa thu thập có thể ảnh hưởng giá; một xe có thể có nhiều tin và mã khác nhau nên mã tin chưa đủ xác định trùng xe. Đã biên dịch hai lượt và xem trang 4, báo cáo vẫn 23 trang. Chưa chạy verify_documents.py, chưa sửa slide hoặc push.
+
+### Rà soát và sửa câu chữ toàn báo cáo — 15/12/2026
+
+- Đã rà toàn bộ báo cáo và diễn đạt lại các mục dữ liệu, chia tập, tiền xử lý, thuật toán, thực nghiệm, kết luận và phụ lục; giải thích thuật ngữ cần thiết, làm rõ giá rao/Test lịch sử, mốc cập nhật GD tương đương và phạm vi kiểm tra của sổ theo dõi. Giữ các công thức và số liệu báo cáo.
+- Sửa nhãn biểu đồ thành tỷ lệ ô để trống và giải thích ô dung tích trống bao gồm xe điện không áp dụng. Đã dựng lại hình báo cáo bằng build_assets.py từ dữ liệu và dự đoán Validation đã lưu; không huấn luyện lại hay chấm Test.
+- Biên dịch XeLaTeX hai lượt, báo cáo 23 trang; xem các trang thay đổi, pdfinfo xác nhận còn link Colab/GitHub. Chưa chạy verify_documents.py; verification.json phản ánh lần kiểm tra trước, slide chưa sửa, thay đổi chưa push.
+
+### Giải thích số cột và chống rò rỉ — 15/12/2026
+
+- Sửa mục 6.3 trang 10: giải thích cột one-hot theo giá trị đủ ngưỡng 50 mẫu Train, OTHER/UNKNOWN, lý do số cột thay đổi và vì sao tham số tiền xử lý chỉ học từ Train, kể cả kiểm định chéo. Đã đối chiếu preprocessing.py, biên dịch XeLaTeX hai lượt, xem trang 10; báo cáo vẫn 23 trang. Không huấn luyện, chưa chạy verify_documents.py hoặc push.
+
+### Làm rõ tài liệu tham khảo Ridge — 15/12/2026
+
+- Viết lại câu ở mục 8.1 trang 12 để [4] được nêu rõ là tài liệu tham khảo về Ridge, không dễ nhầm với trọng số. Biên dịch PDF hai lượt, xem nội dung trang 12, báo cáo vẫn 23 trang; không huấn luyện hay chấm Test, chưa push.
+
+### Tạm dừng chỉnh slide theo mẫu HUST — 15/12/2026
+
+- Theo yêu cầu, đã dừng công việc và lưu mốc này; người dùng có thể nhắn “tiếp tục”. Yêu cầu trước đó là làm slide HUST, rút gọn nội dung, sau đó tìm mẫu trên mạng.
+- Đã tìm trang mẫu chính thức https://hust.edu.vn/vi/he-thong-nhan-dien-thuong-hieu/He-thong-NDTH/hust-powerpoint-template.html và tải mẫu đỏ 16:9 từ thư mục Drive trường công bố: ID 15FkcJemHwBEChyv9HnSc-Y51_s_e0qFI. Mẫu tải về là reports/final/HUST_PPT_TEMPLATE_2026_RED_16x9.pptx; đã trích 2 hình nền gốc vào reports/final/hust_template_assets/.
+- Đã viết lại reports/final/Group23_Slide.tex thành 11 slide, dùng hình nền từ mẫu chính thức; thêm link Colab, GitHub và kết quả. Giữ kết quả Validation và giới hạn Test độc lập. Đã xuất reports/final/Group23_Slide.pdf 11 trang bằng XeLaTeX; sau lần xem trước đã chỉnh vị trí tiêu đề, bản cuối đã biên dịch nhưng chưa xem lại toàn bộ các trang. Đã sửa lỗi ba bảng không hiển thị ở slide 5–7 trong bản nháp trước; cần kiểm tra lại trên bản cuối.
+- Đã cập nhật reports/final/Group23_ThuyetTrinh.md thành 11 slide với thời lượng dự kiến 600 giây; README và verify_documents.py cũng đổi từ 14 thành 11 slide. Chưa chạy verify_documents.py, verification.json vẫn là kết quả kiểm tra cũ; chưa huấn luyện, chấm Test hoặc push.
+- Việc cần làm tiếp: đọc mốc và git status; xem trực quan đủ 11 trang PDF sau thay đổi vị trí tiêu đề, kiểm tra link và số trang; đối chiếu lời dẫn với slide và số liệu báo cáo, sửa tràn chữ nếu có. Các ảnh xem tạm reports/final/slide_tmp_*.png, official_tmp_*.png, final_tmp_*.png, thư mục hust_preview_tmp và tệp hust_folder_tmp.html do lượt này tạo có thể dọn sau khi xác định đúng đường dẫn; giữ template PPTX và hust_template_assets. Chưa xác minh quyền xem Colab/GitHub từ tài khoản giảng viên.

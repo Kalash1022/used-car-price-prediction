@@ -1,0 +1,87 @@
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN                                             MÔN HỌC: HỌC MÁY
+
+
+Tóm tắt và định hướng bài toán
+
+ • Bài toán và phạm vi: Dự đoán giá rao bán xe ô tô đã qua sử dụng, 4–9 chỗ tại Việt Nam. Đầu
+   vào gồm hãng, dòng, phiên bản, năm sản xuất, kilomet, thông số kỹ thuật và khu vực. Giá giao
+   dịch thực tế chưa được thu thập.
+ • Dữ liệu: Bonbanh, Chợ Tốt và nguồn Oto; 39.431 tin được giữ, 1.564 tin loại hoặc cách ly.
+   Tập hiện tại gồm 32.564 Train, 4.496 Validation và 2.371 Test được tách lại từ dữ liệu lịch sử.
+ • Phương pháp: Tự cài thuật toán cốt lõi bằng Python và NumPy: hai baseline trung vị, Linear
+   Regression, Ridge, Decision Tree, Random Forest và KNN.
+ • Sản phẩm: Crawler, dữ liệu có truy vết và quy trình tiền xử lý, huấn luyện, đánh giá, dự đoán.
+   Matplotlib dùng để vẽ biểu đồ; Requests và Beautiful Soup dùng để thu thập dữ liệu.
+ • Kết quả hiện tại: Trên Validation, Random Forest 51 cây và độ sâu tối đa 60 đạt MAE 93,414
+   triệu VND, RMSE 751,159 triệu VND và R² 0,7073. KNN trọng số có MAE cao hơn nhưng
+   RMSE thấp hơn.
+ • Giới hạn: Validation đã được dùng nhiều lần để chọn cấu hình. Tập Test được tách lại từ
+   Validation lịch sử đã tham gia phát triển, vì vậy chưa thay thế được Test độc lập mới.
+
+Mã nguồn và notebook của nhóm:
+https://colab.research.google.com/drive/13R2ukwseLZwsLlc3v3GgwMae88LEeljs?usp=sharing
+
+Nội dung báo cáo
+
+Nội dung                                                                                      Trang
+
+Bài toán, dữ liệu, làm sạch và khảo sát                                                         3–6
+Chia tập, tiền xử lý và thước đo                                                                7–9
+Công thức và cài đặt các thuật toán                                                           10–14
+Thiết kế thực nghiệm, kết quả và phân tích sai số                                             15–18
+Kiến trúc, tái lập, giới hạn và tài liệu tham khảo                                            19–21
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                             2/21
+NHÓM 23     |   BÁO CÁO BÀI TẬP LỚN                                              MÔN HỌC: HỌC MÁY
+
+
+1. Bài toán và quy trình hoạt động
+
+1.1. Phát biểu bài toán
+Mỗi tin đăng cung cấp cặp (xi , yi ), trong đó xi là thông tin xe và yi > 0 là giá rao bán bằng VND.
+Cần xây dựng hàm hồi quy fθ để ước lượng:
+
+                             ybi = fθ (xi ),   θ được học từ dữ liệu Train.
+
+Mục tiêu lựa chọn cấu hình là giảm MAE trên Validation. Khi đánh giá cuối, cần dùng tập xe chưa
+tham gia chọn thuật toán, làm sạch có chủ đích theo sai số hoặc điều chỉnh siêu tham số.
+
+1.2. Phạm vi và các giả định
+
+ • Xe đã qua sử dụng, từ 4 đến 9 chỗ; xe mới và xe khách ngoài phạm vi bị loại.
+ • Thông tin tại thời điểm quan sát được dùng để tạo đặc trưng; tuổi xe tính theo UTC+7. Khi định
+   giá mới, dùng thời điểm định giá do người dùng nhập.
+ • Nhãn phản ánh kỳ vọng của người bán. Các yếu tố chưa có như lịch sử tai nạn, ngập nước, bảo
+   dưỡng, số chủ và kiểm định có thể gây chênh lệch giá.
+ • Tin cùng ID không đại diện chắc chắn cho cùng một chiếc xe ngoài thực tế; tin đăng lại có thể
+   xuất hiện dưới ID hoặc nguồn khác.
+
+1.3. Luồng xử lý
+
+
+                Thu thập tin đăng → lưu dữ liệu gốc, HTML/JSON, thời điểm và checkpoint
+
+
+
+                Chuẩn hóa và lọc dữ liệu → kiểm tra xung đột → cách ly và lưu chứng cứ
+
+
+
+                     Tạo phiên bản dữ liệu → chia nhóm → học tiền xử lý trên Train
+
+
+
+                   Huấn luyện mô hình → chọn cấu hình trên Validation → lưu kết quả
+
+
+
+                     Đánh giá trên Validation → phân tích sai số → dự đoán xe mới
+
+
+
+
+Phân tích và dự đoán giá xe ô tô cũ                                                                3/21
+

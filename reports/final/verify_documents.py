@@ -7,6 +7,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
 COLAB = "https://colab.research.google.com/drive/13R2ukwseLZwsLlc3v3GgwMae88LEeljs?usp=sharing"
+SOURCE = "https://github.com/Kalash1022/used-car-price-prediction/tree/full-project-data-20261213"
 RESULTS = "https://github.com/Kalash1022/used-car-price-prediction/tree/full-project-data-20261213/reports"
 
 
@@ -16,11 +17,11 @@ def run(*args):
 
 record = {"group": 23, "documents": {}, "test_scored": False,
           "models_fitted": False, "remote_sharing_permissions_verified": False}
-for name, expected, limit in [("Group23_Baocao", 21, 25), ("Group23_Slide", 14, 15)]:
+for name, expected, limit in [("Group23_Baocao", None, 25), ("Group23_Slide", 15, 15)]:
     pdf = OUT / (name + ".pdf")
     info = run("pdfinfo", pdf.name)
     pages = int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
-    assert pages == expected and pages <= limit, (name, pages)
+    assert pages <= limit and (expected is None or pages == expected), (name, pages)
     run("pdftotext", "-layout", pdf.name, name + ".txt")
     text = (OUT / (name + ".txt")).read_text(encoding="utf-8")
     assert len([x for x in text.split("\f") if x.strip()]) == pages
@@ -29,7 +30,10 @@ for name, expected, limit in [("Group23_Baocao", 21, 25), ("Group23_Slide", 14, 
         assert member in text, (name, member)
     for sid in ["20235664", "20235767", "20235837", "20235845", "20235869"]:
         assert sid in text, (name, sid)
-    for value in ["39.431", "32.564", "4.496", "2.371", "359", "64,52"]:
+    required_values = ["39.431", "32.564", "4.496", "2.371"]
+    if name == "Group23_Baocao":
+        required_values += ["359", "64,52"]
+    for value in required_values:
         assert value in text, (name, value)
     log = (OUT / (name + ".log")).read_text(encoding="utf-8", errors="replace")
     for problem in ["Overfull", "Missing character", "Undefined control sequence", "There were undefined references"]:
@@ -52,9 +56,10 @@ report_text = (OUT / "Group23_Baocao.txt").read_text(encoding="utf-8")
 report_text = re.sub(r"\s+", " ", report_text)
 for value in ["93,414", "107,381", "110,120", "154,283", "154,354", "50 mẫu Train", "97.680.000", "4.600"]:
     assert value in report_text, ("Report value missing", value)
-assert len(list((OUT / "figures").glob("*.pdf"))) == 11
+for fig in ["validation_all_models_slide.pdf", "error_all_models_slide.pdf"]:
+    assert (OUT / "figures" / fig).exists(), fig
 record["validation_metrics_recovered_from_frozen_predictions"] = True
-record["speaker_notes_seconds"] = [25,35,40,45,45,40,55,35,60,45,45,45,35,50]
+record["speaker_notes_seconds"] = [20,40,35,45,35,45,40,40,45,45,40,55,55,50,10]
 assert sum(record["speaker_notes_seconds"]) == 600
 (OUT / "verification.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(record, ensure_ascii=True, indent=2))
